@@ -1,0 +1,35 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://assets/materials/pole_metal.tres" id="1"]
+[ext_resource type="Material" path="res://assets/materials/lamp_emissive.tres" id="2"]
+
+[sub_resource type="CylinderMesh" id="Pole"]
+top_radius = 0.08
+bottom_radius = 0.12
+height = 8.0
+radial_segments = 8
+rings = 1
+
+[sub_resource type="BoxMesh" id="Arm"]
+size = Vector3(0.12, 0.12, 2.4)
+
+[sub_resource type="BoxMesh" id="Lamp"]
+size = Vector3(0.5, 0.15, 0.9)
+
+[node name="Streetlight" type="Node3D"]
+
+[node name="Pole" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, 0)
+mesh = SubResource("Pole")
+surface_material_override/0 = ExtResource("1")
+
+[node name="Arm" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7.95, -1.2)
+mesh = SubResource("Arm")
+surface_material_override/0 = ExtResource("1")
+
+[node name="Lamp" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7.8, -2.1)
+mesh = SubResource("Lamp")
+cast_shadow = 0
+surface_material_override/0 = ExtResource("2")

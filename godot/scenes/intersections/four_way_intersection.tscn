@@ -1,0 +1,22 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/environment/four_way_intersection.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/environment/road_segment.tscn" id="2"]
+
+[node name="FourWayIntersection" type="Node3D"]
+script = ExtResource("1")
+
+[node name="ArmEast" parent="." instance=ExtResource("2")]
+auto_build = false
+
+[node name="ArmNorth" parent="." instance=ExtResource("2")]
+rotation_degrees = Vector3(0, 90, 0)
+auto_build = false
+
+[node name="ArmWest" parent="." instance=ExtResource("2")]
+rotation_degrees = Vector3(0, 180, 0)
+auto_build = false
+
+[node name="ArmSouth" parent="." instance=ExtResource("2")]
+rotation_degrees = Vector3(0, 270, 0)
+auto_build = false

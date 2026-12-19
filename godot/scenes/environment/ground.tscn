@@ -1,0 +1,10 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://assets/materials/grass.tres" id="1"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_ground"]
+size = Vector2(420, 420)
+
+[node name="Ground" type="MeshInstance3D"]
+mesh = SubResource("PlaneMesh_ground")
+surface_material_override/0 = ExtResource("1")

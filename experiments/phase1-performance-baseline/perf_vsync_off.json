@@ -1,0 +1,57 @@
+{
+  "adapter": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "adapter_vendor": "NVIDIA",
+  "godot_version": "4.8-stable (official)",
+  "msaa_3d": 1,
+  "node_count": 122,
+  "rendering_method": "mobile",
+  "static_mem_mb": 67.0,
+  "video_mem_mb": 97.1,
+  "views": {
+    "City Overview": {
+      "avg_cpu_render_ms": 0.18,
+      "avg_fps": 982.6,
+      "avg_frame_ms": 1.02,
+      "avg_gpu_render_ms": 0.26,
+      "draw_calls": 152,
+      "frames": 400,
+      "max_frame_ms": 10.87,
+      "nvidia_smi_util_pct_mem_mib": "94 %, 1397 MiB",
+      "objects_in_frame": 433,
+      "p95_frame_ms": 3.66,
+      "primitives_in_frame": 2952,
+      "viewport_size": "1600x900"
+    },
+    "Inspection View": {
+      "avg_cpu_render_ms": 0.19,
+      "avg_fps": 859.7,
+      "avg_frame_ms": 1.16,
+      "avg_gpu_render_ms": 0.33,
+      "draw_calls": 132,
+      "frames": 400,
+      "max_frame_ms": 5.3,
+      "nvidia_smi_util_pct_mem_mib": "96 %, 1397 MiB",
+      "objects_in_frame": 425,
+      "p95_frame_ms": 4.12,
+      "primitives_in_frame": 2904,
+      "viewport_size": "1600x900"
+    },
+    "Intersection View": {
+      "avg_cpu_render_ms": 0.21,
+      "avg_fps": 796.9,
+      "avg_frame_ms": 1.25,
+      "avg_gpu_render_ms": 0.43,
+      "draw_calls": 140,
+      "frames": 400,
+      "max_frame_ms": 6.73,
+      "nvidia_smi_util_pct_mem_mib": "73 %, 1397 MiB",
+      "objects_in_frame": 439,
+      "p95_frame_ms": 4.22,
+      "primitives_in_frame": 2880,
+      "viewport_size": "1600x900"
+    }
+  },
+  "vsync": "off",
+  "window_size": "1600x900",
+  "working_set_mb": "687.1"
+}
