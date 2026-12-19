@@ -1,0 +1,82 @@
+# Development Roadmap — METROPO
+
+Each phase starts only after the owner approves it. No performance targets are set until experiments exist; "acceptance criteria" are about correctness and completeness, not improvement magnitude.
+
+Common to all phases: update README status and docs; small reviewable commits; report only tests actually run.
+
+## Phase 0 — Project initialisation and engineering foundation
+- **Objectives**: repository, documents, conventions, Git workflow.
+- **Deliverables**: README, CLAUDE.md, SRS, system architecture, ADR 0001–0006, roadmap, agent strategy, interface requirements, directory skeleton, `.gitignore`.
+- **Dependencies**: none.
+- **Acceptance**: documents mutually consistent; no code or dependencies added; committed on a branch.
+- **Testing**: document review (links resolve, terminology consistent).
+
+## Phase 1 — Godot project setup and 3D environment foundation
+- **Objectives**: working Godot 4 project; a small static 3D scene; headless launch verified.
+- **Deliverables**: `godot/project.godot`, ground/road segment, simple intersection geometry, basic buildings (primitive meshes), camera rig with 2–3 views, version pinned in docs.
+- **Dependencies**: Phase 0; Godot 4.x installed (approval needed).
+- **Acceptance**: scene opens and runs; cameras switch; the project runs headless without errors; frame time measured and recorded on the reference laptop.
+- **Testing**: manual run checklist; headless smoke test script; profiler capture.
+
+## Phase 2 — Single-intersection simulation
+- **Objectives**: data-defined single intersection with lanes and connections; basic signal phases (visual).
+- **Deliverables**: network data format in `configs/`, lane/connection model, signal controller state machine, markings.
+- **Dependencies**: Phase 1.
+- **Acceptance**: network loads from config; signal cycles through phases deterministically; logic separate from rendering nodes.
+- **Testing**: unit tests of network loading and signal state machine (GDScript test approach chosen and documented, e.g. a lightweight runner).
+
+## Phase 3 — Traffic movement and simulation engine
+- **Objectives**: vehicles with acceleration/braking, lane following, turning, safe gaps, queues, collision avoidance, seeded variable demand; fixed time step; headless mode.
+- **Deliverables**: vehicle model (ADR for car-following model), spawner/demand, metrics collector, headless runner, determinism check.
+- **Dependencies**: Phase 2.
+- **Acceptance**: no collisions/overlaps over long runs under tested scenarios; queues form at red; same seed → same trajectory; headless faster-than-real-time ratio measured and recorded.
+- **Testing**: unit tests (car-following invariants, no negative speed, gap ≥ min), determinism test, long-run soak test, profiling before any optimisation.
+
+## Phase 4 — Traditional traffic signal controllers and baselines
+- **Objectives**: fixed-time and actuated controllers; evaluation scenarios and metrics.
+- **Deliverables**: controller implementations behind a common control interface, scenario set (demand profiles), metric definitions, baseline results record in `experiments/`.
+- **Dependencies**: Phase 3.
+- **Acceptance**: baselines run on identical scenarios and seeds; results reproducible; metrics documented.
+- **Testing**: controller unit tests; scenario reproducibility test.
+
+## Phase 5 — Reinforcement-learning environment design
+- **Objectives**: specify and build the Godot↔Python interface and Gym-style environment.
+- **Deliverables**: interface spec in `interfaces/`, transport ADR, `ai/environment` with observation/action/reward definitions and rationale, random-policy and baseline-via-env runs.
+- **Dependencies**: Phase 4; Python environment set up (approval for dependencies).
+- **Acceptance**: `reset/step` contract honoured; deterministic given seed; timeouts handled; round-trip cost per step measured.
+- **Testing**: env contract tests, protocol tests, integration test running headless Godot from Python.
+
+## Phase 6 — Single-agent PPO implementation and training
+- **Objectives**: small PPO agent controlling one intersection; understand and debug training.
+- **Deliverables**: PPO implementation, small networks, training script with seeds/config/checkpoints, logging.
+- **Dependencies**: Phase 5; PyTorch install approved (CPU first).
+- **Acceptance**: training runs end-to-end and is reproducible; sanity checks pass (e.g. learning on a trivial scenario); one training process at a time.
+- **Testing**: unit tests for advantage estimation and PPO loss on known inputs; overfit-a-tiny-case test; smoke training run.
+
+## Phase 7 — Evaluation and reproducibility
+- **Objectives**: fair, multi-seed comparison of trained agent vs baselines; reproducibility.
+- **Deliverables**: evaluation harness, result tables/plots, experiment records, how-to-reproduce guide, trained model loadable in visual mode.
+- **Dependencies**: Phase 6.
+- **Acceptance**: results reported with variability across seeds; limitations stated honestly, including if the agent does not beat baselines.
+- **Testing**: evaluation determinism test; re-run reproduces recorded numbers within documented tolerance.
+
+## Phase 8 — Multiple independent PPO agents
+- **Objectives**: multi-intersection network; one independent PPO agent per intersection.
+- **Deliverables**: multi-intersection scenario, multi-agent environment wrapper, training/evaluation updates.
+- **Dependencies**: Phase 7; interface supports multiple intersections.
+- **Acceptance**: runs and trains; compared to baselines and to single-agent results under identical scenarios.
+- **Testing**: multi-agent env contract tests; integration tests; regression of single-intersection results.
+
+## Phase 9 — MAPPO and multi-agent coordination
+- **Objectives**: centralised-critic/decentralised-actor training; study coordination.
+- **Deliverables**: MAPPO implementation, ablation versus independent PPO, documentation of observability assumptions.
+- **Dependencies**: Phase 8.
+- **Acceptance**: fair comparison with Phase 8 using identical scenarios and seeds; findings documented.
+- **Testing**: unit tests of centralised critic inputs; reproducibility checks.
+
+## Phase 10 — Advanced extensions (optional)
+- **Objectives**: pursue selected extensions: GNNs, traffic forecasting, emergency-vehicle coordination.
+- **Deliverables**: chosen extension(s) with ADR, experiments, documentation. Scope chosen with the owner at the time.
+- **Dependencies**: Phase 9 (or Phase 7 for forecasting).
+- **Acceptance**: each extension compared to the prior best method; negative results recorded.
+- **Testing**: per-extension unit tests; resource budget check.

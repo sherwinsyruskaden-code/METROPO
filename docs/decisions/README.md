@@ -1,0 +1,14 @@
+# Architecture Decision Records
+
+Decisions are revisable. To change one, add a new ADR that supersedes it; do not silently rewrite history.
+
+| ADR | Title |
+|---|---|
+| [0001](0001-use-godot-for-simulation.md) | Use Godot 4 for simulation and visualisation |
+| [0002](0002-python-pytorch-for-ai.md) | Python and PyTorch for the AI backend |
+| [0003](0003-ppo-as-initial-algorithm.md) | PPO as the initial RL algorithm |
+| [0004](0004-modular-monolith.md) | Modular monolithic architecture |
+| [0005](0005-separate-training-and-rendering.md) | Separate training from rendering |
+| [0006](0006-defer-multi-agent-learning.md) | Defer multi-agent learning |
+
+Template sections: Context, Decision, Alternatives considered, Advantages, Disadvantages, Consequences.
