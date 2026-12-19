@@ -1,6 +1,6 @@
 # METROPO
 
-> **Status: Phase 0 — project initialisation.** No simulation, AI, or Godot project exists yet. This repository currently contains planning documents and the directory skeleton only.
+> **Status: Phase 1 complete — Godot environment foundation.** A static 3D four-way intersection with three switchable cameras exists in `godot/`. There is **no traffic, no signals and no AI yet** (Phases 2+).
 
 METROPO is a custom 3D urban traffic simulation and intelligent traffic-management platform. Its long-term aim is a visually convincing simulated city in which reinforcement-learning (RL) agents learn to control traffic signals, and eventually coordinate across multiple intersections.
 
@@ -16,7 +16,7 @@ METROPO is a custom 3D urban traffic simulation and intelligent traffic-manageme
 
 | Concern | Choice | Status |
 |---|---|---|
-| Simulation + visualisation | Godot 4 | Planned (Phase 1) |
+| Simulation + visualisation | Godot 4.8 (standard build, Mobile renderer) | Foundation built (Phase 1) |
 | AI backend / RL environment | Python | Planned (Phase 5) |
 | Neural networks | PyTorch (CPU first) | Planned (Phase 6) |
 | Algorithm | PPO, later MAPPO | Planned |
@@ -37,9 +37,9 @@ A modular monolith: one repository, clear module boundaries, no microservices. T
 
 ## Planned phases
 
-0. Project initialisation (current)
-1. Godot project setup and 3D environment foundation
-2. Single-intersection simulation
+0. Project initialisation (done)
+1. Godot project setup and 3D environment foundation (done)
+2. Single-intersection simulation (next, awaiting approval)
 3. Traffic movement and simulation engine
 4. Traditional signal controllers and baselines
 5. RL environment design
@@ -55,10 +55,18 @@ Full detail: [DEVELOPMENT_ROADMAP.md](docs/roadmap/DEVELOPMENT_ROADMAP.md).
 
 Reference development machine: Windows 11, AMD Ryzen 7 7840HS, RTX 4060 Laptop (8 GB VRAM), 16 GB RAM, VS Code, Git. Software to be installed later, per phase: Godot 4.x, Python 3.11+ (exact versions fixed when adopted), PyTorch.
 
+## Run the Godot project
+1. Install the **standard** Godot 4.8-stable build (not .NET) from https://godotengine.org/download (portable; no installer).
+2. Open Godot, *Import* `godot/project.godot`, press **F5**. Or run `Godot_v4.8-stable_win64.exe --path godot`.
+3. Controls: `1` City Overview, `2` Intersection, `3` Inspection, `Tab` next view, `Esc` quit.
+4. Headless checks: `powershell -File godot/tests/run_headless_checks.ps1` (set `METROPO_GODOT` to the console exe if not in the default path).
+
+Details and measured performance: [GODOT_FOUNDATION.md](docs/architecture/GODOT_FOUNDATION.md).
+
 ## Repository layout
 
 ```
-godot/         Godot project (scenes, scripts, assets, project docs)
+godot/         Godot project (project.godot, scenes, scripts, assets, resources, tests)
 ai/            Python: environment, agents, networks, training, evaluation
 interfaces/    Simulation <-> AI interface specification
 tests/         simulation, ai, integration
@@ -69,4 +77,4 @@ docs/          architecture, requirements, decisions (ADRs), roadmap
 
 ## Documentation index
 
-- [SRS](docs/requirements/SRS.md) · [System architecture](docs/architecture/SYSTEM_ARCHITECTURE.md) · [Agent strategy](docs/architecture/AGENT_STRATEGY.md) · [ADRs](docs/decisions/README.md) · [Roadmap](docs/roadmap/DEVELOPMENT_ROADMAP.md) · [Interface requirements](interfaces/README.md)
+- [SRS](docs/requirements/SRS.md) · [System architecture](docs/architecture/SYSTEM_ARCHITECTURE.md) · [Godot foundation](docs/architecture/GODOT_FOUNDATION.md) · [Agent strategy](docs/architecture/AGENT_STRATEGY.md) · [ADRs](docs/decisions/README.md) · [Roadmap](docs/roadmap/DEVELOPMENT_ROADMAP.md) · [Interface requirements](interfaces/README.md)
