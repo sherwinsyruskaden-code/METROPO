@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "id": "four_way_basic",
+  "description": "Symmetric four-way junction: 2 inbound + 2 outbound lanes per arm, right-hand traffic.",
+  "coordinate_system": {"units": "m", "north": "-Z", "east": "+X", "traffic": "right", "point_order": "[x, z]", "origin": "junction centre"},
+  "approaches": [
+    {"id": "AP_N", "name": "North", "outward_dir": [0, -1]},
+    {"id": "AP_E", "name": "East", "outward_dir": [1, 0]},
+    {"id": "AP_S", "name": "South", "outward_dir": [0, 1]},
+    {"id": "AP_W", "name": "West", "outward_dir": [-1, 0]}
+  ],
+  "lanes": [
+    {"id": "LN_N_in0", "approach": "AP_N", "direction": "in", "index": 0, "width_m": 3.5, "length_m": 60, "points": [[-1.75, -67], [-1.75, -7]]},
+    {"id": "LN_N_in1", "approach": "AP_N", "direction": "in", "index": 1, "width_m": 3.5, "length_m": 60, "points": [[-5.25, -67], [-5.25, -7]]},
+    {"id": "LN_N_out0", "approach": "AP_N", "direction": "out", "index": 0, "width_m": 3.5, "length_m": 60, "points": [[1.75, -7], [1.75, -67]]},
+    {"id": "LN_N_out1", "approach": "AP_N", "direction": "out", "index": 1, "width_m": 3.5, "length_m": 60, "points": [[5.25, -7], [5.25, -67]]},
+    {"id": "LN_E_in0", "approach": "AP_E", "direction": "in", "index": 0, "width_m": 3.5, "length_m": 60, "points": [[67, -1.75], [7, -1.75]]},
+    {"id": "LN_E_in1", "approach": "AP_E", "direction": "in", "index": 1, "width_m": 3.5, "length_m": 60, "points": [[67, -5.25], [7, -5.25]]},
+    {"id": "LN_E_out0", "approach": "AP_E", "direction": "out", "index": 0, "width_m": 3.5, "length_m": 60, "points": [[7, 1.75], [67, 1.75]]},
+    {"id": "LN_E_out1", "approach": "AP_E", "direction": "out", "index": 1, "width_m": 3.5, "length_m": 60, "points": [[7, 5.25], [67, 5.25]]},
+    {"id": "LN_S_in0", "approach": "AP_S", "direction": "in", "index": 0, "width_m": 3.5, "length_m": 60, "points": [[1.75, 67], [1.75, 7]]},
+    {"id": "LN_S_in1", "approach": "AP_S", "direction": "in", "index": 1, "width_m": 3.5, "length_m": 60, "points": [[5.25, 67], [5.25, 7]]},
+    {"id": "LN_S_out0", "approach": "AP_S", "direction": "out", "index": 0, "width_m": 3.5, "length_m": 60, "points": [[-1.75, 7], [-1.75, 67]]},
+    {"id": "LN_S_out1", "approach": "AP_S", "direction": "out", "index": 1, "width_m": 3.5, "length_m": 60, "points": [[-5.25, 7], [-5.25, 67]]},
+    {"id": "LN_W_in0", "approach": "AP_W", "direction": "in", "index": 0, "width_m": 3.5, "length_m": 60, "points": [[-67, 1.75], [-7, 1.75]]},
+    {"id": "LN_W_in1", "approach": "AP_W", "direction": "in", "index": 1, "width_m": 3.5, "length_m": 60, "points": [[-67, 5.25], [-7, 5.25]]},
+    {"id": "LN_W_out0", "approach": "AP_W", "direction": "out", "index": 0, "width_m": 3.5, "length_m": 60, "points": [[-7, -1.75], [-67, -1.75]]},
+    {"id": "LN_W_out1", "approach": "AP_W", "direction": "out", "index": 1, "width_m": 3.5, "length_m": 60, "points": [[-7, -5.25], [-67, -5.25]]}
+  ],
+  "connections": [
+    {"id": "CN_N_in0_left", "from_lane": "LN_N_in0", "to_lane": "LN_E_out0", "movement": "left"},
+    {"id": "CN_N_in0_straight", "from_lane": "LN_N_in0", "to_lane": "LN_S_out0", "movement": "straight"},
+    {"id": "CN_N_in1_straight", "from_lane": "LN_N_in1", "to_lane": "LN_S_out1", "movement": "straight"},
+    {"id": "CN_N_in1_right", "from_lane": "LN_N_in1", "to_lane": "LN_W_out1", "movement": "right"},
+    {"id": "CN_E_in0_left", "from_lane": "LN_E_in0", "to_lane": "LN_S_out0", "movement": "left"},
+    {"id": "CN_E_in0_straight", "from_lane": "LN_E_in0", "to_lane": "LN_W_out0", "movement": "straight"},
+    {"id": "CN_E_in1_straight", "from_lane": "LN_E_in1", "to_lane": "LN_W_out1", "movement": "straight"},
+    {"id": "CN_E_in1_right", "from_lane": "LN_E_in1", "to_lane": "LN_N_out1", "movement": "right"},
+    {"id": "CN_S_in0_left", "from_lane": "LN_S_in0", "to_lane": "LN_W_out0", "movement": "left"},
+    {"id": "CN_S_in0_straight", "from_lane": "LN_S_in0", "to_lane": "LN_N_out0", "movement": "straight"},
+    {"id": "CN_S_in1_straight", "from_lane": "LN_S_in1", "to_lane": "LN_N_out1", "movement": "straight"},
+    {"id": "CN_S_in1_right", "from_lane": "LN_S_in1", "to_lane": "LN_E_out1", "movement": "right"},
+    {"id": "CN_W_in0_left", "from_lane": "LN_W_in0", "to_lane": "LN_N_out0", "movement": "left"},
+    {"id": "CN_W_in0_straight", "from_lane": "LN_W_in0", "to_lane": "LN_E_out0", "movement": "straight"},
+    {"id": "CN_W_in1_straight", "from_lane": "LN_W_in1", "to_lane": "LN_E_out1", "movement": "straight"},
+    {"id": "CN_W_in1_right", "from_lane": "LN_W_in1", "to_lane": "LN_S_out1", "movement": "right"}
+  ],
+  "signal_groups": [
+    {"id": "SG_N_thru", "connections": ["CN_N_in0_straight", "CN_N_in1_straight", "CN_N_in1_right"]},
+    {"id": "SG_N_left", "connections": ["CN_N_in0_left"]},
+    {"id": "SG_E_thru", "connections": ["CN_E_in0_straight", "CN_E_in1_straight", "CN_E_in1_right"]},
+    {"id": "SG_E_left", "connections": ["CN_E_in0_left"]},
+    {"id": "SG_S_thru", "connections": ["CN_S_in0_straight", "CN_S_in1_straight", "CN_S_in1_right"]},
+    {"id": "SG_S_left", "connections": ["CN_S_in0_left"]},
+    {"id": "SG_W_thru", "connections": ["CN_W_in0_straight", "CN_W_in1_straight", "CN_W_in1_right"]},
+    {"id": "SG_W_left", "connections": ["CN_W_in0_left"]}
+  ],
+  "signal_phases": [
+    {"id": "PH_NS_THROUGH", "name": "North-South through and right", "green_groups": ["SG_N_thru", "SG_S_thru"]},
+    {"id": "PH_NS_LEFT", "name": "North-South protected left", "green_groups": ["SG_N_left", "SG_S_left"]},
+    {"id": "PH_EW_THROUGH", "name": "East-West through and right", "green_groups": ["SG_E_thru", "SG_W_thru"]},
+    {"id": "PH_EW_LEFT", "name": "East-West protected left", "green_groups": ["SG_E_left", "SG_W_left"]}
+  ]
+}
