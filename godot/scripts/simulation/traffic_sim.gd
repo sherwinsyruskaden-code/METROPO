@@ -141,6 +141,13 @@ func pending_arrivals() -> int:
 	return n
 
 
+func pending_arrivals_of(approach_id: String) -> int:
+	for src: Dictionary in _sources:
+		if src.get("approach", "") == approach_id:
+			return (src["pending"] as Array).size()
+	return 0
+
+
 func mean_speed_mps() -> float:
 	if vehicles.is_empty():
 		return 0.0

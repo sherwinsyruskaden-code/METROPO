@@ -1,25 +1,32 @@
-# Simulation Interface — Requirements (not yet implemented)
+# Godot <-> Python Interface (protocol version 1)
 
-Defined in Phase 0; the concrete specification is written in Phase 5 (earlier drafts allowed if Phase 2/3 need them), owned by the Lead Architect.
+Decision record: [ADR-0011](../docs/decisions/0011-godot-python-transport.md). RL design: [RL_ENVIRONMENT.md](../docs/architecture/RL_ENVIRONMENT.md).
 
-## Responsibilities
-Carry control actions from the AI backend to the simulation, and state/metrics back, in a deterministic, synchronous manner.
+## Transport
+- Python starts Godot headless: `godot --headless --path godot --script res://tools/rl_server.gd -- --port=<p>`.
+- Godot listens on **127.0.0.1:<p>** only (loopback, never an external interface) and accepts exactly one client.
+- Messages are **one JSON object per line** (UTF-8, `\n` terminated), strictly request/response and lock-step: the simulation advances only while a `step` request is handled.
+- Measured round trip for a trivial message: about 1.5 ms (see experiments/phase5-env-check).
+- Godot ignores a second connection, quits when the client disconnects, after `close`, or after 120 s without a request.
 
-## Required operations
-- `hello/version`: handshake and protocol version check.
-- `configure`: scenario, demand profile, seed, headless flag, step length.
-- `reset(seed)` → initial observation inputs.
-- `step(actions, n_ticks)` → observation inputs, per-step metrics, done flag, info (e.g. collisions).
-- `close`.
+## Messages
+Every request has `"cmd"`. Every response has `"ok"`; failures are `{"ok": false, "error": "<text>"}` and never crash the server.
 
-## Requirements
-1. Synchronous lock-step: simulation does not advance between `step` calls.
-2. Deterministic: identical config + seed + actions → identical responses.
-3. Versioned, self-describing messages; unknown versions fail loudly.
-4. Timeouts and clear error reporting on both sides.
-5. Local only (loopback or process pipes); no external network exposure.
-6. Human-readable format initially (e.g. JSON) unless profiling shows it is a bottleneck.
-7. Supports multiple intersections per message (needed from Phase 8).
-8. No Godot types leak into Python and vice versa.
+| Request | Response (besides `ok`) |
+|---|---|
+| `{"cmd":"hello"}` | `protocol` (int, must equal 1), `intersections` (list of ids), `spec` (see below) |
+| `{"cmd":"reset","seed":int,"scenario":"medium_balanced"}` (`scenario` optional) | `obs`, `info` |
+| `{"cmd":"step","actions":{"I0":2}}` | `obs`, `reward`, `terminated`, `truncated`, `info` |
+| `{"cmd":"close"}` | `{"ok":true}` then Godot exits |
 
-Open question for Phase 5: transport choice (TCP loopback vs. pipes). Decide by prototype + measurement.
+`obs`, `reward` and `actions` are objects keyed by intersection id, so several intersections fit in one message (Phase 8+). With one intersection the id is `"I0"`.
+
+`spec` (per intersection id): `obs_size`, `obs_names`, `n_actions`, `action_names` (phase ids), `decision_interval_s`, `episode_s`, `min_green_s`, `intergreen_s`. Python reads shapes from here and never hard-codes them.
+
+`info` contains scalar metrics (time, exited, halted, pending, collisions, phase, ...). `truncated` is true at the episode time limit; `terminated` is never true yet (no failure states).
+
+## Rules
+1. Determinism: identical `reset` seed/scenario plus identical actions give identical responses.
+2. Unknown `protocol` values must make the client fail loudly.
+3. No Godot types cross the boundary; only JSON numbers, strings, booleans, arrays and objects.
+4. Changes to this file come first, then both sides (Godot `tools/rl_server.gd`, Python `python/metropo/client.py`).

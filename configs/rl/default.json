@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "description": "RL environment settings (seconds, metres).",
+  "intersection_id": "I0",
+  "default_scenario": "medium_balanced",
+  "decision_interval_s": 5.0,
+  "episode_s": 1800.0,
+  "min_green_s": 6.0,
+  "intergreen_s": 3.0,
+  "detector_range_m": 50.0,
+  "queue_cap_vehicles": 20,
+  "reward": {"halted_vehicle_scale": 10.0, "switch_penalty": 0.0}
+}
