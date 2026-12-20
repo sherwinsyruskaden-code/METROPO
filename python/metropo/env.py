@@ -45,6 +45,9 @@ class MetropoEnv:
         message: dict[str, Any] = {"cmd": "reset", "seed": int(seed)}
         if scenario:
             message["scenario"] = scenario
+        controller = (options or {}).get("controller")
+        if controller:
+            message["controller"] = controller
         reply = self._client.request(message)
         self._needs_reset = False
         return self._obs(reply["obs"][self.intersection_id]), reply["info"][self.intersection_id]

@@ -96,7 +96,18 @@ def test_reward_prefers_serving_traffic(env):
         env.reset(seed=4)
         return sum(env.step(policy(i))[1] for i in range(120))
 
-    assert total(lambda i: (i // 6) % 6) > total(lambda i: 0)
+    assert total(lambda i: 1 if i % 3 == 0 else 0) > total(lambda i: 0)
+
+
+def test_relative_actions_follow_the_phase_cycle(env):
+    assert env.action_names[:2] == ["keep", "next"] and env.spec["action_mode"] == "relative"
+    env.reset(seed=1)
+    seen = []
+    for i in range(16):
+        _, _, _, _, info = env.step(1 if i % 4 == 1 else 0)
+        if not info["clearing"] and (not seen or seen[-1] != info["phase"]):
+            seen.append(info["phase"])
+    assert seen[:3] == ["PH_NS_THROUGH", "PH_N_PROTECTED", "PH_S_PROTECTED"]
 
 
 def test_scenario_option(env):
@@ -106,3 +117,34 @@ def test_scenario_option(env):
         env.reset(seed=1, options={"scenario": "does_not_exist"})
     _, info = env.reset(seed=1)
     assert info["scenario"] == "medium_balanced"
+
+
+def run_episode(env, seed, options=None, action=0):
+    env.reset(seed=seed, options=options)
+    total, info, done = 0.0, {}, False
+    while not done:
+        _, r, term, trunc, info = env.step(action)
+        total += r
+        done = term or trunc
+    return total, info
+
+
+def test_episode_metrics_on_final_step(env):
+    _, info = run_episode(env, 1)
+    m = info["episode_metrics"]
+    assert m["collisions"] == 0 and m["vehicles_exited"] > 0
+    assert m["throughput_vph"] > 0 and info["controller"] == "rl"
+
+
+def test_baseline_controllers_inside_env(env):
+    ret_a, info_a = run_episode(env, 1, {"controller": "actuated"})
+    ret_f, info_f = run_episode(env, 1, {"controller": "fixed_time"})
+    ret_hold, _ = run_episode(env, 1)  # agent that holds phase 0 forever
+    assert info_a["controller"] == "actuated" and info_f["controller"] == "fixed_time"
+    assert info_a["episode_metrics"]["collisions"] == 0
+    assert ret_a > ret_hold and ret_f > ret_hold
+    again, _ = run_episode(env, 1, {"controller": "actuated"})
+    assert again == ret_a
+    with pytest.raises(ProtocolError):
+        env.reset(seed=1, options={"controller": "magic"})
+    env.reset(seed=1)  # leaves the env in plain RL mode
