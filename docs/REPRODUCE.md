@@ -1,0 +1,39 @@
+# How to run and reproduce METROPO
+
+Tested on Windows 11, Godot 4.8-stable (standard build, not .NET), Python 3.11. Paths below are examples; adjust them.
+
+## One-time setup
+1. Install Godot 4.8 (official release from github.com/godotengine/godot, verify the published checksum). Note the path of the **console** executable, `Godot_v4.8-stable_win64_console.exe`.
+2. In the repository root:
+```powershell
+python -m venv .venv
+.venv\Scripts\python -m pip install numpy pytest ruff
+.venv\Scripts\python -m pip install --index-url https://download.pytorch.org/whl/cpu torch   # only for training
+$env:METROPO_GODOT = "C:\path\to\Godot_v4.8-stable_win64_console.exe"
+```
+
+## Look at it (graphical)
+Open `godot/` in Godot 4.8 and press F5 (or run the non-console exe with `--path godot`). Keys: `1 2 3` views, `Tab` next view, `O` lane overlay, `C` signal controller (manual, fixed-time, actuated, ppo), `P` next phase (manual mode), `Space` pause, `[` `]` simulation speed, `Esc` quit. `ppo` needs an exported policy (below); without one the key skips it with a warning.
+
+## Run all tests
+```powershell
+powershell -NoProfile -File godot/tests/run_headless_checks.ps1     # Godot suites: model, scene, engine, controllers, policy, project
+cd python
+..\.venv\Scripts\python -m pytest                                   # protocol, environment, PPO, evaluation (needs METROPO_GODOT)
+..\.venv\Scripts\python -m ruff check . ../tests
+```
+
+## Reproduce the experiments
+| What | Command | Output |
+|---|---|---|
+| Engine throughput | `godot --headless --path godot --script res://tools/headless_sim.gd -- --seconds=3600 --seed=1 --demand-scale=1.0` | `experiments/phase3-sim-throughput` |
+| Baselines (fixed-time, actuated) | `godot --headless --path godot --script res://tools/run_baselines.gd -- --seeds=1,2,3 --out=experiments/phase4-baselines` | `experiments/phase4-baselines` |
+| Environment throughput | `python measure_env.py medium_balanced` (in `python/`) | `experiments/phase5-env-check` |
+| Train PPO (about 55-70 min) | `python -m metropo.train --config ..\configs\training\ppo_default.json --seed 1 --out ..\experiments\phase6-ppo\run4` | `progress.csv`, `*.pt` (git-ignored) |
+| Evaluate | see `docs/architecture/EVALUATION.md` | `experiments/phase7-evaluation` |
+| Policy in the app | `python -m metropo.export_policy --checkpoint <last.pt> --out ..\experiments\policies\ppo_policy.json`, then key `C` in the app | |
+
+Determinism: the simulation, environment and evaluation are seeded. Re-running a recorded baseline or PPO episode reproduces its numbers exactly on the same machine and software versions (tested). Training reruns with the same seed are expected to match closely but were not verified bit-for-bit (PyTorch CPU kernels can differ across versions and thread counts).
+
+## Resource notes
+One Godot process per Python environment (about 100 MB), CPU-only PyTorch with 2 threads. No GPU, Docker, database or cloud service is used.

@@ -56,7 +56,7 @@ Common to all phases: update README status and docs; small reviewable commits; r
 - **Acceptance**: training runs end-to-end and is reproducible; sanity checks pass (e.g. learning on a trivial scenario); one training process at a time.
 - **Testing**: unit tests for advantage estimation and PPO loss on known inputs; overfit-a-tiny-case test; smoke training run.
 
-## Phase 7 — Evaluation and reproducibility
+## Phase 7 — Evaluation and reproducibility (complete)
 - **Objectives**: fair, multi-seed comparison of trained agent vs baselines; reproducibility.
 - **Deliverables**: evaluation harness, result tables/plots, experiment records, how-to-reproduce guide, trained model loadable in visual mode.
 - **Dependencies**: Phase 6.
