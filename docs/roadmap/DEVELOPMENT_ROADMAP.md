@@ -5,6 +5,7 @@ Each phase starts only after the owner approves it. No performance targets are s
 Common to all phases: update README status and docs; small reviewable commits; report only tests actually run.
 
 ## Phase 0 — Project initialisation and engineering foundation
+- **Status**: complete (commit `af0da5b`).
 - **Objectives**: repository, documents, conventions, Git workflow.
 - **Deliverables**: README, CLAUDE.md, SRS, system architecture, ADR 0001–0006, roadmap, agent strategy, interface requirements, directory skeleton, `.gitignore`.
 - **Dependencies**: none.
@@ -12,6 +13,7 @@ Common to all phases: update README status and docs; small reviewable commits; r
 - **Testing**: document review (links resolve, terminology consistent).
 
 ## Phase 1 — Godot project setup and 3D environment foundation
+- **Status**: complete — acceptance criteria below met on 2026-12-19 (Godot 4.8-stable, Mobile renderer). Details: [GODOT_FOUNDATION.md](../architecture/GODOT_FOUNDATION.md), [ADR-0007](../decisions/0007-godot-mobile-renderer-baseline.md). One manual check remains for the owner: hands-on use of the three views with a real keyboard.
 - **Objectives**: working Godot 4 project; a small static 3D scene; headless launch verified.
 - **Deliverables**: `godot/project.godot`, ground/road segment, simple intersection geometry, basic buildings (primitive meshes), camera rig with 2–3 views, version pinned in docs.
 - **Dependencies**: Phase 0; Godot 4.x installed (approval needed).

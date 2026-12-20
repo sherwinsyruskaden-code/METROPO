@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="Environment" path="res://resources/environment/default_environment.tres" id="1"]
+
+[node name="WorldLighting" type="Node3D"]
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.8191520, -0.3289899, 0.4698463, 0, 0.8191520, 0.5735764, -0.5735764, -0.4698463, 0.6710101, 0, 40, 0)
+shadow_enabled = true
+directional_shadow_mode = 1
+directional_shadow_max_distance = 160.0
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = ExtResource("1")

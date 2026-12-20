@@ -1,0 +1,16 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/camera/camera_rig.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/camera/camera_viewpoint.gd" id="2"]
+[ext_resource type="Resource" path="res://resources/camera/viewpoint_city_overview.tres" id="3"]
+[ext_resource type="Resource" path="res://resources/camera/viewpoint_intersection.tres" id="4"]
+[ext_resource type="Resource" path="res://resources/camera/viewpoint_inspection.tres" id="5"]
+
+[node name="CameraRig" type="Node3D"]
+script = ExtResource("1")
+viewpoints = Array[ExtResource("2")]([ExtResource("3"), ExtResource("4"), ExtResource("5")])
+
+[node name="Camera3D" type="Camera3D" parent="."]
+current = true
+near = 0.3
+far = 400.0

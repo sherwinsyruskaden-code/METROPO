@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="CameraViewpoint" format=3]
+
+[ext_resource type="Script" path="res://scripts/camera/camera_viewpoint.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+display_name = "City Overview"
+position_m = Vector3(0, 88, 98)
+look_at_m = Vector3(0, 0, 0)
+fov_deg = 60.0

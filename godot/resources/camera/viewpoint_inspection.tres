@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="CameraViewpoint" format=3]
+
+[ext_resource type="Script" path="res://scripts/camera/camera_viewpoint.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+display_name = "Inspection View"
+position_m = Vector3(10, 3.2, 26)
+look_at_m = Vector3(0, 0.5, 10)
+fov_deg = 65.0

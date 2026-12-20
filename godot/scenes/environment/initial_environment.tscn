@@ -1,0 +1,115 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/environment/world_lighting.tscn" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/environment/ground.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/intersections/four_way_intersection.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://scenes/environment/building.tscn" id="4"]
+[ext_resource type="PackedScene" path="res://scenes/environment/streetlight.tscn" id="5"]
+[ext_resource type="Material" path="res://assets/materials/building_concrete.tres" id="m0"]
+[ext_resource type="Material" path="res://assets/materials/building_brick.tres" id="m1"]
+[ext_resource type="Material" path="res://assets/materials/building_glass.tres" id="m2"]
+[ext_resource type="Material" path="res://assets/materials/building_sand.tres" id="m3"]
+
+[node name="InitialEnvironment" type="Node3D"]
+
+[node name="WorldLighting" parent="." instance=ExtResource("1")]
+
+[node name="Ground" parent="." instance=ExtResource("2")]
+
+[node name="FourWayIntersection" parent="." instance=ExtResource("3")]
+
+[node name="Buildings" type="Node3D" parent="."]
+
+[node name="Building01" parent="Buildings" instance=ExtResource("4")]
+position = Vector3(22, 0, -22)
+footprint_m = Vector2(16, 16)
+height_m = 26.0
+wall_material = ExtResource("m0")
+
+[node name="Building02" parent="Buildings" instance=ExtResource("4")]
+position = Vector3(44, 0, -20)
+footprint_m = Vector2(14, 12)
+height_m = 14.0
+wall_material = ExtResource("m1")
+
+[node name="Building03" parent="Buildings" instance=ExtResource("4")]
+position = Vector3(24, 0, -46)
+footprint_m = Vector2(14, 18)
+height_m = 38.0
+wall_material = ExtResource("m2")
+
+[node name="Building04" parent="Buildings" instance=ExtResource("4")]
+position = Vector3(-22, 0, -22)
+footprint_m = Vector2(18, 16)
+height_m = 18.0
+wall_material = ExtResource("m3")
+
+[node name="Building05" parent="Buildings" instance=ExtResource("4")]
+position = Vector3(-46, 0, -24)
+footprint_m = Vector2(16, 14)
+height_m = 30.0
+wall_material = ExtResource("m0")
+
+[node name="Building06" parent="Buildings" instance=ExtResource("4")]
+position = Vector3(22, 0, 22)
+footprint_m = Vector2(16, 14)
+height_m = 12.0
+wall_material = ExtResource("m1")
+
+[node name="Building07" parent="Buildings" instance=ExtResource("4")]
+position = Vector3(46, 0, 26)
+footprint_m = Vector2(14, 16)
+height_m = 22.0
+wall_material = ExtResource("m2")
+
+[node name="Building08" parent="Buildings" instance=ExtResource("4")]
+position = Vector3(-22, 0, 22)
+footprint_m = Vector2(14, 16)
+height_m = 32.0
+wall_material = ExtResource("m3")
+
+[node name="Building09" parent="Buildings" instance=ExtResource("4")]
+position = Vector3(-44, 0, 24)
+footprint_m = Vector2(18, 14)
+height_m = 16.0
+wall_material = ExtResource("m0")
+
+[node name="Building10" parent="Buildings" instance=ExtResource("4")]
+position = Vector3(-26, 0, 46)
+footprint_m = Vector2(16, 14)
+height_m = 10.0
+wall_material = ExtResource("m1")
+
+[node name="StreetLights" type="Node3D" parent="."]
+
+[node name="Streetlight01" parent="StreetLights" instance=ExtResource("5")]
+position = Vector3(16, 0, 8.7)
+rotation_degrees = Vector3(0, 0, 0)
+
+[node name="Streetlight02" parent="StreetLights" instance=ExtResource("5")]
+position = Vector3(40, 0, -8.7)
+rotation_degrees = Vector3(0, 180, 0)
+
+[node name="Streetlight03" parent="StreetLights" instance=ExtResource("5")]
+position = Vector3(-16, 0, -8.7)
+rotation_degrees = Vector3(0, 180, 0)
+
+[node name="Streetlight04" parent="StreetLights" instance=ExtResource("5")]
+position = Vector3(-40, 0, 8.7)
+rotation_degrees = Vector3(0, 0, 0)
+
+[node name="Streetlight05" parent="StreetLights" instance=ExtResource("5")]
+position = Vector3(8.7, 0, -16)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="Streetlight06" parent="StreetLights" instance=ExtResource("5")]
+position = Vector3(-8.7, 0, -40)
+rotation_degrees = Vector3(0, -90, 0)
+
+[node name="Streetlight07" parent="StreetLights" instance=ExtResource("5")]
+position = Vector3(-8.7, 0, 16)
+rotation_degrees = Vector3(0, -90, 0)
+
+[node name="Streetlight08" parent="StreetLights" instance=ExtResource("5")]
+position = Vector3(8.7, 0, 40)
+rotation_degrees = Vector3(0, 90, 0)
