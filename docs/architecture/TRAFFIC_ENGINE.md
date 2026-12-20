@@ -33,7 +33,7 @@ SI units. Network conventions as in `ROAD_NETWORK.md` (north = -Z, right-hand tr
 ```powershell
 godot --headless --path godot --script res://tools/headless_sim.gd -- --seconds=3600 --seed=1 --phase-seconds=30 --demand-scale=1.0 --out=report.json
 ```
-Without a controller the tool cycles all phases every `--phase-seconds` as a stand-in.
+Signal control is provided by `docs/architecture/SIGNAL_CONTROL.md`; this tool cycles all phases every `--phase-seconds` as a stand-in.
 
 ## Tests
 `godot/tests/test_sim_core.gd`, 46 checks: config validation, architecture separation, geometry, free flow, stopping at red, queues, car following, junction exclusion, Poisson demand and profile, determinism, and a 1800 s soak with rapid phase flips (0 collisions, 0 overruns, invariants every step).

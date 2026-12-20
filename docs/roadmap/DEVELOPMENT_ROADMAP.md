@@ -35,7 +35,7 @@ Common to all phases: update README status and docs; small reviewable commits; r
 - **Acceptance**: no collisions/overlaps over long runs under tested scenarios; queues form at red; same seed → same trajectory; headless faster-than-real-time ratio measured and recorded.
 - **Testing**: unit tests (car-following invariants, no negative speed, gap ≥ min), determinism test, long-run soak test, profiling before any optimisation.
 
-## Phase 4 — Traditional traffic signal controllers and baselines
+## Phase 4 — Traditional traffic signal controllers and baselines (complete)
 - **Objectives**: fixed-time and actuated controllers; evaluation scenarios and metrics.
 - **Deliverables**: controller implementations behind a common control interface, scenario set (demand profiles), metric definitions, baseline results record in `experiments/`.
 - **Dependencies**: Phase 3.

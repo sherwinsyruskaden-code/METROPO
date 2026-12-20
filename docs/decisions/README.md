@@ -13,5 +13,6 @@ Decisions are revisable. To change one, add a new ADR that supersedes it; do not
 | [0007](0007-godot-mobile-renderer-baseline.md) | Godot Mobile renderer as the rendering baseline |
 | [0008](0008-json-road-network-model.md) | JSON road network with plain typed model classes |
 | [0009](0009-simulation-model.md) | Fixed-step IDM simulation with claim-based junction admission |
+| [0010](0010-signal-controller-interface.md) | Controller interface that owns the phase state machine |
 
 Template sections: Context, Decision, Alternatives considered, Advantages, Disadvantages, Consequences.

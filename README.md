@@ -1,6 +1,8 @@
 # METROPO
 
-> **Status: Phase 3 complete — traffic movement and simulation engine.** Vehicles (IDM car following, claim-based junction admission, seeded demand) run in a deterministic node-free engine, headless at ~500x real time and visualised in `godot/` (keys: P next phase, Space pause, [ ] speed). Signal control is manual (controllers: Phase 4); no AI yet. Details: `docs/architecture/TRAFFIC_ENGINE.md`.
+> **Status: Phase 4 complete — signal controllers and baselines.** Fixed-time and vehicle-actuated controllers, five demand scenarios and a baseline runner (`docs/architecture/SIGNAL_CONTROL.md`); key `C` cycles controllers in the visual app. No AI yet.
+>
+> Earlier: Phase 3 — traffic movement and simulation engine. Vehicles (IDM car following, claim-based junction admission, seeded demand) run in a deterministic node-free engine, headless at ~500x real time and visualised in `godot/` (keys: P next phase, Space pause, [ ] speed). Details: `docs/architecture/TRAFFIC_ENGINE.md`.
 >
 > Earlier: Phase 2 — data-driven intersection network. A 3D four-way intersection built from a validated JSON road network (lanes, turning connections, static signal phases) with three switchable cameras exists in `godot/`. 
 
