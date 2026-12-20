@@ -12,5 +12,6 @@ Decisions are revisable. To change one, add a new ADR that supersedes it; do not
 | [0006](0006-defer-multi-agent-learning.md) | Defer multi-agent learning |
 | [0007](0007-godot-mobile-renderer-baseline.md) | Godot Mobile renderer as the rendering baseline |
 | [0008](0008-json-road-network-model.md) | JSON road network with plain typed model classes |
+| [0009](0009-simulation-model.md) | Fixed-step IDM simulation with claim-based junction admission |
 
 Template sections: Context, Decision, Alternatives considered, Advantages, Disadvantages, Consequences.

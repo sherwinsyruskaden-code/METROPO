@@ -19,7 +19,7 @@ Decision record: [ADR-0008](../decisions/0008-json-road-network-model.md).
 - Units: metres. Origin: junction centre. **North = -Z, East = +X**, Y up. **Right-hand traffic.**
 - Points are `[x, z]` pairs (in GDScript a `Vector2` with `x` = X, `y` = Z).
 - Seen from above with north up, a positive turn angle is a right turn (clockwise); negative is left.
-- IDs: `[A-Za-z][A-Za-z0-9_]*`, unique within each kind. Convention used by the sample: `AP_N`, `LN_N_in0`, `CN_N_in0_left`, `SG_N_thru`, `PH_NS_LEFT`. IDs are stable names, never inferred from scene-node names.
+- IDs: `[A-Za-z][A-Za-z0-9_]*`, unique within each kind. Convention used by the sample: `AP_N`, `LN_N_in0`, `CN_N_in0_left`, `SG_N_thru`, `PH_N_PROTECTED`. IDs are stable names, never inferred from scene-node names.
 
 ## Data model
 ```
@@ -36,7 +36,7 @@ signal_phase { id, name, green_groups: [group ids] }      order in the file = in
 - Signal groups partition the connections (each connection in exactly one group). Phases list groups that are green together. There are **no durations**.
 
 ### The sample network (`four_way_basic`)
-Four arms, each 2 inbound + 2 outbound lanes of 3.5 m, 60 m long, junction edge at 7 m. Inner inbound lane: left + straight. Outer inbound lane: straight + right. That gives 16 lanes, 16 connections, 8 signal groups (`thru` = straight+right, `left` per approach) and 4 phases: N-S through, N-S left, E-W through, E-W left.
+Four arms, each 2 inbound + 2 outbound lanes of 3.5 m, 60 m long, junction edge at 7 m. Inner inbound lane: left + straight. Outer inbound lane: straight + right. That gives 16 lanes, 16 connections, 8 signal groups (`thru` = straight+right, `left` per approach) and 6 phases: N-S through, E-W through, and one protected phase per approach (`PH_N/S/E/W_PROTECTED`: that approach's through and left groups).
 
 ## Validation rules
 `NetworkValidator.validate(net)` returns `"CODE: message"` strings; empty means valid.
@@ -50,7 +50,7 @@ Four arms, each 2 inbound + 2 outbound lanes of 3.5 m, 60 m long, junction edge 
 | Connections | `E_CONN_LANE` (unknown lane), `E_CONN_FROM_DIR`, `E_CONN_TO_DIR`, `E_CONN_SAME_APPROACH`, `E_MOVEMENT_TYPE`, `E_CONN_MOVEMENT` (declared movement must match the geometric turn: straight within 20 degrees, turns 45-135), `E_CONN_DUP`, `E_LANE_DEAD_END`, `E_LANE_UNREACHABLE` |
 | Signals | `E_GROUP_EMPTY`, `E_GROUP_CONN`, `E_CONN_NO_GROUP`, `E_CONN_MULTI_GROUP`, `E_NO_PHASES`, `E_PHASE_EMPTY`, `E_PHASE_GROUP`, `E_PHASE_DUP_GROUP`, `E_PHASE_CONFLICT`, `E_GROUP_NEVER_GREEN` |
 
-**Conflict rule** (`NetConflicts`): two movements conflict if they end in the same out lane (*merge*) or their paths intersect (*cross*). Movements leaving the same in lane diverge and do not conflict. A phase is invalid if any two movements in its green groups conflict. Conflicts are computed from geometry, not a hand-written table, so they remain correct for other layouts. With the sample data this gives the expected results: opposing protected left turns are compatible; a left turn against the opposing through movement, and perpendicular through movements, conflict. Permissive/yielding movements are not modelled.
+**Conflict rule** (`NetConflicts`): two movements conflict if they end in the same out lane (*merge*) their paths intersect (*cross*), or their paths pass closer than 2 m (*near*, e.g. opposing left turns, whose paths do not cross but are narrower than a car apart). Movements leaving the same in lane diverge and do not conflict. A phase is invalid if any two movements in its green groups conflict. Conflicts are computed from geometry, not a hand-written table, so they remain correct for other layouts. With the sample data this gives the expected results: opposing left turns conflict (near); a left turn against the opposing through movement, and perpendicular through movements, conflict. Permissive/yielding movements are not modelled.
 
 ## How the scene consumes it
 `FourWayIntersection` loads the JSON (`res://../configs/...`, i.e. the repo-level `configs/` folder), validates it, and builds nothing (logging every error) if it is invalid. It then creates one `RoadSegment` per approach (named `ArmEast`, ...) from the lanes' count, width and length, rotated to `outward_dir`, plus the junction surface and corner blocks, and a `NetworkOverlay` showing lane centre lines and movement paths (green straight, orange left, blue right).
@@ -59,7 +59,7 @@ Four arms, each 2 inbound + 2 outbound lanes of 3.5 m, 60 m long, junction edge 
 
 ## Tests (headless, Godot 4.8)
 Run everything: `powershell -File godot/tests/run_headless_checks.ps1`. Individually:
-- `godot --headless --path godot --script res://tests/test_network_model.gd` (65 checks: valid fixture, geometry, conflicts, 36 invalid variants and parse failures).
+- `godot --headless --path godot --script res://tests/test_network_model.gd` (67 checks: valid fixture, geometry, conflicts, 36 invalid variants and parse failures).
 - `godot --headless --path godot --script res://tests/test_network_scene.gd` (41 checks: scene matches network lane by lane, overlay, `O` key, invalid network builds nothing).
 - `godot --headless --path godot --script res://tests/validate_project.gd` (37 Phase 1 regression checks).
 

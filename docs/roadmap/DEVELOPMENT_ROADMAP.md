@@ -28,7 +28,7 @@ Common to all phases: update README status and docs; small reviewable commits; r
 - **Acceptance**: network loads from config; signal cycles through phases deterministically; logic separate from rendering nodes.
 - **Testing**: unit tests of network loading and signal state machine (GDScript test approach chosen and documented, e.g. a lightweight runner).
 
-## Phase 3 — Traffic movement and simulation engine
+## Phase 3 — Traffic movement and simulation engine (complete)
 - **Objectives**: vehicles with acceleration/braking, lane following, turning, safe gaps, queues, collision avoidance, seeded variable demand; fixed time step; headless mode.
 - **Deliverables**: vehicle model (ADR for car-following model), spawner/demand, metrics collector, headless runner, determinism check.
 - **Dependencies**: Phase 2.

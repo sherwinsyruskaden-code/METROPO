@@ -1,6 +1,8 @@
 # METROPO
 
-> **Status: Phase 2 complete (in review) — data-driven intersection network.** A 3D four-way intersection built from a validated JSON road network (lanes, turning connections, static signal phases) with three switchable cameras exists in `godot/`. There is **no traffic, no signal timing and no AI yet** (Phases 3+).
+> **Status: Phase 3 complete — traffic movement and simulation engine.** Vehicles (IDM car following, claim-based junction admission, seeded demand) run in a deterministic node-free engine, headless at ~500x real time and visualised in `godot/` (keys: P next phase, Space pause, [ ] speed). Signal control is manual (controllers: Phase 4); no AI yet. Details: `docs/architecture/TRAFFIC_ENGINE.md`.
+>
+> Earlier: Phase 2 — data-driven intersection network. A 3D four-way intersection built from a validated JSON road network (lanes, turning connections, static signal phases) with three switchable cameras exists in `godot/`. 
 
 METROPO is a custom 3D urban traffic simulation and intelligent traffic-management platform. Its long-term aim is a visually convincing simulated city in which reinforcement-learning (RL) agents learn to control traffic signals, and eventually coordinate across multiple intersections.
 
