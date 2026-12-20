@@ -1,0 +1,6 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[resource]
+shading_mode = 0
+albedo_color = Color(1.00, 0.60, 0.10, 1)
+cull_mode = 2

@@ -21,11 +21,16 @@ const CROSSWALK_LENGTH_M: float = 3.0
 const STOP_LINE_GAP_M: float = 0.9 ## between crosswalk and stop line
 
 @export var length_m: float = 60.0
-@export var road_width_m: float = 14.0
+## Lane layout comes from the road network: this many lanes each way, all this wide.
+@export var lane_width_m: float = 3.5
+@export var lanes_per_direction: int = 2
 @export var start_offset_m: float = 7.0
 @export var sidewalk_width_m: float = 3.0
-## Intersections set the dimensions first and then call build() themselves.
+## Set false to configure the properties first and call build() manually.
 @export var auto_build: bool = true
+
+## Derived: total paved width (both directions).
+var road_width_m: float = 14.0
 
 
 func _ready() -> void:
@@ -36,6 +41,7 @@ func _ready() -> void:
 func build() -> void:
 	for child: Node in get_children():
 		child.queue_free()
+	road_width_m = 2.0 * lanes_per_direction * lane_width_m
 	var half: float = road_width_m * 0.5
 	var x_start: float = start_offset_m
 	var x_end: float = start_offset_m + length_m
@@ -74,12 +80,12 @@ func build() -> void:
 	var white: Array[Rect2] = []
 	for side: float in [-1.0, 1.0]:
 		white.append(Rect2(paint_x0, side * (half - 0.4) - 0.075, x_end - paint_x0, 0.15))
-	var lane_z: float = half * 0.5
-	for side: float in [-1.0, 1.0]:
-		var x: float = line_x0 + 3.0
-		while x + 3.0 <= x_end:
-			white.append(Rect2(x, side * lane_z - 0.075, 3.0, 0.15))
-			x += 9.0
+	for k: int in range(1, lanes_per_direction):
+		for side: float in [-1.0, 1.0]:
+			var x: float = line_x0 + 3.0
+			while x + 3.0 <= x_end:
+				white.append(Rect2(x, side * k * lane_width_m - 0.075, 3.0, 0.15))
+				x += 9.0
 	_add_marking("LaneMarkings", white, MAT_WHITE)
 
 	var yellow: Array[Rect2] = [

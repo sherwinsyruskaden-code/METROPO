@@ -22,7 +22,7 @@ function Step($name, [scriptblock]$body) {
         Write-Host "FAILED (exit $code)"; Write-Host $out
     } else {
         Write-Host "ok"
-        if ($name -like "validate*") { Write-Host $out }
+        if ($name -like "validate*" -or $name -like "test_*") { Write-Host $out }
     }
 }
 
@@ -31,6 +31,8 @@ Get-ChildItem -Path (Join-Path $project "scripts"), (Join-Path $project "tests")
     $res = "res://" + $_.FullName.Substring($project.Path.Length + 1).Replace("\", "/")
     Step "parse $res" { & $Godot --headless --path $project --check-only --script $res }
 }
+Step "test_network_model.gd (Phase 2: model, loader, validator, conflicts)" { & $Godot --headless --path $project --script res://tests/test_network_model.gd }
+Step "test_network_scene.gd (Phase 2: scene consumes network)" { & $Godot --headless --path $project --script res://tests/test_network_scene.gd }
 Step "validate_project.gd (structure + camera checks)" { & $Godot --headless --path $project --script res://tests/validate_project.gd }
 Step "run main scene headless for 120 frames" { & $Godot --headless --path $project --quit-after 120 }
 
