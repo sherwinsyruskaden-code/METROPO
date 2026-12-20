@@ -44,9 +44,10 @@ METROPO: custom 3D traffic simulation (Godot 4) + Python/PyTorch RL backend (PPO
 - Commits: Conventional Commits (`feat:`, `fix:`, `docs:`, `chore:`, `test:`, `refactor:`).
 
 ## Git workflow
-- `main` is always in a consistent state. Work on branches; merge via PR when a remote exists.
+- **Direct-to-main workflow (owner decision, Dec 2026):** no phase branches and no PRs. Commit completed milestones straight to `main` and push regularly. `main` must stay working: run the headless checks (`godot/tests/run_headless_checks.ps1`) before every push; never push a failing suite. Use small commits with Conventional Commit messages.
 - Stage files explicitly (no `git add -A` blindly); review the diff before committing.
 - Never force-push or rewrite shared history. Never expose credentials.
+- The owner has authorised autonomous work through the roadmap: routine decisions, commits and pushes need no approval. Ask only for genuine blockers.
 - Do not add AI-tool attribution lines or tool mentions to commits, PRs, code comments or repo files (owner's standing preference). Commit under the owner's identity.
 
 ## Testing requirements
