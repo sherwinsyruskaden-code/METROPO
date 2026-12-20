@@ -21,6 +21,7 @@ Common to all phases: update README status and docs; small reviewable commits; r
 - **Testing**: manual run checklist; headless smoke test script; profiler capture.
 
 ## Phase 2 — Single-intersection simulation
+- **Status**: complete on branch `phase-2/intersection-network` (pending PR review). Delivered as a data-driven network (no vehicles): [ROAD_NETWORK.md](../architecture/ROAD_NETWORK.md), [ADR-0008](../decisions/0008-json-road-network-model.md). The scene is now built from validated data; signal timing, cycling and the signal state machine are deliberately deferred to Phases 3-4.
 - **Objectives**: data-defined single intersection with lanes and connections; basic signal phases (visual).
 - **Deliverables**: network data format in `configs/`, lane/connection model, signal controller state machine, markings.
 - **Dependencies**: Phase 1.

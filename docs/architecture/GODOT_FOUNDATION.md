@@ -1,6 +1,6 @@
 # Godot Foundation (Phase 1)
 
-Describes the Godot project in `godot/` as built in Phase 1. It contains a static 3D environment and a camera system only: **no vehicles, signals, traffic logic or AI exist yet.**
+Describes the Godot project in `godot/` as built in Phase 1. **Phase 2 update:** the intersection is no longer hand-placed; it is built from a road network file, see [ROAD_NETWORK.md](ROAD_NETWORK.md). `scripts/network/` holds the (node-free) network model, `tests/` gained `test_network_model.gd` and `test_network_scene.gd`, and `RoadSegment` now takes lane count and lane width instead of a road width. It contains a static 3D environment and a camera system only: **no vehicles, signals, traffic logic or AI exist yet.**
 
 ## Requirements and how to run
 - Godot **4.8-stable, standard build** (not .NET). Installed outside the repo at `C:\Users\HP\Tools\Godot\4.8\` (release zip verified against the official SHA-512 sum). The binary is never committed.
@@ -16,6 +16,7 @@ Describes the Godot project in `godot/` as built in Phase 1. It contains a stati
 | `2` | Intersection View |
 | `3` | Inspection View |
 | `Tab` | Next view |
+| `O` | Toggle lane / movement overlay (Phase 2) |
 | `Esc` | Quit |
 
 ## Project structure
@@ -79,4 +80,4 @@ Measured on the reference laptop (RTX 4060 Laptop, Vulkan, Forward Mobile), view
 - Camera transitions and keys were verified by simulated input events (headless) and by screenshots of each view. Hands-on use of the live window with a real keyboard is a manual check for the owner.
 - Visual style is deliberately plain (flat colours, primitive boxes). Shadow edges are slightly jagged at the 2048 shadow-map size.
 - Single junction, roads end abruptly at 67 m.
-- Geometry dimensions are exported scene properties rather than values in `configs/`; revisit when the simulation needs to read the road network (Phase 2).
+- (Resolved in Phase 2) Road dimensions now come from `configs/networks/`.

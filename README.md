@@ -1,6 +1,6 @@
 # METROPO
 
-> **Status: Phase 1 complete — Godot environment foundation.** A static 3D four-way intersection with three switchable cameras exists in `godot/`. There is **no traffic, no signals and no AI yet** (Phases 2+).
+> **Status: Phase 2 complete (in review) — data-driven intersection network.** A 3D four-way intersection built from a validated JSON road network (lanes, turning connections, static signal phases) with three switchable cameras exists in `godot/`. There is **no traffic, no signal timing and no AI yet** (Phases 3+).
 
 METROPO is a custom 3D urban traffic simulation and intelligent traffic-management platform. Its long-term aim is a visually convincing simulated city in which reinforcement-learning (RL) agents learn to control traffic signals, and eventually coordinate across multiple intersections.
 
@@ -39,7 +39,7 @@ A modular monolith: one repository, clear module boundaries, no microservices. T
 
 0. Project initialisation (done)
 1. Godot project setup and 3D environment foundation (done)
-2. Single-intersection simulation (next, awaiting approval)
+2. Single-intersection simulation: data-driven network (done, in review)
 3. Traffic movement and simulation engine
 4. Traditional signal controllers and baselines
 5. RL environment design
@@ -58,10 +58,10 @@ Reference development machine: Windows 11, AMD Ryzen 7 7840HS, RTX 4060 Laptop (
 ## Run the Godot project
 1. Install the **standard** Godot 4.8-stable build (not .NET) from https://godotengine.org/download (portable; no installer).
 2. Open Godot, *Import* `godot/project.godot`, press **F5**. Or run `Godot_v4.8-stable_win64.exe --path godot`.
-3. Controls: `1` City Overview, `2` Intersection, `3` Inspection, `Tab` next view, `Esc` quit.
+3. Controls: `1` City Overview, `2` Intersection, `3` Inspection, `Tab` next view, `O` toggle lane/movement overlay, `Esc` quit.
 4. Headless checks: `powershell -File godot/tests/run_headless_checks.ps1` (set `METROPO_GODOT` to the console exe if not in the default path).
 
-Details and measured performance: [GODOT_FOUNDATION.md](docs/architecture/GODOT_FOUNDATION.md).
+Details and measured performance: [GODOT_FOUNDATION.md](docs/architecture/GODOT_FOUNDATION.md). The road network format and validation rules: [ROAD_NETWORK.md](docs/architecture/ROAD_NETWORK.md).
 
 ## Repository layout
 
@@ -71,10 +71,10 @@ ai/            Python: environment, agents, networks, training, evaluation
 interfaces/    Simulation <-> AI interface specification
 tests/         simulation, ai, integration
 experiments/   Experiment records (configs + summaries, not heavy artifacts)
-configs/       Shared configuration files
+configs/       Shared configuration (road networks in configs/networks/)
 docs/          architecture, requirements, decisions (ADRs), roadmap
 ```
 
 ## Documentation index
 
-- [SRS](docs/requirements/SRS.md) · [System architecture](docs/architecture/SYSTEM_ARCHITECTURE.md) · [Godot foundation](docs/architecture/GODOT_FOUNDATION.md) · [Agent strategy](docs/architecture/AGENT_STRATEGY.md) · [ADRs](docs/decisions/README.md) · [Roadmap](docs/roadmap/DEVELOPMENT_ROADMAP.md) · [Interface requirements](interfaces/README.md)
+- [SRS](docs/requirements/SRS.md) · [System architecture](docs/architecture/SYSTEM_ARCHITECTURE.md) · [Godot foundation](docs/architecture/GODOT_FOUNDATION.md) · [Road network](docs/architecture/ROAD_NETWORK.md) · [Agent strategy](docs/architecture/AGENT_STRATEGY.md) · [ADRs](docs/decisions/README.md) · [Roadmap](docs/roadmap/DEVELOPMENT_ROADMAP.md) · [Interface requirements](interfaces/README.md)

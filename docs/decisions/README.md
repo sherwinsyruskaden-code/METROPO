@@ -11,5 +11,6 @@ Decisions are revisable. To change one, add a new ADR that supersedes it; do not
 | [0005](0005-separate-training-and-rendering.md) | Separate training from rendering |
 | [0006](0006-defer-multi-agent-learning.md) | Defer multi-agent learning |
 | [0007](0007-godot-mobile-renderer-baseline.md) | Godot Mobile renderer as the rendering baseline |
+| [0008](0008-json-road-network-model.md) | JSON road network with plain typed model classes |
 
 Template sections: Context, Decision, Alternatives considered, Advantages, Disadvantages, Consequences.
