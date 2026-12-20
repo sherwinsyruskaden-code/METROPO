@@ -25,6 +25,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		_intersection.set_overlay_visible(not _intersection.is_overlay_visible())
 	elif event.is_action_pressed(&"sim_next_phase"):
 		_runner.next_phase()
+	elif event.is_action_pressed(&"sim_next_controller"):
+		_runner.next_controller()
 	elif event.is_action_pressed(&"sim_pause"):
 		_runner.toggle_pause()
 	elif event.is_action_pressed(&"sim_speed_up"):

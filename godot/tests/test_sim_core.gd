@@ -86,7 +86,7 @@ func _test_config() -> void:
 func _test_architecture_separation() -> void:
 	var offenders: Array[String] = []
 	var forbidden: Array[String] = ["Node3D", "MeshInstance3D", "Camera3D", "get_node(", "extends Node", "MultiMesh", "@onready"]
-	for dir_path: String in ["res://scripts/simulation", "res://scripts/network"]:
+	for dir_path: String in ["res://scripts/simulation", "res://scripts/network", "res://scripts/control"]:
 		for f: String in DirAccess.get_files_at(dir_path):
 			if f.get_extension() != "gd":
 				continue
