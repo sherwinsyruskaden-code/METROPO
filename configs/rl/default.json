@@ -9,5 +9,17 @@
   "intergreen_s": 3.0,
   "detector_range_m": 50.0,
   "queue_cap_vehicles": 20,
-  "reward": {"halted_vehicle_scale": 10.0, "switch_penalty": 0.0}
+  "reward": {
+    "halted_vehicle_scale": 10.0,
+    "switch_penalty": 0.0
+  },
+  "action_mode": "relative",
+  "phase_cycle": [
+    "PH_NS_THROUGH",
+    "PH_N_PROTECTED",
+    "PH_S_PROTECTED",
+    "PH_EW_THROUGH",
+    "PH_E_PROTECTED",
+    "PH_W_PROTECTED"
+  ]
 }

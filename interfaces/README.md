@@ -15,15 +15,17 @@ Every request has `"cmd"`. Every response has `"ok"`; failures are `{"ok": false
 | Request | Response (besides `ok`) |
 |---|---|
 | `{"cmd":"hello"}` | `protocol` (int, must equal 1), `intersections` (list of ids), `spec` (see below) |
-| `{"cmd":"reset","seed":int,"scenario":"medium_balanced"}` (`scenario` optional) | `obs`, `info` |
+| `{"cmd":"reset","seed":int,"scenario":"medium_balanced","controller":"actuated"}` (`scenario`, `controller` optional) | `obs`, `info` |
 | `{"cmd":"step","actions":{"I0":2}}` | `obs`, `reward`, `terminated`, `truncated`, `info` |
 | `{"cmd":"close"}` | `{"ok":true}` then Godot exits |
 
 `obs`, `reward` and `actions` are objects keyed by intersection id, so several intersections fit in one message (Phase 8+). With one intersection the id is `"I0"`.
 
-`spec` (per intersection id): `obs_size`, `obs_names`, `n_actions`, `action_names` (phase ids), `decision_interval_s`, `episode_s`, `min_green_s`, `intergreen_s`. Python reads shapes from here and never hard-codes them.
+`spec` (per intersection id): `obs_size`, `obs_names`, `n_actions`, `action_names`, `action_mode` (`relative`: action k selects the k-th phase after the current one in the configured phase cycle, 0 = keep; `absolute`: action k selects phase k), `decision_interval_s`, `episode_s`, `min_green_s`, `intergreen_s`. Python reads shapes from here and never hard-codes them.
 
-`info` contains scalar metrics (time, exited, halted, pending, collisions, phase, ...). `truncated` is true at the episode time limit; `terminated` is never true yet (no failure states).
+`controller` (optional): `fixed_time` or `actuated` makes Godot's own baseline controller drive the signals (actions are ignored) with the same reward and metrics, for fair evaluation.
+
+`info` contains scalar metrics (time, exited, halted, pending, collisions, phase, ...); on the final step also `episode_metrics` (the same summary the baseline runner reports). `truncated` is true at the episode time limit; `terminated` is never true yet (no failure states).
 
 ## Rules
 1. Determinism: identical `reset` seed/scenario plus identical actions give identical responses.

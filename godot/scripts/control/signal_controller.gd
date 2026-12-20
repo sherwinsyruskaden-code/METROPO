@@ -65,6 +65,11 @@ func is_clearing() -> bool:
 	return _clearing
 
 
+## The phase that is green now, or the one that will be green after the clearance.
+func effective_phase_id() -> String:
+	return _target_phase_id if _clearing else current_phase_id
+
+
 # -- hooks for subclasses ------------------------------------------------------
 
 func _first_phase() -> String:

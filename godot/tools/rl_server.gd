@@ -84,7 +84,7 @@ func _handle(line: String) -> bool:
 			_send({"ok": true, "protocol": PROTOCOL, "intersections": [_env.intersection_id],
 					"spec": {_env.intersection_id: _env.spec()}})
 		"reset":
-			if not _env.reset(int(req.get("seed", 0)), str(req.get("scenario", ""))):
+			if not _env.reset(int(req.get("seed", 0)), str(req.get("scenario", "")), str(req.get("controller", ""))):
 				_send({"ok": false, "error": "reset failed: %s" % [_env.errors]})
 			else:
 				_send({"ok": true, "obs": {_env.intersection_id: _env.observation()},
