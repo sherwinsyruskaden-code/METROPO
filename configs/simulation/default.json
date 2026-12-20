@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "description": "Default traffic simulation parameters (SI units).",
+  "time_step_s": 0.1,
+  "seed": 1,
+  "vehicle": {
+    "length_m": 4.5,
+    "width_m": 1.8,
+    "min_gap_m": 2.0,
+    "max_accel_mps2": 2.0,
+    "comfort_decel_mps2": 3.0,
+    "max_decel_mps2": 9.0,
+    "time_headway_s": 1.5,
+    "desired_speed_mps": 13.9,
+    "desired_speed_variation": 0.1
+  },
+  "speed_limits_mps": {"lane": 13.9, "straight": 11.0, "left": 6.0, "right": 5.0},
+  "stop_line_offset_m": 5.0,
+  "spawn_gap_m": 6.0,
+  "demand": {
+    "approaches": {
+      "AP_N": {"rate_vph": 300, "turn_split": {"straight": 0.6, "left": 0.2, "right": 0.2}},
+      "AP_E": {"rate_vph": 300, "turn_split": {"straight": 0.6, "left": 0.2, "right": 0.2}},
+      "AP_S": {"rate_vph": 300, "turn_split": {"straight": 0.6, "left": 0.2, "right": 0.2}},
+      "AP_W": {"rate_vph": 300, "turn_split": {"straight": 0.6, "left": 0.2, "right": 0.2}}
+    },
+    "profile": [[0, 1.0]]
+  }
+}

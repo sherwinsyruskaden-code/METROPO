@@ -33,6 +33,7 @@ Get-ChildItem -Path (Join-Path $project "scripts"), (Join-Path $project "tests")
 }
 Step "test_network_model.gd (Phase 2: model, loader, validator, conflicts)" { & $Godot --headless --path $project --script res://tests/test_network_model.gd }
 Step "test_network_scene.gd (Phase 2: scene consumes network)" { & $Godot --headless --path $project --script res://tests/test_network_scene.gd }
+Step "test_sim_core.gd (Phase 3: traffic simulation engine)" { & $Godot --headless --path $project --script res://tests/test_sim_core.gd }
 Step "validate_project.gd (structure + camera checks)" { & $Godot --headless --path $project --script res://tests/validate_project.gd }
 Step "run main scene headless for 120 frames" { & $Godot --headless --path $project --quit-after 120 }
 
