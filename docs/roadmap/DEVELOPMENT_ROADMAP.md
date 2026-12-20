@@ -42,7 +42,7 @@ Common to all phases: update README status and docs; small reviewable commits; r
 - **Acceptance**: baselines run on identical scenarios and seeds; results reproducible; metrics documented.
 - **Testing**: controller unit tests; scenario reproducibility test.
 
-## Phase 5 — Reinforcement-learning environment design
+## Phase 5 — Reinforcement-learning environment design (complete)
 - **Objectives**: specify and build the Godot↔Python interface and Gym-style environment.
 - **Deliverables**: interface spec in `interfaces/`, transport ADR, `ai/environment` with observation/action/reward definitions and rationale, random-policy and baseline-via-env runs.
 - **Dependencies**: Phase 4; Python environment set up (approval for dependencies).

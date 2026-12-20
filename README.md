@@ -1,6 +1,8 @@
 # METROPO
 
-> **Status: Phase 4 complete — signal controllers and baselines.** Fixed-time and vehicle-actuated controllers, five demand scenarios and a baseline runner (`docs/architecture/SIGNAL_CONTROL.md`); key `C` cycles controllers in the visual app. No AI yet.
+> **Status: Phase 5 complete — RL environment and Godot-Python interface.** `MetropoEnv` (Python, Gymnasium-style) drives the headless Godot simulation over a loopback JSON protocol (`interfaces/README.md`); see `docs/architecture/RL_ENVIRONMENT.md`. No learning agent yet (Phase 6).
+>
+> Earlier: Phase 4 — signal controllers and baselines. Fixed-time and vehicle-actuated controllers, five demand scenarios and a baseline runner (`docs/architecture/SIGNAL_CONTROL.md`); key `C` cycles controllers in the visual app. No AI yet.
 >
 > Earlier: Phase 3 — traffic movement and simulation engine. Vehicles (IDM car following, claim-based junction admission, seeded demand) run in a deterministic node-free engine, headless at ~500x real time and visualised in `godot/` (keys: P next phase, Space pause, [ ] speed). Details: `docs/architecture/TRAFFIC_ENGINE.md`.
 >

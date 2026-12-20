@@ -1,0 +1,9 @@
+{
+  "scenario": "medium_balanced",
+  "episodes": 3,
+  "decisions": 1080,
+  "wall_s": 14.24,
+  "decisions_per_s": 75.9,
+  "sim_s_per_wall_s": 379.3,
+  "hello_roundtrip_ms": 1.94
+}
