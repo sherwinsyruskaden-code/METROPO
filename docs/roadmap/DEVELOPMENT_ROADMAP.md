@@ -49,7 +49,7 @@ Common to all phases: update README status and docs; small reviewable commits; r
 - **Acceptance**: `reset/step` contract honoured; deterministic given seed; timeouts handled; round-trip cost per step measured.
 - **Testing**: env contract tests, protocol tests, integration test running headless Godot from Python.
 
-## Phase 6 — Single-agent PPO implementation and training
+## Phase 6 — Single-agent PPO implementation and training (complete)
 - **Objectives**: small PPO agent controlling one intersection; understand and debug training.
 - **Deliverables**: PPO implementation, small networks, training script with seeds/config/checkpoints, logging.
 - **Dependencies**: Phase 5; PyTorch install approved (CPU first).

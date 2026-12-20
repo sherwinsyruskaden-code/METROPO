@@ -1,0 +1,16 @@
+scenario         controller     return  travel_s  thru_vph   queue  unserved  coll
+heavy_balanced   actuated      -2878.7     101.9    1521.2    33.6     143.6     0
+heavy_balanced   fixed_time    -2971.0      95.4    1457.2    29.0     158.4     0
+heavy_balanced   ppo           -2572.1      87.2    1561.2    26.7     154.6     0
+light_balanced   actuated        -79.7      31.4     598.8     2.2       4.8     0
+light_balanced   fixed_time     -183.5      49.8     593.2     5.1       8.2     0
+light_balanced   ppo             -88.7      33.9     594.8     2.5       6.2     0
+medium_balanced  actuated       -691.5      75.5    1137.6    17.6      34.4     0
+medium_balanced  fixed_time     -986.3      83.6    1116.4    19.1      46.8     0
+medium_balanced  ppo            -319.2      49.0    1150.0     8.7      22.4     0
+ns_dominant      actuated      -1031.0      71.6    1204.8    16.5      53.4     0
+ns_dominant      fixed_time    -1847.8      81.0    1091.6    17.5     102.4     0
+ns_dominant      ppo            -378.1      49.8    1264.8     9.2      23.2     0
+rush_profile     actuated       -777.2      79.2     986.8    15.4       7.8     0
+rush_profile     fixed_time     -944.7      82.3     940.4    15.6      21.2     0
+rush_profile     ppo            -495.5      64.2     986.4    10.6       7.0     0

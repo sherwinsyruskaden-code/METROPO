@@ -1,6 +1,8 @@
 # METROPO
 
-> **Status: Phase 5 complete — RL environment and Godot-Python interface.** `MetropoEnv` (Python, Gymnasium-style) drives the headless Godot simulation over a loopback JSON protocol (`interfaces/README.md`); see `docs/architecture/RL_ENVIRONMENT.md`. No learning agent yet (Phase 6).
+> **Status: Phase 6 complete — single-agent PPO.** A small in-repo PPO (PyTorch, CPU) trained for 67 min beats the fixed-time and actuated baselines on 4 of 5 demand scenarios (5 seeds; see `docs/architecture/TRAINING.md`, including the failed first attempts). Rigorous multi-seed evaluation is Phase 7.
+>
+> Earlier: Phase 5 — RL environment and Godot-Python interface. `MetropoEnv` (Python, Gymnasium-style) drives the headless Godot simulation over a loopback JSON protocol (`interfaces/README.md`); see `docs/architecture/RL_ENVIRONMENT.md`. No learning agent yet (Phase 6).
 >
 > Earlier: Phase 4 — signal controllers and baselines. Fixed-time and vehicle-actuated controllers, five demand scenarios and a baseline runner (`docs/architecture/SIGNAL_CONTROL.md`); key `C` cycles controllers in the visual app. No AI yet.
 >
