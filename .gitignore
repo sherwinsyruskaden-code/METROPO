@@ -44,3 +44,6 @@ secrets/
 # Logs / temp
 *.log
 tmp/
+
+# Trained policies are model checkpoints (export with python -m metropo.export_policy)
+experiments/policies/

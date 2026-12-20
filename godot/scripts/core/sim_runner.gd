@@ -12,7 +12,7 @@ signal status_changed(text: String)
 
 const SPEEDS: Array[float] = [0.5, 1.0, 2.0, 4.0, 8.0]
 const STATUS_INTERVAL_S: float = 0.25
-const MODES: Array[String] = ["manual", "fixed_time", "actuated"]
+const MODES: Array[String] = ["manual", "fixed_time", "actuated", "ppo"]
 
 var sim: TrafficSim
 var paused: bool = false
@@ -61,7 +61,13 @@ func next_controller() -> void:
 		return
 	_mode_index = (_mode_index + 1) % MODES.size()
 	controller = null
-	if MODES[_mode_index] != "manual":
+	if MODES[_mode_index] == "ppo":
+		controller = _make_policy_controller()
+		if controller == null:
+			_mode_index = 0
+		else:
+			controller.reset()
+	elif MODES[_mode_index] != "manual":
 		var errors: Array[String] = []
 		controller = ControllerLoader.create(MODES[_mode_index], _network, controller_config_path, errors)
 		if controller == null:
@@ -70,6 +76,26 @@ func next_controller() -> void:
 		else:
 			controller.reset()
 	_emit_status()
+
+
+## Trained policy from the path in configs/rl/default.json (export it with
+## python -m metropo.export_policy). Returns null with a warning if unavailable.
+func _make_policy_controller() -> SignalController:
+	var env: RlEnvironment = RlEnvironment.create()
+	if not env.errors.is_empty():
+		push_warning("RL config: %s" % [env.errors])
+		return null
+	var policy: PolicyNet = PolicyNet.load_file("res://../" + env.policy_path)
+	if not policy.errors.is_empty():
+		push_warning("No usable policy (%s). Export one first." % [policy.errors])
+		return null
+	var obs := RlObservation.new()
+	obs.setup(_network, env.phase_cycle, env.detector_range_m, env.queue_cap)
+	var ctrl := PolicyController.new()
+	if not ctrl.attach(_network, policy, obs, env.min_green_s, env.intergreen_s, env.decision_interval_s):
+		push_warning("Policy does not fit the environment: %s" % [ctrl.errors])
+		return null
+	return ctrl
 
 
 ## Manual mode: cycle through the phases, then "all red", then back to the first phase.

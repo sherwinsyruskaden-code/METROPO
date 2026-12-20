@@ -2,7 +2,7 @@ class_name Hud
 extends CanvasLayer
 ## Minimal on-screen text: current view, FPS (refreshed twice a second) and controls.
 
-const CONTROLS_TEXT: String = "[1][2][3] Views  [Tab] Next view  [O] Overlay  [C] Signal controller  [P] Next phase (manual)  [Space] Pause  [ [ ] ] Sim speed  [Esc] Quit"
+const CONTROLS_TEXT: String = "[1][2][3] Views  [Tab] Next view  [O] Overlay  [C] Controller (manual/fixed/actuated/ppo)  [P] Next phase (manual)  [Space] Pause  [ [ ] ] Sim speed  [Esc] Quit"
 const LEGEND_TEXT: String = "Overlay: green = straight, orange = left turn, blue = right turn, grey = lane centre line"
 
 var _view_name: String = ""

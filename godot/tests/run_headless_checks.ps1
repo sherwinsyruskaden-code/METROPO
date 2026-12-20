@@ -35,6 +35,7 @@ Step "test_network_model.gd (Phase 2: model, loader, validator, conflicts)" { & 
 Step "test_network_scene.gd (Phase 2: scene consumes network)" { & $Godot --headless --path $project --script res://tests/test_network_scene.gd }
 Step "test_sim_core.gd (Phase 3: traffic simulation engine)" { & $Godot --headless --path $project --script res://tests/test_sim_core.gd }
 Step "test_controllers.gd (Phase 4: controllers, scenarios, reproducibility)" { & $Godot --headless --path $project --script res://tests/test_controllers.gd }
+Step "test_policy.gd (Phase 7: policy inference parity)" { & $Godot --headless --path $project --script res://tests/test_policy.gd }
 Step "validate_project.gd (structure + camera checks)" { & $Godot --headless --path $project --script res://tests/validate_project.gd }
 Step "run main scene headless for 120 frames" { & $Godot --headless --path $project --quit-after 120 }
 

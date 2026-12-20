@@ -21,5 +21,6 @@
     "PH_EW_THROUGH",
     "PH_E_PROTECTED",
     "PH_W_PROTECTED"
-  ]
+  ],
+  "policy_path": "experiments/policies/ppo_policy.json"
 }

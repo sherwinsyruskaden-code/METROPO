@@ -25,6 +25,7 @@ var detector_range_m: float = 50.0
 var queue_cap: float = 20.0
 var halted_scale: float = 10.0
 var switch_penalty: float = 0.0
+var policy_path: String = "experiments/policies/ppo_policy.json"
 ## "relative": action k = k-th phase after the current one in `phase_cycle` (0 = keep).
 ## "absolute": action k = phase_cycle[k].
 var action_mode: String = "relative"
@@ -39,7 +40,7 @@ var controller_name: String = "rl"
 var _active: SignalController = null     # RL controller, or a baseline when evaluating
 var _collector := MetricsCollector.new()
 
-var _in_lanes: Array[NetLane] = []
+var _observation := RlObservation.new()
 var _phase_ids: Array[String] = []
 var _done: bool = true
 
@@ -65,6 +66,7 @@ static func create(config_path: String = "res://../configs/rl/default.json") -> 
 	e.halted_scale = float(r.get("halted_vehicle_scale", e.halted_scale))
 	e.switch_penalty = float(r.get("switch_penalty", e.switch_penalty))
 	e.action_mode = str(d.get("action_mode", e.action_mode))
+	e.policy_path = str(d.get("policy_path", e.policy_path))
 	for p: Variant in d.get("phase_cycle", []) as Array:
 		e.phase_cycle.append(str(p))
 	if not ["relative", "absolute"].has(e.action_mode):
@@ -79,9 +81,6 @@ static func create(config_path: String = "res://../configs/rl/default.json") -> 
 
 
 func _index_network() -> void:
-	for a: NetApproach in network.approaches:
-		for l: NetLane in network.lanes_of(a.id, NetLane.DIR_IN):
-			_in_lanes.append(l)
 	for p: NetSignalPhase in network.signal_phases:
 		_phase_ids.append(p.id)
 	if phase_cycle.is_empty():
@@ -94,21 +93,11 @@ func _index_network() -> void:
 		errors.append("E_RL: phase_cycle must list every network phase exactly once")
 	_phase_ids.assign(phase_cycle)
 	controller.setup(network, min_green_s, intergreen_s)
+	_observation.setup(network, phase_cycle, detector_range_m, queue_cap)
 
 
 func obs_names() -> Array[String]:
-	var names: Array[String] = []
-	for l: NetLane in _in_lanes:
-		names.append("halted_%s" % l.id)
-	for l: NetLane in _in_lanes:
-		names.append("near_%s" % l.id)
-	for a: NetApproach in network.approaches:
-		names.append("pending_%s" % a.id)
-	for p: String in _phase_ids:
-		names.append("phase_%s" % p)
-	names.append("all_red")
-	names.append("green_elapsed")
-	return names
+	return _observation.names()
 
 
 func _action_names() -> Array[String]:
@@ -161,30 +150,7 @@ func reset(seed_value: int, scenario: String = "", baseline: String = "") -> boo
 
 
 func observation() -> Array[float]:
-	var out: Array[float] = []
-	var halted: Array[float] = []
-	var near: Array[float] = []
-	for l: NetLane in _in_lanes:
-		var seg: SimSegment = sim.lane_segment(l.id)
-		var limit_s: float = seg.length_m - detector_range_m
-		var h: int = 0
-		var n: int = 0
-		for v: SimVehicle in seg.vehicles:
-			if v.v < HALTED_MPS:
-				h += 1
-			if v.s >= limit_s:
-				n += 1
-		halted.append(minf(float(h) / queue_cap, 1.0))
-		near.append(minf(float(n) / queue_cap, 1.0))
-	out.append_array(halted)
-	out.append_array(near)
-	for a: NetApproach in network.approaches:
-		out.append(minf(float(sim.pending_arrivals_of(a.id)) / queue_cap, 1.0))
-	for p: String in _phase_ids:
-		out.append(1.0 if (p == _active.current_phase_id and not _active.is_clearing()) else 0.0)
-	out.append(1.0 if _active.is_clearing() else 0.0)
-	out.append(minf(_active.green_elapsed_s / 60.0, 1.0))
-	return out
+	return _observation.build(sim, _active)
 
 
 ## Apply one decision. `action` indexes the phase list. Returns
