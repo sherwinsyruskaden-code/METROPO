@@ -181,11 +181,14 @@ def main() -> None:
     p.add_argument("--config", type=Path, required=True)
     p.add_argument("--out", type=Path, required=True)
     p.add_argument("--updates", type=int, help="override the number of updates (smoke tests)")
+    p.add_argument("--seed", type=int, help="override the config seed")
     p.add_argument("--godot", type=str, default=None)
     a = p.parse_args()
     cfg = json.loads(a.config.read_text())
     if a.updates:
         cfg["updates"] = a.updates
+    if a.seed is not None:
+        cfg["seed"] = a.seed
     train(cfg, a.out, a.godot)
 
 

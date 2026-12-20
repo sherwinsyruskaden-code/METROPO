@@ -90,3 +90,21 @@ def test_training_smoke(tmp_path):
     assert out.exists() and (tmp_path / "progress.csv").exists()
     net = load_checkpoint(out)
     assert net.obs_size == 28 and net.n_actions == 6
+
+
+def test_bootstrap_and_paired_comparison_are_reproducible():
+    from metropo.evaluate import bootstrap_ci, paired_comparison
+
+    x = np.array([1.0, 2.0, 3.0, 4.0, 5.0])
+    assert bootstrap_ci(x) == bootstrap_ci(x)
+    lo, hi = bootstrap_ci(x)
+    assert lo <= 3.0 <= hi
+    rows = [
+        {"scenario": "s", "controller": c, "seed": i, "return": base + i}
+        for c, base in (("ref", -10.0), ("cand", -5.0))
+        for i in range(8)
+    ]
+    out = paired_comparison(rows, ["cand"], "ref", "return", True)[0]
+    assert out["mean_diff"] == 5.0 and out["share_better"] == 1.0 and out["n"] == 8
+    worse = paired_comparison(rows, ["cand"], "ref", "return", False)[0]
+    assert worse["share_better"] == 0.0
