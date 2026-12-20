@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "description": "Baseline signal controller parameters (seconds). intergreen_s is an all-red clearance between phases.",
+  "intergreen_s": 3.0,
+  "fixed_time": {
+    "plan": [
+      {"phase": "PH_NS_THROUGH", "green_s": 25},
+      {"phase": "PH_N_PROTECTED", "green_s": 10},
+      {"phase": "PH_S_PROTECTED", "green_s": 10},
+      {"phase": "PH_EW_THROUGH", "green_s": 25},
+      {"phase": "PH_E_PROTECTED", "green_s": 10},
+      {"phase": "PH_W_PROTECTED", "green_s": 10}
+    ]
+  },
+  "actuated": {
+    "order": ["PH_NS_THROUGH", "PH_N_PROTECTED", "PH_S_PROTECTED", "PH_EW_THROUGH", "PH_E_PROTECTED", "PH_W_PROTECTED"],
+    "min_green_s": 6,
+    "max_green_s": 35,
+    "gap_s": 3,
+    "detector_range_m": 35
+  }
+}

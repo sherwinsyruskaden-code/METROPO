@@ -55,6 +55,13 @@ func get_connection(connection_id: String) -> NetConnection:
 	return _connection_by_id.get(connection_id) as NetConnection
 
 
+func has_phase(phase_id: String) -> bool:
+	for p: NetSignalPhase in signal_phases:
+		if p.id == phase_id:
+			return true
+	return false
+
+
 func get_group(group_id: String) -> NetSignalGroup:
 	return _group_by_id.get(group_id) as NetSignalGroup
 
