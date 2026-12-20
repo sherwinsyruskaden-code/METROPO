@@ -51,6 +51,18 @@ static func turn_path(p0: Vector2, dir0: Vector2, p2: Vector2, dir2: Vector2) ->
 	return out
 
 
+## Smallest distance between two polylines (metres), measured vertex-to-segment.
+static func polyline_distance(a: PackedVector2Array, b: PackedVector2Array) -> float:
+	var best: float = INF
+	for p: Vector2 in a:
+		for j: int in range(1, b.size()):
+			best = minf(best, p.distance_to(Geometry2D.get_closest_point_to_segment(p, b[j - 1], b[j])))
+	for p: Vector2 in b:
+		for i: int in range(1, a.size()):
+			best = minf(best, p.distance_to(Geometry2D.get_closest_point_to_segment(p, a[i - 1], a[i])))
+	return best
+
+
 static func polylines_intersect(a: PackedVector2Array, b: PackedVector2Array) -> bool:
 	for i: int in range(1, a.size()):
 		for j: int in range(1, b.size()):

@@ -57,8 +57,10 @@
   ],
   "signal_phases": [
     {"id": "PH_NS_THROUGH", "name": "North-South through and right", "green_groups": ["SG_N_thru", "SG_S_thru"]},
-    {"id": "PH_NS_LEFT", "name": "North-South protected left", "green_groups": ["SG_N_left", "SG_S_left"]},
     {"id": "PH_EW_THROUGH", "name": "East-West through and right", "green_groups": ["SG_E_thru", "SG_W_thru"]},
-    {"id": "PH_EW_LEFT", "name": "East-West protected left", "green_groups": ["SG_E_left", "SG_W_left"]}
+    {"id": "PH_N_PROTECTED", "name": "North all movements", "green_groups": ["SG_N_thru", "SG_N_left"]},
+    {"id": "PH_S_PROTECTED", "name": "South all movements", "green_groups": ["SG_S_thru", "SG_S_left"]},
+    {"id": "PH_E_PROTECTED", "name": "East all movements", "green_groups": ["SG_E_thru", "SG_E_left"]},
+    {"id": "PH_W_PROTECTED", "name": "West all movements", "green_groups": ["SG_W_thru", "SG_W_left"]}
   ]
 }

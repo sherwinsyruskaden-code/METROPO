@@ -67,7 +67,7 @@ func _test_valid_fixture() -> void:
 	var errs: Array[String] = NetworkValidator.validate(net)
 	_check(errs.is_empty(), "fixture validates with no errors %s" % [errs])
 	_check(net.approaches.size() == 4 and net.lanes.size() == 16, "4 approaches, 16 lanes")
-	_check(net.connections.size() == 16 and net.signal_groups.size() == 8 and net.signal_phases.size() == 4, "16 connections, 8 groups, 4 phases")
+	_check(net.connections.size() == 16 and net.signal_groups.size() == 8 and net.signal_phases.size() == 6, "16 connections, 8 groups, 6 phases")
 	var ids: Dictionary = {}
 	for l: NetLane in net.lanes:
 		ids[l.id] = true
@@ -99,7 +99,8 @@ func _test_geometry_and_conflicts() -> void:
 	_check(NetConflicts.reason(c.call("CN_N_in1_right"), c.call("CN_E_in1_straight")) == "merge", "right turn and through movement merge into the same out lane")
 	_check(NetConflicts.reason(c.call("CN_N_in0_straight"), c.call("CN_S_in0_straight")) == "", "opposing through movements do not conflict")
 	_check(NetConflicts.reason(c.call("CN_N_in0_left"), c.call("CN_N_in0_straight")) == "", "movements diverging from one lane do not conflict")
-	_check(NetConflicts.reason(c.call("CN_N_in0_left"), c.call("CN_S_in0_left")) == "", "opposing protected left turns do not conflict")
+	_check(NetConflicts.reason(c.call("CN_N_in0_left"), c.call("CN_S_in0_left")) == "near", "opposing left turns conflict: their paths pass closer than a vehicle width")
+	_check(NetConflicts.reason(c.call("CN_N_in0_left"), c.call("CN_N_in1_straight")) == "", "a left turn and the adjacent same-approach through lane do not conflict")
 	_check(NetConflicts.reason(c.call("CN_N_in0_left"), c.call("CN_N_in0_left")) == "", "a movement does not conflict with itself")
 
 
@@ -136,11 +137,12 @@ func _test_invalid_cases() -> void:
 		["connection in two groups", "E_CONN_MULTI_GROUP", func(d: Dictionary) -> void: _by_id(d["signal_groups"], "SG_N_left")["connections"] = ["CN_N_in0_left", "CN_N_in0_straight"]],
 		["connection in no group", "E_CONN_NO_GROUP", func(d: Dictionary) -> void: _by_id(d["signal_groups"], "SG_N_thru")["connections"] = ["CN_N_in0_straight", "CN_N_in1_straight"]],
 		["no phases", "E_NO_PHASES", func(d: Dictionary) -> void: d["signal_phases"] = []],
-		["empty phase", "E_PHASE_EMPTY", func(d: Dictionary) -> void: _by_id(d["signal_phases"], "PH_NS_LEFT")["green_groups"] = []],
-		["phase references unknown group", "E_PHASE_GROUP", func(d: Dictionary) -> void: _by_id(d["signal_phases"], "PH_NS_LEFT")["green_groups"] = ["SG_NOPE"]],
-		["phase lists a group twice", "E_PHASE_DUP_GROUP", func(d: Dictionary) -> void: _by_id(d["signal_phases"], "PH_NS_LEFT")["green_groups"] = ["SG_N_left", "SG_N_left", "SG_S_left"]],
-		["group never green", "E_GROUP_NEVER_GREEN", func(d: Dictionary) -> void: _by_id(d["signal_phases"], "PH_EW_LEFT")["green_groups"] = ["SG_W_left"]],
-		["phase with crossing movements (left vs opposing through)", "E_PHASE_CONFLICT", func(d: Dictionary) -> void: _by_id(d["signal_phases"], "PH_NS_LEFT")["green_groups"] = ["SG_N_left", "SG_S_thru"]],
+		["empty phase", "E_PHASE_EMPTY", func(d: Dictionary) -> void: _by_id(d["signal_phases"], "PH_N_PROTECTED")["green_groups"] = []],
+		["phase references unknown group", "E_PHASE_GROUP", func(d: Dictionary) -> void: _by_id(d["signal_phases"], "PH_N_PROTECTED")["green_groups"] = ["SG_NOPE"]],
+		["phase lists a group twice", "E_PHASE_DUP_GROUP", func(d: Dictionary) -> void: _by_id(d["signal_phases"], "PH_N_PROTECTED")["green_groups"] = ["SG_N_left", "SG_N_left", "SG_N_thru"]],
+		["group never green", "E_GROUP_NEVER_GREEN", func(d: Dictionary) -> void: _by_id(d["signal_phases"], "PH_W_PROTECTED")["green_groups"] = ["SG_W_thru"]],
+		["phase with crossing movements (left vs opposing through)", "E_PHASE_CONFLICT", func(d: Dictionary) -> void: _by_id(d["signal_phases"], "PH_N_PROTECTED")["green_groups"] = ["SG_N_left", "SG_S_thru"]],
+		["phase with opposing left turns (near conflict)", "E_PHASE_CONFLICT", func(d: Dictionary) -> void: _by_id(d["signal_phases"], "PH_N_PROTECTED")["green_groups"] = ["SG_N_left", "SG_S_left"]],
 		["phase with crossing movements (perpendicular through)", "E_PHASE_CONFLICT", func(d: Dictionary) -> void: _by_id(d["signal_phases"], "PH_NS_THROUGH")["green_groups"] = ["SG_N_thru", "SG_E_thru"]],
 		["unsupported schema version", "E_SCHEMA_VERSION", func(d: Dictionary) -> void: d["schema_version"] = 99],
 	]
