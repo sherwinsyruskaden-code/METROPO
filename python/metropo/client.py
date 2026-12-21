@@ -39,7 +39,11 @@ def _free_port() -> int:
 
 class GodotClient:
     def __init__(
-        self, godot_exe: str | None = None, timeout_s: float = 60.0, project: Path | None = None
+        self,
+        godot_exe: str | None = None,
+        timeout_s: float = 60.0,
+        project: Path | None = None,
+        config: str | None = None,
     ) -> None:
         exe = find_godot(godot_exe)
         if exe is None:
@@ -57,6 +61,7 @@ class GodotClient:
                 "res://tools/rl_server.gd",
                 "--",
                 f"--port={port}",
+                *([f"--config={config}"] if config else []),
             ],
             stdout=subprocess.DEVNULL,
             stderr=subprocess.DEVNULL,
