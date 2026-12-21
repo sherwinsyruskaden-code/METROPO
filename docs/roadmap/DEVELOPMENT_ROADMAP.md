@@ -63,7 +63,7 @@ Common to all phases: update README status and docs; small reviewable commits; r
 - **Acceptance**: results reported with variability across seeds; limitations stated honestly, including if the agent does not beat baselines.
 - **Testing**: evaluation determinism test; re-run reproduces recorded numbers within documented tolerance.
 
-## Phase 8 — Multiple independent PPO agents
+## Phase 8 — Multiple independent PPO agents (complete)
 - **Objectives**: multi-intersection network; one independent PPO agent per intersection.
 - **Deliverables**: multi-intersection scenario, multi-agent environment wrapper, training/evaluation updates.
 - **Dependencies**: Phase 7; interface supports multiple intersections.

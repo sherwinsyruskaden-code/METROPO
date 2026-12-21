@@ -16,5 +16,6 @@ Decisions are revisable. To change one, add a new ADR that supersedes it; do not
 | [0010](0010-signal-controller-interface.md) | Controller interface that owns the phase state machine |
 | [0011](0011-godot-python-transport.md) | Loopback TCP, JSON lines, dependency-light Python package |
 | [0012](0012-own-ppo-in-pytorch.md) | A small in-repo PPO on PyTorch (CPU) |
+| [0013](0013-linked-corridor-for-multi-agent.md) | Multi-intersection = linked corridor of single-intersection sims |
 
 Template sections: Context, Decision, Alternatives considered, Advantages, Disadvantages, Consequences.

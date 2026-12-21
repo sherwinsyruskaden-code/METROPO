@@ -1,0 +1,977 @@
+[
+ {
+  "scenario": "heavy_balanced",
+  "metric": "return",
+  "reference": "actuated",
+  "candidates": [
+   "ppo_zero_shot"
+  ],
+  "n": 8,
+  "mean_diff": 1610.85,
+  "ci95": [
+   1147.42,
+   2081.79
+  ],
+  "share_better": 1.0
+ },
+ {
+  "scenario": "light_balanced",
+  "metric": "return",
+  "reference": "actuated",
+  "candidates": [
+   "ppo_zero_shot"
+  ],
+  "n": 8,
+  "mean_diff": 25.3,
+  "ci95": [
+   -1.93,
+   56.11
+  ],
+  "share_better": 0.875
+ },
+ {
+  "scenario": "medium_balanced",
+  "metric": "return",
+  "reference": "actuated",
+  "candidates": [
+   "ppo_zero_shot"
+  ],
+  "n": 8,
+  "mean_diff": 959.46,
+  "ci95": [
+   850.93,
+   1076.99
+  ],
+  "share_better": 1.0
+ },
+ {
+  "scenario": "ns_dominant",
+  "metric": "return",
+  "reference": "actuated",
+  "candidates": [
+   "ppo_zero_shot"
+  ],
+  "n": 8,
+  "mean_diff": 2630.41,
+  "ci95": [
+   2257.32,
+   3008.91
+  ],
+  "share_better": 1.0
+ },
+ {
+  "scenario": "rush_profile",
+  "metric": "return",
+  "reference": "actuated",
+  "candidates": [
+   "ppo_zero_shot"
+  ],
+  "n": 8,
+  "mean_diff": 616.09,
+  "ci95": [
+   458.76,
+   774.43
+  ],
+  "share_better": 1.0
+ },
+ {
+  "scenario": "heavy_balanced",
+  "metric": "mean_travel_time_s",
+  "reference": "actuated",
+  "candidates": [
+   "ppo_zero_shot"
+  ],
+  "n": 8,
+  "mean_diff": -13.97,
+  "ci95": [
+   -16.51,
+   -11.57
+  ],
+  "share_better": 1.0
+ },
+ {
+  "scenario": "light_balanced",
+  "metric": "mean_travel_time_s",
+  "reference": "actuated",
+  "candidates": [
+   "ppo_zero_shot"
+  ],
+  "n": 8,
+  "mean_diff": 0.05,
+  "ci95": [
+   -1.79,
+   1.79
+  ],
+  "share_better": 0.375
+ },
+ {
+  "scenario": "medium_balanced",
+  "metric": "mean_travel_time_s",
+  "reference": "actuated",
+  "candidates": [
+   "ppo_zero_shot"
+  ],
+  "n": 8,
+  "mean_diff": -25.61,
+  "ci95": [
+   -27.58,
+   -23.74
+  ],
+  "share_better": 1.0
+ },
+ {
+  "scenario": "ns_dominant",
+  "metric": "mean_travel_time_s",
+  "reference": "actuated",
+  "candidates": [
+   "ppo_zero_shot"
+  ],
+  "n": 8,
+  "mean_diff": -17.21,
+  "ci95": [
+   -19.11,
+   -15.29
+  ],
+  "share_better": 1.0
+ },
+ {
+  "scenario": "rush_profile",
+  "metric": "mean_travel_time_s",
+  "reference": "actuated",
+  "candidates": [
+   "ppo_zero_shot"
+  ],
+  "n": 8,
+  "mean_diff": -12.64,
+  "ci95": [
+   -16.08,
+   -9.13
+  ],
+  "share_better": 1.0
+ },
+ {
+  "scenario": "heavy_balanced",
+  "metric": "vehicles_unserved",
+  "reference": "actuated",
+  "candidates": [
+   "ppo_zero_shot"
+  ],
+  "n": 8,
+  "mean_diff": -52.75,
+  "ci95": [
+   -78.63,
+   -25.0
+  ],
+  "share_better": 0.875
+ },
+ {
+  "scenario": "light_balanced",
+  "metric": "vehicles_unserved",
+  "reference": "actuated",
+  "candidates": [
+   "ppo_zero_shot"
+  ],
+  "n": 8,
+  "mean_diff": -3.38,
+  "ci95": [
+   -7.88,
+   1.62
+  ],
+  "share_better": 0.75
+ },
+ {
+  "scenario": "medium_balanced",
+  "metric": "vehicles_unserved",
+  "reference": "actuated",
+  "candidates": [
+   "ppo_zero_shot"
+  ],
+  "n": 8,
+  "mean_diff": -38.88,
+  "ci95": [
+   -48.88,
+   -27.75
+  ],
+  "share_better": 1.0
+ },
+ {
+  "scenario": "ns_dominant",
+  "metric": "vehicles_unserved",
+  "reference": "actuated",
+  "candidates": [
+   "ppo_zero_shot"
+  ],
+  "n": 8,
+  "mean_diff": -120.88,
+  "ci95": [
+   -144.88,
+   -94.25
+  ],
+  "share_better": 1.0
+ },
+ {
+  "scenario": "rush_profile",
+  "metric": "vehicles_unserved",
+  "reference": "actuated",
+  "candidates": [
+   "ppo_zero_shot"
+  ],
+  "n": 8,
+  "mean_diff": -13.0,
+  "ci95": [
+   -24.0,
+   -3.38
+  ],
+  "share_better": 0.75
+ },
+ {
+  "scenario": "heavy_balanced",
+  "metric": "return",
+  "reference": "fixed_time",
+  "candidates": [
+   "ppo_zero_shot"
+  ],
+  "n": 8,
+  "mean_diff": 2794.51,
+  "ci95": [
+   2282.42,
+   3271.23
+  ],
+  "share_better": 1.0
+ },
+ {
+  "scenario": "light_balanced",
+  "metric": "return",
+  "reference": "fixed_time",
+  "candidates": [
+   "ppo_zero_shot"
+  ],
+  "n": 8,
+  "mean_diff": 278.68,
+  "ci95": [
+   241.62,
+   317.1
+  ],
+  "share_better": 1.0
+ },
+ {
+  "scenario": "medium_balanced",
+  "metric": "return",
+  "reference": "fixed_time",
+  "candidates": [
+   "ppo_zero_shot"
+  ],
+  "n": 8,
+  "mean_diff": 1407.6,
+  "ci95": [
+   1203.47,
+   1637.23
+  ],
+  "share_better": 1.0
+ },
+ {
+  "scenario": "ns_dominant",
+  "metric": "return",
+  "reference": "fixed_time",
+  "candidates": [
+   "ppo_zero_shot"
+  ],
+  "n": 8,
+  "mean_diff": 4273.58,
+  "ci95": [
+   3982.85,
+   4570.24
+  ],
+  "share_better": 1.0
+ },
+ {
+  "scenario": "rush_profile",
+  "metric": "return",
+  "reference": "fixed_time",
+  "candidates": [
+   "ppo_zero_shot"
+  ],
+  "n": 8,
+  "mean_diff": 1265.76,
+  "ci95": [
+   992.13,
+   1472.48
+  ],
+  "share_better": 1.0
+ },
+ {
+  "scenario": "heavy_balanced",
+  "metric": "mean_travel_time_s",
+  "reference": "fixed_time",
+  "candidates": [
+   "ppo_zero_shot"
+  ],
+  "n": 8,
+  "mean_diff": -11.22,
+  "ci95": [
+   -13.12,
+   -8.98
+  ],
+  "share_better": 1.0
+ },
+ {
+  "scenario": "light_balanced",
+  "metric": "mean_travel_time_s",
+  "reference": "fixed_time",
+  "candidates": [
+   "ppo_zero_shot"
+  ],
+  "n": 8,
+  "mean_diff": -15.87,
+  "ci95": [
+   -17.64,
+   -14.23
+  ],
+  "share_better": 1.0
+ },
+ {
+  "scenario": "medium_balanced",
+  "metric": "mean_travel_time_s",
+  "reference": "fixed_time",
+  "candidates": [
+   "ppo_zero_shot"
+  ],
+  "n": 8,
+  "mean_diff": -32.16,
+  "ci95": [
+   -33.95,
+   -30.32
+  ],
+  "share_better": 1.0
+ },
+ {
+  "scenario": "ns_dominant",
+  "metric": "mean_travel_time_s",
+  "reference": "fixed_time",
+  "candidates": [
+   "ppo_zero_shot"
+  ],
+  "n": 8,
+  "mean_diff": -16.58,
+  "ci95": [
+   -18.66,
+   -14.25
+  ],
+  "share_better": 1.0
+ },
+ {
+  "scenario": "rush_profile",
+  "metric": "mean_travel_time_s",
+  "reference": "fixed_time",
+  "candidates": [
+   "ppo_zero_shot"
+  ],
+  "n": 8,
+  "mean_diff": -22.63,
+  "ci95": [
+   -25.77,
+   -19.1
+  ],
+  "share_better": 1.0
+ },
+ {
+  "scenario": "heavy_balanced",
+  "metric": "vehicles_unserved",
+  "reference": "fixed_time",
+  "candidates": [
+   "ppo_zero_shot"
+  ],
+  "n": 8,
+  "mean_diff": -143.38,
+  "ci95": [
+   -167.51,
+   -119.88
+  ],
+  "share_better": 1.0
+ },
+ {
+  "scenario": "light_balanced",
+  "metric": "vehicles_unserved",
+  "reference": "fixed_time",
+  "candidates": [
+   "ppo_zero_shot"
+  ],
+  "n": 8,
+  "mean_diff": 0.25,
+  "ci95": [
+   -5.38,
+   5.0
+  ],
+  "share_better": 0.375
+ },
+ {
+  "scenario": "medium_balanced",
+  "metric": "vehicles_unserved",
+  "reference": "fixed_time",
+  "candidates": [
+   "ppo_zero_shot"
+  ],
+  "n": 8,
+  "mean_diff": -67.12,
+  "ci95": [
+   -86.38,
+   -48.88
+  ],
+  "share_better": 1.0
+ },
+ {
+  "scenario": "ns_dominant",
+  "metric": "vehicles_unserved",
+  "reference": "fixed_time",
+  "candidates": [
+   "ppo_zero_shot"
+  ],
+  "n": 8,
+  "mean_diff": -228.62,
+  "ci95": [
+   -243.26,
+   -214.0
+  ],
+  "share_better": 1.0
+ },
+ {
+  "scenario": "rush_profile",
+  "metric": "vehicles_unserved",
+  "reference": "fixed_time",
+  "candidates": [
+   "ppo_zero_shot"
+  ],
+  "n": 8,
+  "mean_diff": -58.38,
+  "ci95": [
+   -68.25,
+   -47.5
+  ],
+  "share_better": 1.0
+ },
+ {
+  "scenario": "heavy_balanced",
+  "metric": "return",
+  "reference": "actuated",
+  "candidates": [
+   "ppo_independent"
+  ],
+  "n": 8,
+  "mean_diff": -266.65,
+  "ci95": [
+   -790.31,
+   260.29
+  ],
+  "share_better": 0.25
+ },
+ {
+  "scenario": "light_balanced",
+  "metric": "return",
+  "reference": "actuated",
+  "candidates": [
+   "ppo_independent"
+  ],
+  "n": 8,
+  "mean_diff": 22.42,
+  "ci95": [
+   5.64,
+   38.89
+  ],
+  "share_better": 0.625
+ },
+ {
+  "scenario": "medium_balanced",
+  "metric": "return",
+  "reference": "actuated",
+  "candidates": [
+   "ppo_independent"
+  ],
+  "n": 8,
+  "mean_diff": 925.1,
+  "ci95": [
+   786.15,
+   1063.42
+  ],
+  "share_better": 1.0
+ },
+ {
+  "scenario": "ns_dominant",
+  "metric": "return",
+  "reference": "actuated",
+  "candidates": [
+   "ppo_independent"
+  ],
+  "n": 8,
+  "mean_diff": 2331.65,
+  "ci95": [
+   1780.68,
+   2827.42
+  ],
+  "share_better": 1.0
+ },
+ {
+  "scenario": "rush_profile",
+  "metric": "return",
+  "reference": "actuated",
+  "candidates": [
+   "ppo_independent"
+  ],
+  "n": 8,
+  "mean_diff": 141.22,
+  "ci95": [
+   -182.63,
+   478.4
+  ],
+  "share_better": 0.5
+ },
+ {
+  "scenario": "heavy_balanced",
+  "metric": "mean_travel_time_s",
+  "reference": "actuated",
+  "candidates": [
+   "ppo_independent"
+  ],
+  "n": 8,
+  "mean_diff": -23.67,
+  "ci95": [
+   -30.99,
+   -15.72
+  ],
+  "share_better": 1.0
+ },
+ {
+  "scenario": "light_balanced",
+  "metric": "mean_travel_time_s",
+  "reference": "actuated",
+  "candidates": [
+   "ppo_independent"
+  ],
+  "n": 8,
+  "mean_diff": -0.11,
+  "ci95": [
+   -1.08,
+   0.87
+  ],
+  "share_better": 0.5
+ },
+ {
+  "scenario": "medium_balanced",
+  "metric": "mean_travel_time_s",
+  "reference": "actuated",
+  "candidates": [
+   "ppo_independent"
+  ],
+  "n": 8,
+  "mean_diff": -24.75,
+  "ci95": [
+   -27.57,
+   -21.77
+  ],
+  "share_better": 1.0
+ },
+ {
+  "scenario": "ns_dominant",
+  "metric": "mean_travel_time_s",
+  "reference": "actuated",
+  "candidates": [
+   "ppo_independent"
+  ],
+  "n": 8,
+  "mean_diff": -23.69,
+  "ci95": [
+   -27.07,
+   -20.35
+  ],
+  "share_better": 1.0
+ },
+ {
+  "scenario": "rush_profile",
+  "metric": "mean_travel_time_s",
+  "reference": "actuated",
+  "candidates": [
+   "ppo_independent"
+  ],
+  "n": 8,
+  "mean_diff": -16.44,
+  "ci95": [
+   -20.64,
+   -12.14
+  ],
+  "share_better": 1.0
+ },
+ {
+  "scenario": "heavy_balanced",
+  "metric": "vehicles_unserved",
+  "reference": "actuated",
+  "candidates": [
+   "ppo_independent"
+  ],
+  "n": 8,
+  "mean_diff": 52.12,
+  "ci95": [
+   11.73,
+   97.12
+  ],
+  "share_better": 0.25
+ },
+ {
+  "scenario": "light_balanced",
+  "metric": "vehicles_unserved",
+  "reference": "actuated",
+  "candidates": [
+   "ppo_independent"
+  ],
+  "n": 8,
+  "mean_diff": -4.25,
+  "ci95": [
+   -9.75,
+   1.5
+  ],
+  "share_better": 0.75
+ },
+ {
+  "scenario": "medium_balanced",
+  "metric": "vehicles_unserved",
+  "reference": "actuated",
+  "candidates": [
+   "ppo_independent"
+  ],
+  "n": 8,
+  "mean_diff": -26.88,
+  "ci95": [
+   -41.62,
+   -10.12
+  ],
+  "share_better": 0.875
+ },
+ {
+  "scenario": "ns_dominant",
+  "metric": "vehicles_unserved",
+  "reference": "actuated",
+  "candidates": [
+   "ppo_independent"
+  ],
+  "n": 8,
+  "mean_diff": -89.88,
+  "ci95": [
+   -120.63,
+   -63.62
+  ],
+  "share_better": 1.0
+ },
+ {
+  "scenario": "rush_profile",
+  "metric": "vehicles_unserved",
+  "reference": "actuated",
+  "candidates": [
+   "ppo_independent"
+  ],
+  "n": 8,
+  "mean_diff": 38.12,
+  "ci95": [
+   3.88,
+   72.38
+  ],
+  "share_better": 0.375
+ },
+ {
+  "scenario": "heavy_balanced",
+  "metric": "return",
+  "reference": "fixed_time",
+  "candidates": [
+   "ppo_independent"
+  ],
+  "n": 8,
+  "mean_diff": 917.01,
+  "ci95": [
+   289.39,
+   1584.82
+  ],
+  "share_better": 0.875
+ },
+ {
+  "scenario": "light_balanced",
+  "metric": "return",
+  "reference": "fixed_time",
+  "candidates": [
+   "ppo_independent"
+  ],
+  "n": 8,
+  "mean_diff": 275.81,
+  "ci95": [
+   233.8,
+   323.02
+  ],
+  "share_better": 1.0
+ },
+ {
+  "scenario": "medium_balanced",
+  "metric": "return",
+  "reference": "fixed_time",
+  "candidates": [
+   "ppo_independent"
+  ],
+  "n": 8,
+  "mean_diff": 1373.25,
+  "ci95": [
+   1146.97,
+   1628.38
+  ],
+  "share_better": 1.0
+ },
+ {
+  "scenario": "ns_dominant",
+  "metric": "return",
+  "reference": "fixed_time",
+  "candidates": [
+   "ppo_independent"
+  ],
+  "n": 8,
+  "mean_diff": 3974.83,
+  "ci95": [
+   3599.91,
+   4344.07
+  ],
+  "share_better": 1.0
+ },
+ {
+  "scenario": "rush_profile",
+  "metric": "return",
+  "reference": "fixed_time",
+  "candidates": [
+   "ppo_independent"
+  ],
+  "n": 8,
+  "mean_diff": 790.9,
+  "ci95": [
+   355.76,
+   1184.02
+  ],
+  "share_better": 0.875
+ },
+ {
+  "scenario": "heavy_balanced",
+  "metric": "mean_travel_time_s",
+  "reference": "fixed_time",
+  "candidates": [
+   "ppo_independent"
+  ],
+  "n": 8,
+  "mean_diff": -20.93,
+  "ci95": [
+   -27.71,
+   -13.8
+  ],
+  "share_better": 1.0
+ },
+ {
+  "scenario": "light_balanced",
+  "metric": "mean_travel_time_s",
+  "reference": "fixed_time",
+  "candidates": [
+   "ppo_independent"
+  ],
+  "n": 8,
+  "mean_diff": -16.03,
+  "ci95": [
+   -18.23,
+   -14.18
+  ],
+  "share_better": 1.0
+ },
+ {
+  "scenario": "medium_balanced",
+  "metric": "mean_travel_time_s",
+  "reference": "fixed_time",
+  "candidates": [
+   "ppo_independent"
+  ],
+  "n": 8,
+  "mean_diff": -31.3,
+  "ci95": [
+   -34.06,
+   -28.61
+  ],
+  "share_better": 1.0
+ },
+ {
+  "scenario": "ns_dominant",
+  "metric": "mean_travel_time_s",
+  "reference": "fixed_time",
+  "candidates": [
+   "ppo_independent"
+  ],
+  "n": 8,
+  "mean_diff": -23.06,
+  "ci95": [
+   -27.07,
+   -19.23
+  ],
+  "share_better": 1.0
+ },
+ {
+  "scenario": "rush_profile",
+  "metric": "mean_travel_time_s",
+  "reference": "fixed_time",
+  "candidates": [
+   "ppo_independent"
+  ],
+  "n": 8,
+  "mean_diff": -26.42,
+  "ci95": [
+   -29.94,
+   -22.78
+  ],
+  "share_better": 1.0
+ },
+ {
+  "scenario": "heavy_balanced",
+  "metric": "vehicles_unserved",
+  "reference": "fixed_time",
+  "candidates": [
+   "ppo_independent"
+  ],
+  "n": 8,
+  "mean_diff": -38.5,
+  "ci95": [
+   -83.25,
+   4.5
+  ],
+  "share_better": 0.875
+ },
+ {
+  "scenario": "light_balanced",
+  "metric": "vehicles_unserved",
+  "reference": "fixed_time",
+  "candidates": [
+   "ppo_independent"
+  ],
+  "n": 8,
+  "mean_diff": -0.62,
+  "ci95": [
+   -6.62,
+   3.75
+  ],
+  "share_better": 0.375
+ },
+ {
+  "scenario": "medium_balanced",
+  "metric": "vehicles_unserved",
+  "reference": "fixed_time",
+  "candidates": [
+   "ppo_independent"
+  ],
+  "n": 8,
+  "mean_diff": -55.12,
+  "ci95": [
+   -74.25,
+   -36.37
+  ],
+  "share_better": 1.0
+ },
+ {
+  "scenario": "ns_dominant",
+  "metric": "vehicles_unserved",
+  "reference": "fixed_time",
+  "candidates": [
+   "ppo_independent"
+  ],
+  "n": 8,
+  "mean_diff": -197.62,
+  "ci95": [
+   -222.38,
+   -174.88
+  ],
+  "share_better": 1.0
+ },
+ {
+  "scenario": "rush_profile",
+  "metric": "vehicles_unserved",
+  "reference": "fixed_time",
+  "candidates": [
+   "ppo_independent"
+  ],
+  "n": 8,
+  "mean_diff": -7.25,
+  "ci95": [
+   -43.88,
+   29.75
+  ],
+  "share_better": 0.5
+ },
+ {
+  "scenario": "heavy_balanced",
+  "metric": "return",
+  "reference": "ppo_zero_shot",
+  "candidates": [
+   "ppo_independent"
+  ],
+  "n": 8,
+  "mean_diff": -1877.5,
+  "ci95": [
+   -2401.67,
+   -1287.13
+  ],
+  "share_better": 0.0
+ },
+ {
+  "scenario": "light_balanced",
+  "metric": "return",
+  "reference": "ppo_zero_shot",
+  "candidates": [
+   "ppo_independent"
+  ],
+  "n": 8,
+  "mean_diff": -2.88,
+  "ci95": [
+   -25.61,
+   17.27
+  ],
+  "share_better": 0.625
+ },
+ {
+  "scenario": "medium_balanced",
+  "metric": "return",
+  "reference": "ppo_zero_shot",
+  "candidates": [
+   "ppo_independent"
+  ],
+  "n": 8,
+  "mean_diff": -34.36,
+  "ci95": [
+   -114.33,
+   37.56
+  ],
+  "share_better": 0.375
+ },
+ {
+  "scenario": "ns_dominant",
+  "metric": "return",
+  "reference": "ppo_zero_shot",
+  "candidates": [
+   "ppo_independent"
+  ],
+  "n": 8,
+  "mean_diff": -298.76,
+  "ci95": [
+   -794.38,
+   77.47
+  ],
+  "share_better": 0.375
+ },
+ {
+  "scenario": "rush_profile",
+  "metric": "return",
+  "reference": "ppo_zero_shot",
+  "candidates": [
+   "ppo_independent"
+  ],
+  "n": 8,
+  "mean_diff": -474.87,
+  "ci95": [
+   -935.09,
+   -11.27
+  ],
+  "share_better": 0.25
+ }
+]

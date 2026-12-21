@@ -1,6 +1,6 @@
 # METROPO
 
-> **Status: Phase 7 complete — evaluation and reproducibility.** 375-episode comparison of baselines and three independently trained PPO policies with bootstrap intervals (`docs/architecture/EVALUATION.md`); `docs/REPRODUCE.md` explains how to run everything; a trained policy can be exported and run in the app (key `C`). PPO is clearly better on medium, skewed and ramping demand, tied on light demand, and mixed under saturation; training seeds vary a lot. Next: Phase 8 (multiple intersections).
+> **Status: Phase 8 complete — three linked intersections with one independent PPO agent each (`docs/architecture/MULTI_INTERSECTION.md`); learned control beats both baselines on travel time, but fine-tuning the agents did not beat reusing the single-agent policy. Earlier: Phase 7 complete — evaluation and reproducibility.** 375-episode comparison of baselines and three independently trained PPO policies with bootstrap intervals (`docs/architecture/EVALUATION.md`); `docs/REPRODUCE.md` explains how to run everything; a trained policy can be exported and run in the app (key `C`). PPO is clearly better on medium, skewed and ramping demand, tied on light demand, and mixed under saturation; training seeds vary a lot. Next: Phase 9 (MAPPO).
 >
 > Earlier: Phase 6 — single-agent PPO. A small in-repo PPO (PyTorch, CPU) trained for 67 min beats the fixed-time and actuated baselines on 4 of 5 demand scenarios (5 seeds; see `docs/architecture/TRAINING.md`, including the failed first attempts). Rigorous multi-seed evaluation is Phase 7.
 >

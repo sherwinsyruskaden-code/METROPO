@@ -19,7 +19,7 @@ Every request has `"cmd"`. Every response has `"ok"`; failures are `{"ok": false
 | `{"cmd":"step","actions":{"I0":2}}` | `obs`, `reward`, `terminated`, `truncated`, `info` |
 | `{"cmd":"close"}` | `{"ok":true}` then Godot exits |
 
-`obs`, `reward` and `actions` are objects keyed by intersection id, so several intersections fit in one message (Phase 8+). With one intersection the id is `"I0"`.
+`obs`, `reward` and `actions` are objects keyed by intersection id, so several intersections fit in one message (Phase 8+). With one intersection the id is `"I0"`. Several intersections (ids `I0`, `I1`, ... west to east) come from a corridor config: start the server with `--config=corridor3` (a file in `configs/rl/`); every `step` must then carry one action per id, and all intersections share the episode clock, so `truncated` is one flag for all. The protocol version is unchanged (additive, ADR-0013).
 
 `spec` (per intersection id): `obs_size`, `obs_names`, `n_actions`, `action_names`, `action_mode` (`relative`: action k selects the k-th phase after the current one in the configured phase cycle, 0 = keep; `absolute`: action k selects phase k), `decision_interval_s`, `episode_s`, `min_green_s`, `intergreen_s`. Python reads shapes from here and never hard-codes them.
 
