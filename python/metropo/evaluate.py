@@ -20,6 +20,8 @@ import numpy as np
 from metropo.env import MetropoEnv
 
 SCENARIOS = ["light_balanced", "medium_balanced", "heavy_balanced", "ns_dominant", "rush_profile"]
+# extra scenarios that only make sense on the linked corridor (Phase 9)
+CORRIDOR_SCENARIOS = ["ew_corridor_heavy"]
 METRICS = [
     "throughput_vph",
     "mean_travel_time_s",

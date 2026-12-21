@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "description": "Corridor of three intersections with queue spill-back: a link whose downstream approach is full blocks the upstream exit (Phase 9, ADR-0014).",
+  "corridor": {
+    "intersections": 3,
+    "link_delay_s": 25.0,
+    "spillback": {
+      "block_pending": 5,
+      "release_pending": 1
+    }
+  },
+  "intersection_id": "I0",
+  "default_scenario": "medium_balanced",
+  "decision_interval_s": 5.0,
+  "episode_s": 1800.0,
+  "min_green_s": 6.0,
+  "intergreen_s": 3.0,
+  "detector_range_m": 50.0,
+  "queue_cap_vehicles": 20,
+  "reward": {
+    "halted_vehicle_scale": 10.0,
+    "switch_penalty": 0.0
+  },
+  "action_mode": "relative",
+  "phase_cycle": [
+    "PH_NS_THROUGH",
+    "PH_N_PROTECTED",
+    "PH_S_PROTECTED",
+    "PH_EW_THROUGH",
+    "PH_E_PROTECTED",
+    "PH_W_PROTECTED"
+  ],
+  "policy_path": "experiments/policies/ppo_policy.json"
+}

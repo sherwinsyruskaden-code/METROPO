@@ -16,6 +16,9 @@ extends RefCounted
 ##  - Safety nets: gap and footprint overlap checks count collisions (never ignored).
 
 const SEARCH_AHEAD_M: float = 150.0
+## Spill-back mode only: connections that start on the same lane share road space for this
+## many metres, so a vehicle standing on one blocks followers entering a sibling.
+const SIBLING_ZONE_M: float = 8.0
 const STOPPED_SPEED_MPS: float = 0.1
 const MOVING_SPEED_MPS: float = 0.5
 
@@ -40,6 +43,12 @@ var total_stops: int = 0
 ## {"approach": id of the approach they exited through, "time_s": float}. Used to link
 ## several intersections (see CorridorEnvironment); a single sim may ignore it.
 var exit_events: Array[Dictionary] = []
+
+## Exit approaches that are currently blocked (approach id -> true), set by the consumer
+## (CorridorEnvironment: the downstream intersection is full). A vehicle on the last lane
+## of its route then treats the end of that lane as a standing obstacle, so the queue
+## grows back into the junction (spill-back). Cleared by reset().
+var blocked_exits: Dictionary = {}
 
 var _external: Array[Dictionary] = []        # arrivals injected from outside: {approach, conn}
 var _rng := RandomNumberGenerator.new()
@@ -70,6 +79,7 @@ func reset(seed_value: int) -> void:
 	time_s = 0.0
 	vehicles.clear()
 	exit_events.clear()
+	blocked_exits.clear()
 	_external.clear()
 	for seg: SimSegment in _segments.values():
 		seg.vehicles.clear()
@@ -385,6 +395,8 @@ func _update_claim(v: SimVehicle) -> void:
 func _can_claim(conn_id: String) -> bool:
 	if not signals.is_green(conn_id):
 		return false
+	if not blocked_exits.is_empty() and _exit_blocked(_segments[network.get_connection(conn_id).to_lane_id]):
+		return false   # never enter the junction if the exit lane is blocked (no box-blocking)
 	for other: String in _conflicts[conn_id]:
 		if int(_claims.get(other, 0)) > 0:
 			return false
@@ -444,6 +456,40 @@ func _interaction_term(speed: float, gap: float, closing_speed: float) -> float:
 
 ## Nearest vehicle ahead along the route; results in _lead_gap / _lead_v / _lead_id.
 func _find_leader(v: SimVehicle) -> void:
+	_find_route_leader(v)
+	if not blocked_exits.is_empty() and v.route_index <= 1:
+		_consider_siblings(v)
+
+
+## Spill-back mode: vehicles standing at the start of a sibling connection (same in-lane,
+## other movement) are leaders for vehicles still on the lane or at the start of theirs.
+func _consider_siblings(v: SimVehicle) -> void:
+	var in_seg: SimSegment = v.route[0]
+	var own_id: String = v.route[1].id
+	for conn: NetConnection in network.connections_from(in_seg.id):
+		if conn.id == own_id:
+			continue
+		var other: SimSegment = _segments[conn.id]
+		if other.vehicles.is_empty():
+			continue
+		var r: SimVehicle = other.vehicles[0]
+		var rear: float = r.s - r.length_m
+		if rear > SIBLING_ZONE_M:
+			continue
+		var gap: float
+		if v.route_index == 0:
+			gap = (in_seg.length_m - v.s) + rear
+		elif r.s > v.s:
+			gap = rear - v.s
+		else:
+			continue
+		if gap < _lead_gap:
+			_lead_gap = maxf(gap, 0.0)
+			_lead_v = r.v
+			_lead_id = r.id
+
+
+func _find_route_leader(v: SimVehicle) -> void:
 	_lead_gap = INF
 	_lead_v = 0.0
 	_lead_id = -1
@@ -455,10 +501,17 @@ func _find_leader(v: SimVehicle) -> void:
 		_lead_v = lead.v
 		_lead_id = lead.id
 		return
+	if not blocked_exits.is_empty() and v.route_index == v.route.size() - 1 and _exit_blocked(seg):
+		_lead_gap = seg.length_m - v.s
+		return
 	var dist: float = seg.length_m - v.s
 	var i: int = v.route_index + 1
 	while i < v.route.size() and dist < SEARCH_AHEAD_M:
 		var next_seg: SimSegment = v.route[i]
+		if next_seg.vehicles.is_empty() and i == v.route.size() - 1 and not blocked_exits.is_empty() \
+				and _exit_blocked(next_seg):
+			_lead_gap = dist + next_seg.length_m
+			return
 		if not next_seg.vehicles.is_empty():
 			var lead: SimVehicle = next_seg.vehicles[0]
 			_lead_gap = dist + lead.s - lead.length_m
@@ -467,6 +520,10 @@ func _find_leader(v: SimVehicle) -> void:
 			return
 		dist += next_seg.length_m
 		i += 1
+
+
+func _exit_blocked(out_lane_segment: SimSegment) -> bool:
+	return blocked_exits.has(network.get_lane(out_lane_segment.id).approach_id)
 
 
 func _integrate(v: SimVehicle, dt: float) -> void:

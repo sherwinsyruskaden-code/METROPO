@@ -5,7 +5,7 @@ from pathlib import Path
 
 import pytest
 
-from metropo.evaluate import SCENARIOS, run_episode
+from metropo.evaluate import CORRIDOR_SCENARIOS, SCENARIOS, run_episode
 
 pytestmark = pytest.mark.godot
 
@@ -24,7 +24,7 @@ def recorded(scenario, controller, seed):
 
 def test_scenarios_list_matches_files():
     files = sorted(p.stem for p in (ROOT / "configs" / "scenarios").glob("*.json"))
-    assert sorted(SCENARIOS) == files
+    assert sorted([*SCENARIOS, *CORRIDOR_SCENARIOS]) == files
 
 
 def test_baseline_episode_is_deterministic(env):

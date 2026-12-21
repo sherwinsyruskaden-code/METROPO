@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "name": "ew_corridor_heavy",
+  "description": "Heavy east-west through traffic along the corridor, light north-south side streets; stresses the links between intersections.",
+  "duration_s": 1800,
+  "demand": {
+    "approaches": {
+      "AP_N": {
+        "rate_vph": 180,
+        "turn_split": {
+          "straight": 0.6,
+          "left": 0.2,
+          "right": 0.2
+        }
+      },
+      "AP_E": {
+        "rate_vph": 620,
+        "turn_split": {
+          "straight": 0.8,
+          "left": 0.1,
+          "right": 0.1
+        }
+      },
+      "AP_S": {
+        "rate_vph": 180,
+        "turn_split": {
+          "straight": 0.6,
+          "left": 0.2,
+          "right": 0.2
+        }
+      },
+      "AP_W": {
+        "rate_vph": 620,
+        "turn_split": {
+          "straight": 0.8,
+          "left": 0.1,
+          "right": 0.1
+        }
+      }
+    },
+    "profile": [
+      [
+        0,
+        1.0
+      ]
+    ]
+  }
+}

@@ -17,7 +17,13 @@ var errors: Array[String] = []
 var envs: Array[RlEnvironment] = []
 var link_delay_s: float = 25.0
 var ids: Array[String] = []
+## Spill-back (ADR-0014): a link blocks its upstream exit when the downstream approach has
+## at least `block_pending` vehicles waiting outside it, and unblocks at `release_pending`.
+var spillback: bool = false
+var block_pending: int = 5
+var release_pending: int = 1
 
+var _blocked_s: Array[float] = []        # per intersection: exit-seconds spent blocked
 var _in_transit: Array[Dictionary] = []   # {due_s, to (index), approach}
 
 
@@ -31,6 +37,11 @@ static func create(config_path: String = "res://../configs/rl/default.json") -> 
 			var corr: Dictionary = (parsed as Dictionary).get("corridor", {}) as Dictionary
 			n = int(corr.get("intersections", 1))
 			c.link_delay_s = float(corr.get("link_delay_s", c.link_delay_s))
+			if corr.has("spillback"):
+				var sb: Dictionary = corr["spillback"] as Dictionary
+				c.spillback = true
+				c.block_pending = int(sb.get("block_pending", c.block_pending))
+				c.release_pending = int(sb.get("release_pending", c.release_pending))
 	if n < 1 or n > 8 or c.link_delay_s < 0.0:
 		c.errors.append("E_CORRIDOR: intersections must be 1..8 and link_delay_s >= 0")
 		return c
@@ -54,7 +65,9 @@ func spec() -> Dictionary:
 ## Seeds are seed_value + k so that intersections get different but reproducible demand.
 func reset(seed_value: int, scenario: String = "", baseline: String = "") -> bool:
 	_in_transit.clear()
+	_blocked_s.clear()
 	for k: int in envs.size():
+		_blocked_s.append(0.0)
 		var drop: Array[String] = []
 		if k > 0:
 			drop.append(WEST)
@@ -109,6 +122,7 @@ func step(actions: Dictionary) -> Dictionary:
 		obs[id] = r["obs"]
 		reward[id] = r["reward"]
 		info[id] = r["info"]
+		(info[id] as Dictionary)["blocked_exit_s"] = snappedf(_blocked_s[k], 0.1)
 		truncated = truncated or bool(r["truncated"])
 	return {"obs": obs, "reward": reward, "info": info, "terminated": false, "truncated": truncated}
 
@@ -132,3 +146,23 @@ func _transfer() -> void:
 		else:
 			waiting.append(t)
 	_in_transit = waiting
+	if spillback:
+		_update_blocking()
+		for k: int in envs.size():
+			_blocked_s[k] += float(envs[k].sim.blocked_exits.size()) * envs[k].sim.config.time_step_s
+
+
+## Link k -> k+1 (eastbound) is full when intersection k+1 cannot take its west-approach
+## arrivals; then k's east exit is blocked. Likewise westbound. Hysteresis avoids flicker.
+func _update_blocking() -> void:
+	for k: int in envs.size() - 1:
+		_set_block(envs[k].sim, EAST, envs[k + 1].sim, WEST)
+		_set_block(envs[k + 1].sim, WEST, envs[k].sim, EAST)
+
+
+func _set_block(upstream: TrafficSim, exit_approach: String, downstream: TrafficSim, entry_approach: String) -> void:
+	var waiting: int = downstream.pending_arrivals_of(entry_approach)
+	if waiting >= block_pending:
+		upstream.blocked_exits[exit_approach] = true
+	elif waiting <= release_pending:
+		upstream.blocked_exits.erase(exit_approach)

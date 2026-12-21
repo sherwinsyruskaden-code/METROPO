@@ -107,5 +107,38 @@ func _run() -> void:
 		same = same and float((ra["reward"] as Dictionary)["I0"]) == float(rb["reward"])
 	_check(same, "n = 1 corridor reproduces the single-intersection environment (40 decisions)")
 
+	# -- spill-back
+	sim.reset(2)
+	sim.set_phase("PH_EW_THROUGH")
+	sim.blocked_exits["AP_E"] = true
+	for i: int in 3:
+		sim.inject_arrival("AP_W", entry)
+	for i: int in 1500:
+		sim.step()
+	_check(sim.exited == 0 and sim.vehicles.size() == 3, "blocked exit holds vehicles on the exit lane (exited %d, on road %d)" % [sim.exited, sim.vehicles.size()])
+	var all_stopped: bool = true
+	for v: SimVehicle in sim.vehicles:
+		all_stopped = all_stopped and v.v < 0.2
+	_check(all_stopped and sim.collisions == 0, "they queue up standing, without collisions")
+	sim.blocked_exits.erase("AP_E")
+	for i: int in 600:
+		sim.step()
+	_check(sim.exited == 3 and sim.collisions == 0, "they leave once the exit is released")
+
+	var sp: CorridorEnvironment = CorridorEnvironment.create("res://../configs/rl/corridor3_spill.json")
+	_check(sp.errors.is_empty() and sp.spillback and not c.spillback, "corridor3_spill enables spill-back, corridor3 does not (Phase 8 unchanged)")
+	sp.reset(3, "ew_corridor_heavy")
+	var blocked_seen: int = 0
+	var spill_coll: int = 0
+	var last: Dictionary = {}
+	for k: int in 150:
+		last = sp.step({"I0": (k / 3) % 2, "I1": (k / 3) % 2, "I2": (k / 3) % 2})
+	for id: String in sp.ids:
+		blocked_seen += int(float(((last["info"] as Dictionary)[id] as Dictionary)["blocked_exit_s"]))
+	for e: RlEnvironment in sp.envs:
+		spill_coll += e.sim.collisions
+	_check(spill_coll == 0, "750 s of heavy east-west traffic with spill-back: no collisions")
+	_check(blocked_seen > 0, "links block under overload and the time is reported (blocked exit-seconds: %d)" % blocked_seen)
+
 	print("== %d checks, %d failed ==" % [_checks, _failures])
 	quit(1 if _failures > 0 else 0)
