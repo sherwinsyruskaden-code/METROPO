@@ -17,5 +17,6 @@ Decisions are revisable. To change one, add a new ADR that supersedes it; do not
 | [0011](0011-godot-python-transport.md) | Loopback TCP, JSON lines, dependency-light Python package |
 | [0012](0012-own-ppo-in-pytorch.md) | A small in-repo PPO on PyTorch (CPU) |
 | [0013](0013-linked-corridor-for-multi-agent.md) | Multi-intersection = linked corridor of single-intersection sims |
+| [0014](0014-spillback-and-mappo-design.md) | Optional spill-back coupling; MAPPO with a centralised critic |
 
 Template sections: Context, Decision, Alternatives considered, Advantages, Disadvantages, Consequences.

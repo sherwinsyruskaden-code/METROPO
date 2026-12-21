@@ -32,6 +32,7 @@ cd python
 | Train PPO (about 55-70 min) | `python -m metropo.train --config ..\configs\training\ppo_default.json --seed 1 --out ..\experiments\phase6-ppo\run4` | `progress.csv`, `*.pt` (git-ignored) |
 | Evaluate | see `docs/architecture/EVALUATION.md` | `experiments/phase7-evaluation` |
 | Corridor: independent PPO and its evaluation (about 40 + 40 min) | see `docs/architecture/MULTI_INTERSECTION.md` | `experiments/phase8-corridor` |
+| Spill-back corridor: 3 independent + 3 MAPPO runs and evaluation (about 6 h + a few h) | `docs/architecture/MAPPO.md` | `experiments/phase9-mappo` |
 | Policy in the app | `python -m metropo.export_policy --checkpoint <last.pt> --out ..\experiments\policies\ppo_policy.json`, then key `C` in the app | |
 
 Determinism: the simulation, environment and evaluation are seeded. Re-running a recorded baseline or PPO episode reproduces its numbers exactly on the same machine and software versions (tested). Training reruns with the same seed are expected to match closely but were not verified bit-for-bit (PyTorch CPU kernels can differ across versions and thread counts).

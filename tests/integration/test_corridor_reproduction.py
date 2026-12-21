@@ -33,11 +33,18 @@ def recorded(controller, scenario="medium_balanced", seed=1000):
     )
 
 
+def assert_same_recorded_metrics(new, old):
+    # blocked_exit_s was added after Phase 8; without spill-back it must be exactly 0.
+    assert new["blocked_exit_s"] == 0
+    assert {k: new[k] for k in old if k in new} == {k: old[k] for k in old if k in new}
+    assert set(old) - set(new) <= {"controller", "scenario", "seed"}
+
+
 @pytest.mark.parametrize("controller", ["fixed_time", "actuated"])
 def test_baseline_rows_reproduce(env, controller):
     old = recorded(controller)
     new = run_episode(env, "medium_balanced", 1000, controller, None)
-    assert {k: new[k] for k in new} == {k: old[k] for k in new}
+    assert_same_recorded_metrics(new, old)
 
 
 @pytest.mark.skipif(not (CKPT / "last_I2.pt").exists(), reason="Phase 8 checkpoints not present")
@@ -52,4 +59,4 @@ def test_independent_ppo_row_reproduces(env):
     }
     old = recorded("ppo_independent")
     new = run_episode(env, "medium_balanced", 1000, None, pol)
-    assert {k: new[k] for k in new} == {k: old[k] for k in new}
+    assert_same_recorded_metrics(new, old)

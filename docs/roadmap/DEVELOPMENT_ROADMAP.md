@@ -70,12 +70,13 @@ Common to all phases: update README status and docs; small reviewable commits; r
 - **Acceptance**: runs and trains; compared to baselines and to single-agent results under identical scenarios.
 - **Testing**: multi-agent env contract tests; integration tests; regression of single-intersection results.
 
-## Phase 9 — MAPPO and multi-agent coordination
+## Phase 9 — MAPPO and multi-agent coordination (complete)
 - **Objectives**: centralised-critic/decentralised-actor training; study coordination.
 - **Deliverables**: MAPPO implementation, ablation versus independent PPO, documentation of observability assumptions.
 - **Dependencies**: Phase 8.
 - **Acceptance**: fair comparison with Phase 8 using identical scenarios and seeds; findings documented.
 - **Testing**: unit tests of centralised critic inputs; reproducibility checks.
+- **Result**: spill-back coupling added (ADR-0014); MAPPO (CTDE) implemented; 3 training seeds each of independent PPO and MAPPO, 324 evaluation episodes. MAPPO is not consistently better than independent PPO and neither beats the single-agent policy reused unchanged. Details and negative results: [MAPPO.md](../architecture/MAPPO.md).
 
 ## Phase 10 — Advanced extensions (optional)
 - **Objectives**: pursue selected extensions: GNNs, traffic forecasting, emergency-vehicle coordination.
