@@ -1,0 +1,710 @@
+[
+ {
+  "group": "indep",
+  "scenario": "ew_corridor_heavy",
+  "training_seeds": 3,
+  "return": {
+   "mean": -3367.38,
+   "std_between_training_seeds": 1381.77,
+   "per_seed": [
+    -1864.57,
+    -3654.61,
+    -4582.95
+   ]
+  },
+  "mean_travel_time_s": {
+   "mean": 70.06,
+   "std_between_training_seeds": 11.41,
+   "per_seed": [
+    56.91,
+    75.83,
+    77.44
+   ]
+  },
+  "mean_stopped_time_per_exited_s": {
+   "mean": 38.83,
+   "std_between_training_seeds": 10.91,
+   "per_seed": [
+    26.35,
+    43.64,
+    46.52
+   ]
+  },
+  "throughput_vph": {
+   "mean": 1170.44,
+   "std_between_training_seeds": 171.39,
+   "per_seed": [
+    1323.22,
+    1203.0,
+    985.11
+   ]
+  },
+  "vehicles_unserved": {
+   "mean": 238.67,
+   "std_between_training_seeds": 129.37,
+   "per_seed": [
+    113.67,
+    230.33,
+    372.0
+   ]
+  },
+  "mean_total_queue": {
+   "mean": 17.63,
+   "std_between_training_seeds": 5.27,
+   "per_seed": [
+    11.79,
+    19.1,
+    22.01
+   ]
+  }
+ },
+ {
+  "group": "indep",
+  "scenario": "heavy_balanced",
+  "training_seeds": 3,
+  "return": {
+   "mean": -9346.09,
+   "std_between_training_seeds": 1922.82,
+   "per_seed": [
+    -8642.08,
+    -11521.69,
+    -7874.49
+   ]
+  },
+  "mean_travel_time_s": {
+   "mean": 99.57,
+   "std_between_training_seeds": 16.89,
+   "per_seed": [
+    105.41,
+    112.77,
+    80.53
+   ]
+  },
+  "mean_stopped_time_per_exited_s": {
+   "mean": 64.39,
+   "std_between_training_seeds": 15.75,
+   "per_seed": [
+    68.53,
+    77.66,
+    46.99
+   ]
+  },
+  "throughput_vph": {
+   "mean": 1108.33,
+   "std_between_training_seeds": 130.43,
+   "per_seed": [
+    1171.67,
+    958.33,
+    1195.0
+   ]
+  },
+  "vehicles_unserved": {
+   "mean": 608.0,
+   "std_between_training_seeds": 144.86,
+   "per_seed": [
+    540.17,
+    774.33,
+    509.5
+   ]
+  },
+  "mean_total_queue": {
+   "mean": 29.01,
+   "std_between_training_seeds": 4.16,
+   "per_seed": [
+    29.08,
+    33.13,
+    24.81
+   ]
+  }
+ },
+ {
+  "group": "indep",
+  "scenario": "light_balanced",
+  "training_seeds": 3,
+  "return": {
+   "mean": -309.94,
+   "std_between_training_seeds": 42.82,
+   "per_seed": [
+    -277.46,
+    -358.47,
+    -293.89
+   ]
+  },
+  "mean_travel_time_s": {
+   "mean": 36.1,
+   "std_between_training_seeds": 1.92,
+   "per_seed": [
+    34.82,
+    38.32,
+    35.18
+   ]
+  },
+  "mean_stopped_time_per_exited_s": {
+   "mean": 15.06,
+   "std_between_training_seeds": 1.78,
+   "per_seed": [
+    13.81,
+    17.1,
+    14.28
+   ]
+  },
+  "throughput_vph": {
+   "mean": 577.0,
+   "std_between_training_seeds": 7.57,
+   "per_seed": [
+    577.44,
+    569.22,
+    584.33
+   ]
+  },
+  "vehicles_unserved": {
+   "mean": 23.06,
+   "std_between_training_seeds": 2.14,
+   "per_seed": [
+    22.17,
+    25.5,
+    21.5
+   ]
+  },
+  "mean_total_queue": {
+   "mean": 2.88,
+   "std_between_training_seeds": 0.37,
+   "per_seed": [
+    2.6,
+    3.29,
+    2.74
+   ]
+  }
+ },
+ {
+  "group": "indep",
+  "scenario": "medium_balanced",
+  "training_seeds": 3,
+  "return": {
+   "mean": -2360.99,
+   "std_between_training_seeds": 1605.4,
+   "per_seed": [
+    -1726.61,
+    -4186.65,
+    -1169.71
+   ]
+  },
+  "mean_travel_time_s": {
+   "mean": 66.4,
+   "std_between_training_seeds": 17.13,
+   "per_seed": [
+    62.85,
+    85.02,
+    51.32
+   ]
+  },
+  "mean_stopped_time_per_exited_s": {
+   "mean": 38.97,
+   "std_between_training_seeds": 16.16,
+   "per_seed": [
+    34.95,
+    56.76,
+    25.19
+   ]
+  },
+  "throughput_vph": {
+   "mean": 1021.11,
+   "std_between_training_seeds": 139.15,
+   "per_seed": [
+    1066.22,
+    865.0,
+    1132.11
+   ]
+  },
+  "vehicles_unserved": {
+   "mean": 162.56,
+   "std_between_training_seeds": 128.51,
+   "per_seed": [
+    105.83,
+    309.67,
+    72.17
+   ]
+  },
+  "mean_total_queue": {
+   "mean": 14.08,
+   "std_between_training_seeds": 5.7,
+   "per_seed": [
+    12.25,
+    20.47,
+    9.51
+   ]
+  }
+ },
+ {
+  "group": "indep",
+  "scenario": "ns_dominant",
+  "training_seeds": 3,
+  "return": {
+   "mean": -5477.2,
+   "std_between_training_seeds": 2335.16,
+   "per_seed": [
+    -4934.43,
+    -8035.95,
+    -3461.22
+   ]
+  },
+  "mean_travel_time_s": {
+   "mean": 77.13,
+   "std_between_training_seeds": 6.28,
+   "per_seed": [
+    82.8,
+    78.22,
+    70.38
+   ]
+  },
+  "mean_stopped_time_per_exited_s": {
+   "mean": 45.05,
+   "std_between_training_seeds": 6.56,
+   "per_seed": [
+    49.51,
+    48.12,
+    37.52
+   ]
+  },
+  "throughput_vph": {
+   "mean": 1117.56,
+   "std_between_training_seeds": 143.01,
+   "per_seed": [
+    1136.0,
+    966.22,
+    1250.44
+   ]
+  },
+  "vehicles_unserved": {
+   "mean": 400.06,
+   "std_between_training_seeds": 166.56,
+   "per_seed": [
+    360.5,
+    582.83,
+    256.83
+   ]
+  },
+  "mean_total_queue": {
+   "mean": 22.54,
+   "std_between_training_seeds": 3.51,
+   "per_seed": [
+    23.04,
+    25.77,
+    18.8
+   ]
+  }
+ },
+ {
+  "group": "indep",
+  "scenario": "rush_profile",
+  "training_seeds": 3,
+  "return": {
+   "mean": -2729.38,
+   "std_between_training_seeds": 1254.41,
+   "per_seed": [
+    -1894.21,
+    -4171.85,
+    -2122.06
+   ]
+  },
+  "mean_travel_time_s": {
+   "mean": 75.93,
+   "std_between_training_seeds": 11.68,
+   "per_seed": [
+    73.35,
+    88.69,
+    65.75
+   ]
+  },
+  "mean_stopped_time_per_exited_s": {
+   "mean": 46.22,
+   "std_between_training_seeds": 11.44,
+   "per_seed": [
+    42.9,
+    58.94,
+    36.8
+   ]
+  },
+  "throughput_vph": {
+   "mean": 835.41,
+   "std_between_training_seeds": 85.04,
+   "per_seed": [
+    908.33,
+    742.0,
+    855.89
+   ]
+  },
+  "vehicles_unserved": {
+   "mean": 144.0,
+   "std_between_training_seeds": 99.59,
+   "per_seed": [
+    68.33,
+    256.83,
+    106.83
+   ]
+  },
+  "mean_total_queue": {
+   "mean": 15.25,
+   "std_between_training_seeds": 4.21,
+   "per_seed": [
+    12.87,
+    20.1,
+    12.76
+   ]
+  }
+ },
+ {
+  "group": "mappo",
+  "scenario": "ew_corridor_heavy",
+  "training_seeds": 3,
+  "return": {
+   "mean": -4460.29,
+   "std_between_training_seeds": 3957.16,
+   "per_seed": [
+    -2240.12,
+    -2111.73,
+    -9029.03
+   ]
+  },
+  "mean_travel_time_s": {
+   "mean": 57.63,
+   "std_between_training_seeds": 7.11,
+   "per_seed": [
+    63.44,
+    59.76,
+    49.7
+   ]
+  },
+  "mean_stopped_time_per_exited_s": {
+   "mean": 29.0,
+   "std_between_training_seeds": 4.2,
+   "per_seed": [
+    32.52,
+    30.13,
+    24.34
+   ]
+  },
+  "throughput_vph": {
+   "mean": 1054.41,
+   "std_between_training_seeds": 417.88,
+   "per_seed": [
+    1294.22,
+    1297.11,
+    571.89
+   ]
+  },
+  "vehicles_unserved": {
+   "mean": 313.22,
+   "std_between_training_seeds": 288.49,
+   "per_seed": [
+    144.17,
+    149.17,
+    646.33
+   ]
+  },
+  "mean_total_queue": {
+   "mean": 17.95,
+   "std_between_training_seeds": 6.4,
+   "per_seed": [
+    14.55,
+    13.96,
+    25.33
+   ]
+  }
+ },
+ {
+  "group": "mappo",
+  "scenario": "heavy_balanced",
+  "training_seeds": 3,
+  "return": {
+   "mean": -10699.91,
+   "std_between_training_seeds": 4001.72,
+   "per_seed": [
+    -7693.38,
+    -9164.36,
+    -15241.98
+   ]
+  },
+  "mean_travel_time_s": {
+   "mean": 82.72,
+   "std_between_training_seeds": 24.83,
+   "per_seed": [
+    101.23,
+    92.44,
+    54.5
+   ]
+  },
+  "mean_stopped_time_per_exited_s": {
+   "mean": 49.52,
+   "std_between_training_seeds": 20.46,
+   "per_seed": [
+    64.74,
+    57.55,
+    26.26
+   ]
+  },
+  "throughput_vph": {
+   "mean": 1041.93,
+   "std_between_training_seeds": 279.06,
+   "per_seed": [
+    1256.89,
+    1142.33,
+    726.56
+   ]
+  },
+  "vehicles_unserved": {
+   "mean": 712.06,
+   "std_between_training_seeds": 268.88,
+   "per_seed": [
+    484.67,
+    642.67,
+    1008.83
+   ]
+  },
+  "mean_total_queue": {
+   "mean": 30.56,
+   "std_between_training_seeds": 3.71,
+   "per_seed": [
+    27.35,
+    29.72,
+    34.62
+   ]
+  }
+ },
+ {
+  "group": "mappo",
+  "scenario": "light_balanced",
+  "training_seeds": 3,
+  "return": {
+   "mean": -296.33,
+   "std_between_training_seeds": 48.74,
+   "per_seed": [
+    -275.49,
+    -261.47,
+    -352.03
+   ]
+  },
+  "mean_travel_time_s": {
+   "mean": 35.79,
+   "std_between_training_seeds": 2.74,
+   "per_seed": [
+    34.6,
+    33.86,
+    38.93
+   ]
+  },
+  "mean_stopped_time_per_exited_s": {
+   "mean": 14.74,
+   "std_between_training_seeds": 2.4,
+   "per_seed": [
+    13.72,
+    13.01,
+    17.48
+   ]
+  },
+  "throughput_vph": {
+   "mean": 585.44,
+   "std_between_training_seeds": 11.24,
+   "per_seed": [
+    582.0,
+    576.33,
+    598.0
+   ]
+  },
+  "vehicles_unserved": {
+   "mean": 20.56,
+   "std_between_training_seeds": 1.42,
+   "per_seed": [
+    19.5,
+    22.17,
+    20.0
+   ]
+  },
+  "mean_total_queue": {
+   "mean": 2.77,
+   "std_between_training_seeds": 0.45,
+   "per_seed": [
+    2.58,
+    2.45,
+    3.28
+   ]
+  }
+ },
+ {
+  "group": "mappo",
+  "scenario": "medium_balanced",
+  "training_seeds": 3,
+  "return": {
+   "mean": -1767.34,
+   "std_between_training_seeds": 1353.9,
+   "per_seed": [
+    -1042.69,
+    -930.0,
+    -3329.33
+   ]
+  },
+  "mean_travel_time_s": {
+   "mean": 49.47,
+   "std_between_training_seeds": 1.6,
+   "per_seed": [
+    51.32,
+    48.45,
+    48.63
+   ]
+  },
+  "mean_stopped_time_per_exited_s": {
+   "mean": 23.57,
+   "std_between_training_seeds": 1.01,
+   "per_seed": [
+    24.65,
+    22.67,
+    23.37
+   ]
+  },
+  "throughput_vph": {
+   "mean": 1051.7,
+   "std_between_training_seeds": 133.5,
+   "per_seed": [
+    1129.22,
+    1128.33,
+    897.56
+   ]
+  },
+  "vehicles_unserved": {
+   "mean": 140.5,
+   "std_between_training_seeds": 137.41,
+   "per_seed": [
+    62.17,
+    60.17,
+    299.17
+   ]
+  },
+  "mean_total_queue": {
+   "mean": 11.4,
+   "std_between_training_seeds": 4.43,
+   "per_seed": [
+    9.26,
+    8.45,
+    16.49
+   ]
+  }
+ },
+ {
+  "group": "mappo",
+  "scenario": "ns_dominant",
+  "training_seeds": 3,
+  "return": {
+   "mean": -4362.51,
+   "std_between_training_seeds": 701.87,
+   "per_seed": [
+    -5024.56,
+    -3626.65,
+    -4436.33
+   ]
+  },
+  "mean_travel_time_s": {
+   "mean": 71.93,
+   "std_between_training_seeds": 8.63,
+   "per_seed": [
+    80.32,
+    72.39,
+    63.08
+   ]
+  },
+  "mean_stopped_time_per_exited_s": {
+   "mean": 39.43,
+   "std_between_training_seeds": 6.85,
+   "per_seed": [
+    46.57,
+    38.81,
+    32.9
+   ]
+  },
+  "throughput_vph": {
+   "mean": 1161.81,
+   "std_between_training_seeds": 58.47,
+   "per_seed": [
+    1118.56,
+    1228.33,
+    1138.56
+   ]
+  },
+  "vehicles_unserved": {
+   "mean": 355.5,
+   "std_between_training_seeds": 71.14,
+   "per_seed": [
+    411.67,
+    275.5,
+    379.33
+   ]
+  },
+  "mean_total_queue": {
+   "mean": 21.42,
+   "std_between_training_seeds": 2.27,
+   "per_seed": [
+    23.69,
+    19.14,
+    21.44
+   ]
+  }
+ },
+ {
+  "group": "mappo",
+  "scenario": "rush_profile",
+  "training_seeds": 3,
+  "return": {
+   "mean": -2782.59,
+   "std_between_training_seeds": 1616.24,
+   "per_seed": [
+    -1729.27,
+    -1975.04,
+    -4643.45
+   ]
+  },
+  "mean_travel_time_s": {
+   "mean": 64.12,
+   "std_between_training_seeds": 12.07,
+   "per_seed": [
+    70.74,
+    71.43,
+    50.18
+   ]
+  },
+  "mean_stopped_time_per_exited_s": {
+   "mean": 35.25,
+   "std_between_training_seeds": 9.55,
+   "per_seed": [
+    40.23,
+    41.28,
+    24.24
+   ]
+  },
+  "throughput_vph": {
+   "mean": 820.81,
+   "std_between_training_seeds": 175.08,
+   "per_seed": [
+    924.22,
+    919.56,
+    618.67
+   ]
+  },
+  "vehicles_unserved": {
+   "mean": 159.33,
+   "std_between_training_seeds": 162.49,
+   "per_seed": [
+    52.5,
+    79.17,
+    346.33
+   ]
+  },
+  "mean_total_queue": {
+   "mean": 15.24,
+   "std_between_training_seeds": 4.61,
+   "per_seed": [
+    12.04,
+    13.16,
+    20.52
+   ]
+  }
+ }
+]

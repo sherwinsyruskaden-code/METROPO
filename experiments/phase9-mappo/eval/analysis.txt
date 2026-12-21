@@ -1,0 +1,46 @@
+
+== zero_shot minus actuated (paired over 6 evaluation seeds, mean [95% CI]) ==
+ew_corridor_heavy  return   1191.3 [  806.8, 1574.9] | mean_travel_    -14.9 [  -22.1,   -8.8] | throughput_v    125.3 [  100.7,  144.4] | vehicles_uns    -84.5 [ -113.3,  -54.2] | max_total_qu    -10.3 [  -15.5,   -5.4]
+heavy_balanced     return   1003.9 [    9.2, 2079.0] | mean_travel_    -12.6 [  -16.0,   -8.8] | throughput_v     52.3 [    9.4,   91.7] | vehicles_uns    -31.7 [  -98.5,   26.0] | max_total_qu     -4.3 [   -7.7,   -1.2]
+light_balanced     return     28.5 [   -8.2,   67.9] | mean_travel_     -0.2 [   -2.5,    2.1] | throughput_v    -17.1 [  -38.7,    4.0] | vehicles_uns     -2.0 [   -7.7,    3.8] | max_total_qu     -2.7 [   -3.7,   -1.7]
+medium_balanced    return    996.9 [  846.6, 1152.7] | mean_travel_    -26.4 [  -29.6,  -23.3] | throughput_v     22.4 [   10.3,   36.0] | vehicles_uns    -42.7 [  -65.0,  -21.3] | max_total_qu    -12.6 [  -14.6,  -10.5]
+ns_dominant        return   1732.0 [ 1033.4, 2578.6] | mean_travel_     -9.8 [  -16.0,   -4.5] | throughput_v     22.3 [  -26.7,   71.5] | vehicles_uns    -51.5 [  -88.2,  -18.3] | max_total_qu     -2.2 [   -5.4,    1.1]
+rush_profile       return    613.1 [  369.3,  885.6] | mean_travel_    -10.3 [  -16.2,   -5.8] | throughput_v     18.4 [    0.2,   38.9] | vehicles_uns    -15.0 [  -28.8,   -2.3] | max_total_qu     -6.9 [  -11.0,   -3.4]
+
+== zero_shot minus fixed_time (paired over 6 evaluation seeds, mean [95% CI]) ==
+ew_corridor_heavy  return   2389.7 [ 1788.9, 2943.7] | mean_travel_    -25.1 [  -30.0,  -19.6] | throughput_v    259.3 [  235.4,  280.0] | vehicles_uns   -131.7 [ -160.3, -102.5] | max_total_qu     -7.4 [  -11.7,   -3.7]
+heavy_balanced     return   2740.4 [ 1492.2, 3681.2] | mean_travel_    -20.5 [  -27.4,   -9.7] | throughput_v    180.1 [  101.8,  247.7] | vehicles_uns   -144.5 [ -217.5,  -74.3] | max_total_qu     -4.1 [   -6.7,   -1.3]
+light_balanced     return    286.7 [  231.2,  334.8] | mean_travel_    -16.5 [  -18.5,  -14.2] | throughput_v    -14.3 [  -33.0,    7.2] | vehicles_uns     -1.0 [   -7.5,    5.3] | max_total_qu     -4.1 [   -5.3,   -2.7]
+medium_balanced    return   1502.5 [ 1182.5, 1869.8] | mean_travel_    -34.3 [  -41.4,  -29.3] | throughput_v     88.3 [   72.8,  108.7] | vehicles_uns    -75.2 [ -107.5,  -41.1] | max_total_qu    -14.1 [  -17.4,  -10.4]
+ns_dominant        return   3316.6 [ 2748.1, 3916.2] | mean_travel_    -10.6 [  -18.1,   -5.0] | throughput_v    136.1 [   80.6,  196.4] | vehicles_uns   -168.2 [ -213.7, -134.7] | max_total_qu     -0.3 [   -5.6,    3.6]
+rush_profile       return   1055.3 [  775.4, 1287.0] | mean_travel_    -18.9 [  -23.0,  -15.4] | throughput_v     83.2 [   49.2,  120.0] | vehicles_uns    -54.8 [  -71.5,  -38.2] | max_total_qu     -0.6 [   -3.6,    1.4]
+
+== actuated minus fixed_time (paired over 6 evaluation seeds, mean [95% CI]) ==
+ew_corridor_heavy  return   1198.5 [  648.9, 1756.1] | mean_travel_    -10.2 [  -15.8,   -4.6] | throughput_v    134.0 [  103.9,  159.9] | vehicles_uns    -47.2 [  -78.8,  -14.7] | max_total_qu      2.8 [    0.1,    5.8]
+heavy_balanced     return   1736.5 [ 1153.0, 2320.0] | mean_travel_     -7.9 [  -12.3,   -0.6] | throughput_v    127.8 [   77.0,  164.9] | vehicles_uns   -112.8 [ -142.8,  -75.3] | max_total_qu      0.2 [   -1.8,    2.3]
+light_balanced     return    258.2 [  189.5,  329.3] | mean_travel_    -16.3 [  -19.9,  -13.3] | throughput_v      2.8 [  -24.1,   31.3] | vehicles_uns      1.0 [   -4.7,    9.5] | max_total_qu     -1.3 [   -2.0,   -0.6]
+medium_balanced    return    505.6 [  256.5,  827.1] | mean_travel_     -7.9 [  -13.8,   -3.4] | throughput_v     65.9 [   46.7,   89.1] | vehicles_uns    -32.5 [  -57.7,   -9.7] | max_total_qu     -1.5 [   -3.9,    0.7]
+ns_dominant        return   1584.5 [  730.1, 2335.4] | mean_travel_     -0.8 [   -5.8,    3.7] | throughput_v    113.8 [   89.7,  132.9] | vehicles_uns   -116.7 [ -156.3,  -66.3] | max_total_qu      1.9 [   -1.5,    5.5]
+rush_profile       return    442.3 [  141.1,  788.1] | mean_travel_     -8.6 [  -12.1,   -5.3] | throughput_v     64.8 [   40.2,   87.3] | vehicles_uns    -39.8 [  -66.5,  -15.3] | max_total_qu      6.3 [    3.8,    8.8]
+
+== max queue (vehicles, mean over eval seeds; groups = mean of 3 training seeds) ==
+ew_corridor_heavy  fixed_time= 38.6  actuated= 41.4  zero_shot= 31.2  indep= 39.9  mappo= 37.2
+heavy_balanced     fixed_time= 51.4  actuated= 51.6  zero_shot= 47.3  indep= 50.4  mappo= 49.7
+light_balanced     fixed_time= 12.7  actuated= 11.4  zero_shot=  8.7  indep= 10.1  mappo=  9.7
+medium_balanced    fixed_time= 34.5  actuated= 33.0  zero_shot= 20.4  indep= 31.7  mappo= 27.6
+ns_dominant        fixed_time= 39.1  actuated= 40.9  zero_shot= 38.7  indep= 44.5  mappo= 44.9
+rush_profile       fixed_time= 38.0  actuated= 44.3  zero_shot= 37.4  indep= 40.7  mappo= 39.8
+
+== exploitation check: travel time vs vehicles served, per training run ==
+(low travel time with low throughput = serving fewer vehicles)
+indep_s1  travel  69.4 s  throughput   1030 vph  unserved   202
+indep_s2  travel  79.8 s  throughput    884 vph  unserved   363
+indep_s3  travel  63.4 s  throughput   1000 vph  unserved   223
+mappo_s1  travel  66.9 s  throughput   1051 vph  unserved   196
+mappo_s2  travel  63.1 s  throughput   1049 vph  unserved   205
+mappo_s3  travel  50.8 s  throughput    759 vph  unserved   450
+fixed_time travel  83.3 s  throughput    986 vph  unserved   238
+actuated  travel  74.7 s  throughput   1070 vph  unserved   180
+zero_shot travel  62.3 s  throughput   1108 vph  unserved   142
+
+collisions in all 324 episodes: 0
