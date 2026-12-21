@@ -38,3 +38,7 @@ Determinism: the simulation, environment and evaluation are seeded. Re-running a
 
 ## Resource notes
 One Godot process per Python environment (about 100 MB), CPU-only PyTorch with 2 threads. No GPU, Docker, database or cloud service is used.
+
+## What is verified automatically and what is not
+- `godot/tests/test_visual_modes.gd` loads the real main scene, sends the `C` action through the normal input path and drives each controller mode (manual -> fixed_time -> actuated -> ppo): vehicles keep moving and no collision occurs. It passes only the third step if `experiments/policies/ppo_policy.json` exists; that file is git-ignored, so on a fresh clone the policy mode falls back to manual until you export one (`python -m metropo.export_policy`).
+- **Not verified by the project owner yet (manual):** that the `C` key and policy mode look and feel right in the windowed app, camera views, HUD text and overlay. Do not treat these as manually verified until the owner confirms.
