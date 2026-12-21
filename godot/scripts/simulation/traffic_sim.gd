@@ -36,6 +36,12 @@ var total_travel_time_s: float = 0.0
 var total_stopped_time_s: float = 0.0
 var total_stops: int = 0
 
+## Vehicles that left the network since the consumer last cleared this list:
+## {"approach": id of the approach they exited through, "time_s": float}. Used to link
+## several intersections (see CorridorEnvironment); a single sim may ignore it.
+var exit_events: Array[Dictionary] = []
+
+var _external: Array[Dictionary] = []        # arrivals injected from outside: {approach, conn}
 var _rng := RandomNumberGenerator.new()
 var _segments: Dictionary = {}               # id -> SimSegment
 var _lane_segments_in: Dictionary = {}       # approach id -> Array[SimSegment]
@@ -63,6 +69,8 @@ func reset(seed_value: int) -> void:
 	_rng.seed = seed_value
 	time_s = 0.0
 	vehicles.clear()
+	exit_events.clear()
+	_external.clear()
 	for seg: SimSegment in _segments.values():
 		seg.vehicles.clear()
 	_claims.clear()
@@ -138,14 +146,27 @@ func pending_arrivals() -> int:
 	var n: int = 0
 	for src: Dictionary in _sources:
 		n += (src["pending"] as Array).size()
-	return n
+	return n + _external.size()
 
 
 func pending_arrivals_of(approach_id: String) -> int:
+	var n: int = 0
 	for src: Dictionary in _sources:
 		if src.get("approach", "") == approach_id:
-			return (src["pending"] as Array).size()
-	return 0
+			n += (src["pending"] as Array).size()
+	for e: Dictionary in _external:
+		if e["approach"] == approach_id:
+			n += 1
+	return n
+
+
+## Queue one vehicle that arrives at `approach_id` from outside (an upstream intersection).
+## Its route is drawn from the "left"/"right" shares of `entry` (a demand entry).
+## It enters when there is room, like demand-generated vehicles.
+func inject_arrival(approach_id: String, entry: Dictionary) -> void:
+	var conn: NetConnection = _choose_route(approach_id, entry)
+	if conn != null:
+		_external.append({"approach": approach_id, "conn": conn})
 
 
 func mean_speed_mps() -> float:
@@ -278,6 +299,11 @@ func _spawn_from_demand() -> void:
 			if not _try_spawn(conn):
 				still_waiting.append(conn)
 		src["pending"] = still_waiting
+	var keep: Array[Dictionary] = []
+	for e: Dictionary in _external:
+		if not _try_spawn(e["conn"] as NetConnection):
+			keep.append(e)
+	_external = keep
 
 
 func _choose_route(approach_id: String, entry: Dictionary) -> NetConnection:
@@ -472,6 +498,7 @@ func _remove_vehicle(v: SimVehicle) -> void:
 	_drop_claim(v)
 	v.route[v.route_index].vehicles.erase(v)
 	vehicles.erase(v)
+	exit_events.append({"approach": network.get_lane(v.route[2].id).approach_id, "time_s": time_s})
 	exited += 1
 	total_travel_time_s += time_s - v.spawn_time_s
 	total_stopped_time_s += v.stopped_time_s

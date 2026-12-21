@@ -43,6 +43,9 @@ var _collector := MetricsCollector.new()
 var _observation := RlObservation.new()
 var _phase_ids: Array[String] = []
 var _done: bool = true
+var _halted_seconds: float = 0.0
+## Demand entries of approaches removed by reset(drop_approaches), kept for injection.
+var dropped_entries: Dictionary = {}
 
 
 static func create(config_path: String = "res://../configs/rl/default.json") -> RlEnvironment:
@@ -121,7 +124,9 @@ func spec() -> Dictionary:
 ## Start a new episode. Returns false (and fills `errors`) for an unknown scenario.
 ## `baseline` ("fixed_time" / "actuated") replaces the agent by that controller; actions
 ## are then ignored. Same episode loop, reward and metrics, so results are comparable.
-func reset(seed_value: int, scenario: String = "", baseline: String = "") -> bool:
+## `drop_approaches` removes the scenario's own demand there (they are fed by an upstream
+## intersection instead, see CorridorEnvironment); the entries stay in `dropped_entries`.
+func reset(seed_value: int, scenario: String = "", baseline: String = "", drop_approaches: Array[String] = []) -> bool:
 	scenario_name = scenario if scenario != "" else default_scenario
 	var sc: Scenario = Scenario.load_file(SCENARIO_DIR + scenario_name + ".json")
 	var cfg: SimConfig = sc.make_config(BASE_CONFIG)
@@ -131,6 +136,11 @@ func reset(seed_value: int, scenario: String = "", baseline: String = "") -> boo
 	if not problems.is_empty():
 		errors = problems
 		return false
+	dropped_entries.clear()
+	for ap: String in drop_approaches:
+		if cfg.demand.has(ap):
+			dropped_entries[ap] = cfg.demand[ap]
+			cfg.demand.erase(ap)
 	if baseline != "":
 		var ctrl_errors: Array[String] = []
 		_active = ControllerLoader.create(baseline, network, Evaluation.CONTROLLERS, ctrl_errors)
@@ -160,21 +170,40 @@ func step(action: int) -> Dictionary:
 		return {"error": "step called before reset or after the episode ended"}
 	if action < 0 or action >= _phase_ids.size():
 		return {"error": "action %d out of range 0..%d" % [action, _phase_ids.size() - 1]}
+	var before: String = begin_decision(action)
+	for i: int in decision_steps():
+		tick()
+	return end_decision(before)
+
+
+## The three methods below are `step` split up so that several environments can be
+## advanced in lock-step (CorridorEnvironment). Call begin_decision, then tick
+## decision_steps() times, then end_decision.
+func begin_decision(action: int) -> String:
 	var before: String = _active.current_phase_id
 	if _active == controller:
 		controller.request_phase(_target_phase(action))
-	var steps: int = int(round(decision_interval_s / sim.config.time_step_s))
-	var halted_seconds: float = 0.0
-	var dt: float = sim.config.time_step_s
-	for i: int in steps:
-		_active.update(sim)
-		sim.step()
-		_collector.sample(sim)
-		var h: int = sim.pending_arrivals()
-		for v: SimVehicle in sim.vehicles:
-			if v.v < HALTED_MPS:
-				h += 1
-		halted_seconds += float(h) * dt
+	_halted_seconds = 0.0
+	return before
+
+
+func decision_steps() -> int:
+	return int(round(decision_interval_s / sim.config.time_step_s))
+
+
+func tick() -> void:
+	_active.update(sim)
+	sim.step()
+	_collector.sample(sim)
+	var h: int = sim.pending_arrivals()
+	for v: SimVehicle in sim.vehicles:
+		if v.v < HALTED_MPS:
+			h += 1
+	_halted_seconds += float(h) * sim.config.time_step_s
+
+
+func end_decision(before: String) -> Dictionary:
+	var halted_seconds: float = _halted_seconds
 	var changed: bool = _active.current_phase_id != before or _active.is_clearing()
 	var reward: float = -halted_seconds / (decision_interval_s * halted_scale) - (switch_penalty if changed else 0.0)
 	var truncated: bool = sim.time_s + 1e-6 >= episode_s

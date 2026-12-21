@@ -9,7 +9,7 @@ const PROTOCOL: int = 1
 const IDLE_TIMEOUT_MS: int = 120000
 const ACCEPT_TIMEOUT_MS: int = 30000
 
-var _env: RlEnvironment
+var _env: CorridorEnvironment
 var _peer: StreamPeerTCP
 var _buffer: String = ""
 
@@ -20,14 +20,17 @@ func _initialize() -> void:
 
 func _serve() -> void:
 	var port: int = 0
+	var config_path: String = "res://../configs/rl/default.json"
 	for arg: String in OS.get_cmdline_user_args():
 		if arg.begins_with("--port="):
 			port = int(arg.substr(7))
+		elif arg.begins_with("--config="):
+			config_path = "res://../configs/rl/%s.json" % arg.substr(9).get_file().get_basename()
 	if port <= 0:
 		push_error("rl_server: --port=<n> is required")
 		quit(2)
 		return
-	_env = RlEnvironment.create()
+	_env = CorridorEnvironment.create(config_path)
 	if not _env.errors.is_empty():
 		push_error("rl_server: %s" % [_env.errors])
 		quit(2)
@@ -81,26 +84,23 @@ func _handle(line: String) -> bool:
 	var req: Dictionary = json.data as Dictionary
 	match str(req.get("cmd", "")):
 		"hello":
-			_send({"ok": true, "protocol": PROTOCOL, "intersections": [_env.intersection_id],
-					"spec": {_env.intersection_id: _env.spec()}})
+			_send({"ok": true, "protocol": PROTOCOL, "intersections": _env.ids, "spec": _env.spec()})
 		"reset":
 			if not _env.reset(int(req.get("seed", 0)), str(req.get("scenario", "")), str(req.get("controller", ""))):
 				_send({"ok": false, "error": "reset failed: %s" % [_env.errors]})
 			else:
-				_send({"ok": true, "obs": {_env.intersection_id: _env.observation()},
-						"info": {_env.intersection_id: _env.reset_info()}})
+				_send({"ok": true, "obs": _env.observations(), "info": _env.reset_info()})
 		"step":
 			var actions: Variant = req.get("actions", null)
-			if typeof(actions) != TYPE_DICTIONARY or not (actions as Dictionary).has(_env.intersection_id):
-				_send({"ok": false, "error": "actions must be an object with key '%s'" % _env.intersection_id})
+			if typeof(actions) != TYPE_DICTIONARY:
+				_send({"ok": false, "error": "actions must be an object keyed by intersection id"})
 				return true
-			var r: Dictionary = _env.step(int((actions as Dictionary)[_env.intersection_id]))
+			var r: Dictionary = _env.step(actions as Dictionary)
 			if r.has("error"):
 				_send({"ok": false, "error": r["error"]})
 			else:
-				var id: String = _env.intersection_id
-				_send({"ok": true, "obs": {id: r["obs"]}, "reward": {id: r["reward"]},
-						"terminated": r["terminated"], "truncated": r["truncated"], "info": {id: r["info"]}})
+				_send({"ok": true, "obs": r["obs"], "reward": r["reward"],
+						"terminated": r["terminated"], "truncated": r["truncated"], "info": r["info"]})
 		"close":
 			_send({"ok": true})
 			return false
