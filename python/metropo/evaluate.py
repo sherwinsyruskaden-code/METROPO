@@ -22,6 +22,8 @@ from metropo.env import MetropoEnv
 SCENARIOS = ["light_balanced", "medium_balanced", "heavy_balanced", "ns_dominant", "rush_profile"]
 # extra scenarios that only make sense on the linked corridor (Phase 9)
 CORRIDOR_SCENARIOS = ["ew_corridor_heavy"]
+# Phase 10: never used for training; only for generalisation tests.
+HELDOUT_SCENARIOS = ["pulse_surge", "ns_corridor_heavy", "left_turn_heavy", "east_lopsided"]
 METRICS = [
     "throughput_vph",
     "mean_travel_time_s",

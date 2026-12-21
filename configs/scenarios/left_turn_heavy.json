@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "name": "left_turn_heavy",
+  "description": "Held-out (Phase 10). Balanced demand with an unusual turn mix (45% left turns).",
+  "duration_s": 1800,
+  "demand": {
+    "approaches": {
+      "AP_N": {
+        "rate_vph": 330,
+        "turn_split": {
+          "straight": 0.4,
+          "left": 0.45,
+          "right": 0.15
+        }
+      },
+      "AP_E": {
+        "rate_vph": 330,
+        "turn_split": {
+          "straight": 0.4,
+          "left": 0.45,
+          "right": 0.15
+        }
+      },
+      "AP_S": {
+        "rate_vph": 330,
+        "turn_split": {
+          "straight": 0.4,
+          "left": 0.45,
+          "right": 0.15
+        }
+      },
+      "AP_W": {
+        "rate_vph": 330,
+        "turn_split": {
+          "straight": 0.4,
+          "left": 0.45,
+          "right": 0.15
+        }
+      }
+    },
+    "profile": [
+      [
+        0,
+        1.0
+      ]
+    ]
+  }
+}

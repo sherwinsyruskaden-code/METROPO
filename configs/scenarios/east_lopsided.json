@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "name": "east_lopsided",
+  "description": "Held-out (Phase 10). One heavy entry (east, 700 vph) and three light ones.",
+  "duration_s": 1800,
+  "demand": {
+    "approaches": {
+      "AP_E": {
+        "rate_vph": 700,
+        "turn_split": {
+          "straight": 0.7,
+          "left": 0.15,
+          "right": 0.15
+        }
+      },
+      "AP_N": {
+        "rate_vph": 150,
+        "turn_split": {
+          "straight": 0.6,
+          "left": 0.2,
+          "right": 0.2
+        }
+      },
+      "AP_S": {
+        "rate_vph": 150,
+        "turn_split": {
+          "straight": 0.6,
+          "left": 0.2,
+          "right": 0.2
+        }
+      },
+      "AP_W": {
+        "rate_vph": 150,
+        "turn_split": {
+          "straight": 0.6,
+          "left": 0.2,
+          "right": 0.2
+        }
+      }
+    },
+    "profile": [
+      [
+        0,
+        1.0
+      ]
+    ]
+  }
+}
