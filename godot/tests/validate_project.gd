@@ -28,8 +28,11 @@ func _check(ok: bool, what: String) -> void:
 
 func _run() -> void:
 	print("== METROPO validate_project ==")
-	_check(str(ProjectSettings.get_setting("application/run/main_scene")) == MAIN_SCENE, "startup scene is %s" % MAIN_SCENE)
-	_check(str(ProjectSettings.get_setting("rendering/renderer/rendering_method")) == "mobile", "renderer is Mobile")
+	# The app shell is the startup scene since ADR-0018; the Phase 1 scene below stays as a
+	# regression scene and is still checked in full.
+	var startup: String = str(ProjectSettings.get_setting("application/run/main_scene"))
+	_check(startup == "res://scenes/app/app.tscn", "startup scene is the app shell (%s)" % startup)
+	_check(str(ProjectSettings.get_setting("rendering/renderer/rendering_method")) == "forward_plus", "renderer is Forward+ (ADR-0017)")
 
 	var files: Array[String] = []
 	_collect("res://", files)

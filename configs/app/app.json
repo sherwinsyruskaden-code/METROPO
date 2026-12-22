@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "description": "What the startup screen offers. Policy sets are folders with one exported actor per junction (<junction id>.json).",
+  "defaults": {"network": "grid2x2", "controller": "actuated", "density": "medium", "seed": 1, "time_of_day": 0},
+  "base_rate_vph": 300,
+  "density": {
+    "light": {"title": "Light", "scale": 0.5, "text": "150 vehicles per hour on every entry road"},
+    "medium": {"title": "Medium", "scale": 1.0, "text": "300 vehicles per hour on every entry road"},
+    "heavy": {"title": "Heavy", "scale": 1.6, "text": "480 vehicles per hour on every entry road"},
+    "rush_hour": {"title": "Rush hour", "scale": 1.0, "profile": [[0, 0.8], [300, 1.4], [600, 2.0], [1500, 1.2], [2100, 0.7]], "text": "Builds up to 600 vehicles per hour per entry after 10 minutes, then fades"},
+    "custom": {"title": "Custom", "scale": 1.0, "text": "Set the vehicles per hour arriving from each side"}
+  },
+  "controllers": {
+    "manual": {"title": "Manual", "text": "You switch the lights. P changes the phase of the junction nearest to the camera."},
+    "fixed_time": {"title": "Fixed-time", "text": "Every junction repeats the same timed plan, whatever the traffic."},
+    "actuated": {"title": "Actuated", "text": "Detectors extend a green while vehicles keep arriving and skip empty phases."},
+    "ippo": {"title": "Independent PPO", "text": "Each junction runs its own trained neural network on local observations.", "learned": true},
+    "mappo": {"title": "MAPPO", "text": "One network per junction, trained together with a shared critic. Acts on local observations.", "learned": true}
+  },
+  "policies": {
+    "ippo": {
+      "single": {"files": ["experiments/policies/ppo_policy.json"], "note": "Phase 6 PPO agent, trained on one junction.",
+        "create": "python -m metropo.export_policy --checkpoint experiments/phase6-ppo/run4/last.pt --out experiments/policies/ppo_policy.json"},
+      "corridor3": {"dir": "experiments/policies/corridor3_ippo", "note": "Trained in Phase 9 on the earlier linked corridor, transferred to this road network without retraining.",
+        "create": "python -m metropo.export_policy --run experiments/phase9-mappo/indep_s1 --out-dir experiments/policies/corridor3_ippo"},
+      "grid2x2": {"dir": "experiments/policies/grid2x2_ippo", "note": "Four agents trained on this grid (Phase 15).",
+        "create": "python -m metropo.export_policy --run experiments/phase15-four-agents/ippo_s1 --out-dir experiments/policies/grid2x2_ippo"}
+    },
+    "mappo": {
+      "corridor3": {"dir": "experiments/policies/corridor3_mappo", "note": "Trained in Phase 10 on the earlier linked corridor, transferred to this road network without retraining.",
+        "create": "python -m metropo.export_policy --run experiments/phase10-extensions/mappo_lowlr_s1 --out-dir experiments/policies/corridor3_mappo"},
+      "grid2x2": {"dir": "experiments/policies/grid2x2_mappo", "note": "Four agents trained on this grid (Phase 15).",
+        "create": "python -m metropo.export_policy --run experiments/phase15-four-agents/mappo_s1 --out-dir experiments/policies/grid2x2_mappo"}
+    }
+  },
+  "camera": {"mouse_sensitivity": 0.18, "fly_speed_mps": 25.0, "min_height_m": 1.0, "max_height_m": 420.0, "margin_m": 220.0}
+}

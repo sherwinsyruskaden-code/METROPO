@@ -68,6 +68,9 @@ $steps += & $test "test_controllers.gd" "Phase 4: controllers, scenarios, reprod
 foreach ($part in "legacy", "heavy", "medium", "spillback", "networks") {
     $steps += & $test "test_city.gd" "Phase 14: connected city networks" "--part=$part"
 }
+foreach ($part in "views", "session", "runner", "camera", "shell") {
+    $steps += & $test "test_app.gd" "Phases 12-14: session, views, camera, HUD" "--part=$part"
+}
 $steps += & $test "test_sim_core.gd" "Phase 3: traffic simulation engine"
 $steps += & $test "test_corridor.gd" "Phase 8: linked intersections"
 $steps += & $test "test_visual_modes.gd" "C-key controller cycling, automated"
@@ -75,7 +78,8 @@ $steps += & $test "test_policy.gd" "Phase 7: policy inference parity"
 $steps += & $test "test_network_model.gd" "Phase 2: model, loader, validator, conflicts"
 $steps += & $test "test_network_scene.gd" "Phase 2: scene consumes network"
 $steps += & $test "validate_project.gd" "structure + camera checks"
-$steps += New-Step "run main scene headless for 120 frames" "--quit-after 120"
+$steps += New-Step "run the app headless for 120 frames" "--quit-after 120 -- --network=grid2x2 --controller=actuated"
+$steps += New-Step "run the Phase 1-10 scene headless for 120 frames" "--quit-after 120 res://scenes/main/main.tscn"
 Get-ChildItem -Path (Join-Path $project "scripts"), (Join-Path $project "tests"), (Join-Path $project "tools") -Filter *.gd -Recurse | ForEach-Object {
     $res = "res://" + $_.FullName.Substring($project.Length + 1).Replace("\", "/")
     $steps += New-Step "parse $res" "--check-only --script $res"
