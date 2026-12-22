@@ -1,0 +1,2594 @@
+[
+ {
+  "scenario": "east_lopsided",
+  "controller": "actuated",
+  "episodes": 6,
+  "return": -1622.17,
+  "return_ci95": [
+   -1824.14,
+   -1412.22
+  ],
+  "return_std": 292.03,
+  "throughput_vph": 894.11,
+  "throughput_vph_ci95": [
+   875.89,
+   910.89
+  ],
+  "throughput_vph_std": 24.63,
+  "mean_travel_time_s": 54.12,
+  "mean_travel_time_s_ci95": [
+   50.73,
+   57.19
+  ],
+  "mean_travel_time_s_std": 4.62,
+  "mean_stopped_time_per_exited_s": 30.19,
+  "mean_stopped_time_per_exited_s_ci95": [
+   27.2,
+   32.99
+  ],
+  "mean_stopped_time_per_exited_s_std": 4.2,
+  "mean_total_queue": 8.51,
+  "mean_total_queue_ci95": [
+   7.67,
+   9.28
+  ],
+  "mean_total_queue_std": 1.14,
+  "max_total_queue": 22.61,
+  "max_total_queue_ci95": [
+   20.78,
+   24.44
+  ],
+  "max_total_queue_std": 2.57,
+  "vehicles_unserved": 99.67,
+  "vehicles_unserved_ci95": [
+   90.83,
+   110.67
+  ],
+  "vehicles_unserved_std": 13.54,
+  "stops_per_exited": 0.7,
+  "stops_per_exited_ci95": [
+   0.68,
+   0.72
+  ],
+  "stops_per_exited_std": 0.03,
+  "collisions": 0
+ },
+ {
+  "scenario": "east_lopsided",
+  "controller": "fixed_time",
+  "episodes": 6,
+  "return": -3395.41,
+  "return_ci95": [
+   -3741.12,
+   -3088.66
+  ],
+  "return_std": 443.58,
+  "throughput_vph": 753.56,
+  "throughput_vph_ci95": [
+   726.22,
+   782.67
+  ],
+  "throughput_vph_std": 39.26,
+  "mean_travel_time_s": 72.06,
+  "mean_travel_time_s_ci95": [
+   69.38,
+   75.39
+  ],
+  "mean_travel_time_s_std": 4.19,
+  "mean_stopped_time_per_exited_s": 45.91,
+  "mean_stopped_time_per_exited_s_ci95": [
+   43.3,
+   48.91
+  ],
+  "mean_stopped_time_per_exited_s_std": 3.88,
+  "mean_total_queue": 10.98,
+  "mean_total_queue_ci95": [
+   10.65,
+   11.28
+  ],
+  "mean_total_queue_std": 0.44,
+  "max_total_queue": 23.28,
+  "max_total_queue_ci95": [
+   22.17,
+   24.06
+  ],
+  "max_total_queue_std": 1.36,
+  "vehicles_unserved": 191.17,
+  "vehicles_unserved_ci95": [
+   182.66,
+   199.84
+  ],
+  "vehicles_unserved_std": 12.22,
+  "stops_per_exited": 1.03,
+  "stops_per_exited_ci95": [
+   0.99,
+   1.06
+  ],
+  "stops_per_exited_std": 0.05,
+  "collisions": 0
+ },
+ {
+  "scenario": "east_lopsided",
+  "controller": "indep_s1",
+  "episodes": 6,
+  "return": -765.16,
+  "return_ci95": [
+   -973.73,
+   -604.4
+  ],
+  "return_std": 256.5,
+  "throughput_vph": 939.0,
+  "throughput_vph_ci95": [
+   926.44,
+   953.11
+  ],
+  "throughput_vph_std": 18.28,
+  "mean_travel_time_s": 42.06,
+  "mean_travel_time_s_ci95": [
+   40.53,
+   43.95
+  ],
+  "mean_travel_time_s_std": 2.37,
+  "mean_stopped_time_per_exited_s": 16.81,
+  "mean_stopped_time_per_exited_s_ci95": [
+   15.59,
+   18.36
+  ],
+  "mean_stopped_time_per_exited_s_std": 1.92,
+  "mean_total_queue": 5.45,
+  "mean_total_queue_ci95": [
+   5.07,
+   5.92
+  ],
+  "mean_total_queue_std": 0.59,
+  "max_total_queue": 16.39,
+  "max_total_queue_ci95": [
+   15.22,
+   17.78
+  ],
+  "max_total_queue_std": 1.77,
+  "vehicles_unserved": 48.33,
+  "vehicles_unserved_ci95": [
+   41.67,
+   55.83
+  ],
+  "vehicles_unserved_std": 9.97,
+  "stops_per_exited": 0.97,
+  "stops_per_exited_ci95": [
+   0.95,
+   1.0
+  ],
+  "stops_per_exited_std": 0.04,
+  "collisions": 0
+ },
+ {
+  "scenario": "east_lopsided",
+  "controller": "indep_s2",
+  "episodes": 6,
+  "return": -932.23,
+  "return_ci95": [
+   -1292.89,
+   -605.27
+  ],
+  "return_std": 482.93,
+  "throughput_vph": 951.78,
+  "throughput_vph_ci95": [
+   924.78,
+   975.34
+  ],
+  "throughput_vph_std": 36.32,
+  "mean_travel_time_s": 46.67,
+  "mean_travel_time_s_ci95": [
+   41.43,
+   52.06
+  ],
+  "mean_travel_time_s_std": 7.68,
+  "mean_stopped_time_per_exited_s": 20.23,
+  "mean_stopped_time_per_exited_s_ci95": [
+   16.01,
+   24.7
+  ],
+  "mean_stopped_time_per_exited_s_std": 6.11,
+  "mean_total_queue": 6.53,
+  "mean_total_queue_ci95": [
+   5.23,
+   7.92
+  ],
+  "mean_total_queue_std": 1.88,
+  "max_total_queue": 20.44,
+  "max_total_queue_ci95": [
+   16.72,
+   24.17
+  ],
+  "max_total_queue_std": 5.35,
+  "vehicles_unserved": 57.0,
+  "vehicles_unserved_ci95": [
+   40.83,
+   75.5
+  ],
+  "vehicles_unserved_std": 24.99,
+  "stops_per_exited": 1.05,
+  "stops_per_exited_ci95": [
+   0.97,
+   1.13
+  ],
+  "stops_per_exited_std": 0.12,
+  "collisions": 0
+ },
+ {
+  "scenario": "east_lopsided",
+  "controller": "indep_s3",
+  "episodes": 6,
+  "return": -1437.11,
+  "return_ci95": [
+   -1917.14,
+   -970.65
+  ],
+  "return_std": 668.05,
+  "throughput_vph": 897.22,
+  "throughput_vph_ci95": [
+   862.76,
+   930.89
+  ],
+  "throughput_vph_std": 48.7,
+  "mean_travel_time_s": 52.42,
+  "mean_travel_time_s_ci95": [
+   48.21,
+   56.9
+  ],
+  "mean_travel_time_s_std": 6.06,
+  "mean_stopped_time_per_exited_s": 24.04,
+  "mean_stopped_time_per_exited_s_ci95": [
+   20.75,
+   27.53
+  ],
+  "mean_stopped_time_per_exited_s_std": 4.71,
+  "mean_total_queue": 7.57,
+  "mean_total_queue_ci95": [
+   6.66,
+   8.61
+  ],
+  "mean_total_queue_std": 1.37,
+  "max_total_queue": 21.28,
+  "max_total_queue_ci95": [
+   19.5,
+   22.72
+  ],
+  "max_total_queue_std": 2.22,
+  "vehicles_unserved": 94.5,
+  "vehicles_unserved_ci95": [
+   69.17,
+   118.67
+  ],
+  "vehicles_unserved_std": 35.97,
+  "stops_per_exited": 1.27,
+  "stops_per_exited_ci95": [
+   1.17,
+   1.37
+  ],
+  "stops_per_exited_std": 0.14,
+  "collisions": 0
+ },
+ {
+  "scenario": "east_lopsided",
+  "controller": "mappo_lowlr_s1",
+  "episodes": 6,
+  "return": -1469.58,
+  "return_ci95": [
+   -1799.71,
+   -1196.46
+  ],
+  "return_std": 421.58,
+  "throughput_vph": 872.33,
+  "throughput_vph_ci95": [
+   847.44,
+   897.22
+  ],
+  "throughput_vph_std": 34.91,
+  "mean_travel_time_s": 57.33,
+  "mean_travel_time_s_ci95": [
+   53.68,
+   62.05
+  ],
+  "mean_travel_time_s_std": 5.92,
+  "mean_stopped_time_per_exited_s": 29.16,
+  "mean_stopped_time_per_exited_s_ci95": [
+   26.08,
+   33.34
+  ],
+  "mean_stopped_time_per_exited_s_std": 5.27,
+  "mean_total_queue": 8.67,
+  "mean_total_queue_ci95": [
+   7.75,
+   9.76
+  ],
+  "mean_total_queue_std": 1.44,
+  "max_total_queue": 21.22,
+  "max_total_queue_ci95": [
+   19.44,
+   23.0
+  ],
+  "max_total_queue_std": 2.48,
+  "vehicles_unserved": 85.33,
+  "vehicles_unserved_ci95": [
+   70.33,
+   100.67
+  ],
+  "vehicles_unserved_std": 21.82,
+  "stops_per_exited": 1.15,
+  "stops_per_exited_ci95": [
+   1.11,
+   1.18
+  ],
+  "stops_per_exited_std": 0.05,
+  "collisions": 0
+ },
+ {
+  "scenario": "east_lopsided",
+  "controller": "mappo_lowlr_s2",
+  "episodes": 6,
+  "return": -1410.02,
+  "return_ci95": [
+   -1794.39,
+   -1029.35
+  ],
+  "return_std": 533.45,
+  "throughput_vph": 905.89,
+  "throughput_vph_ci95": [
+   873.78,
+   935.56
+  ],
+  "throughput_vph_std": 43.4,
+  "mean_travel_time_s": 56.22,
+  "mean_travel_time_s_ci95": [
+   51.41,
+   60.9
+  ],
+  "mean_travel_time_s_std": 6.78,
+  "mean_stopped_time_per_exited_s": 27.7,
+  "mean_stopped_time_per_exited_s_ci95": [
+   23.74,
+   31.62
+  ],
+  "mean_stopped_time_per_exited_s_std": 5.73,
+  "mean_total_queue": 8.58,
+  "mean_total_queue_ci95": [
+   7.48,
+   9.65
+  ],
+  "mean_total_queue_std": 1.56,
+  "max_total_queue": 21.28,
+  "max_total_queue_ci95": [
+   19.28,
+   23.28
+  ],
+  "max_total_queue_std": 2.79,
+  "vehicles_unserved": 81.33,
+  "vehicles_unserved_ci95": [
+   56.0,
+   107.5
+  ],
+  "vehicles_unserved_std": 36.08,
+  "stops_per_exited": 1.23,
+  "stops_per_exited_ci95": [
+   1.17,
+   1.28
+  ],
+  "stops_per_exited_std": 0.08,
+  "collisions": 0
+ },
+ {
+  "scenario": "east_lopsided",
+  "controller": "mappo_lowlr_s3",
+  "episodes": 6,
+  "return": -1227.07,
+  "return_ci95": [
+   -1468.81,
+   -1001.21
+  ],
+  "return_std": 327.65,
+  "throughput_vph": 923.78,
+  "throughput_vph_ci95": [
+   905.22,
+   946.67
+  ],
+  "throughput_vph_std": 28.51,
+  "mean_travel_time_s": 49.15,
+  "mean_travel_time_s_ci95": [
+   47.4,
+   50.92
+  ],
+  "mean_travel_time_s_std": 2.47,
+  "mean_stopped_time_per_exited_s": 22.66,
+  "mean_stopped_time_per_exited_s_ci95": [
+   21.04,
+   24.28
+  ],
+  "mean_stopped_time_per_exited_s_std": 2.23,
+  "mean_total_queue": 7.31,
+  "mean_total_queue_ci95": [
+   6.87,
+   7.72
+  ],
+  "mean_total_queue_std": 0.59,
+  "max_total_queue": 20.17,
+  "max_total_queue_ci95": [
+   19.33,
+   20.95
+  ],
+  "max_total_queue_std": 1.15,
+  "vehicles_unserved": 84.17,
+  "vehicles_unserved_ci95": [
+   66.66,
+   101.67
+  ],
+  "vehicles_unserved_std": 24.11,
+  "stops_per_exited": 1.05,
+  "stops_per_exited_ci95": [
+   0.99,
+   1.1
+  ],
+  "stops_per_exited_std": 0.07,
+  "collisions": 0
+ },
+ {
+  "scenario": "east_lopsided",
+  "controller": "mappo_s1",
+  "episodes": 6,
+  "return": -1401.3,
+  "return_ci95": [
+   -1818.65,
+   -1030.36
+  ],
+  "return_std": 557.97,
+  "throughput_vph": 908.11,
+  "throughput_vph_ci95": [
+   890.78,
+   925.11
+  ],
+  "throughput_vph_std": 24.33,
+  "mean_travel_time_s": 53.37,
+  "mean_travel_time_s_ci95": [
+   48.73,
+   58.13
+  ],
+  "mean_travel_time_s_std": 6.57,
+  "mean_stopped_time_per_exited_s": 25.02,
+  "mean_stopped_time_per_exited_s_ci95": [
+   21.22,
+   29.03
+  ],
+  "mean_stopped_time_per_exited_s_std": 5.43,
+  "mean_total_queue": 8.0,
+  "mean_total_queue_ci95": [
+   6.96,
+   9.14
+  ],
+  "mean_total_queue_std": 1.53,
+  "max_total_queue": 20.72,
+  "max_total_queue_ci95": [
+   19.44,
+   22.06
+  ],
+  "max_total_queue_std": 1.87,
+  "vehicles_unserved": 96.83,
+  "vehicles_unserved_ci95": [
+   81.5,
+   112.0
+  ],
+  "vehicles_unserved_std": 21.93,
+  "stops_per_exited": 1.25,
+  "stops_per_exited_ci95": [
+   1.18,
+   1.33
+  ],
+  "stops_per_exited_std": 0.1,
+  "collisions": 0
+ },
+ {
+  "scenario": "east_lopsided",
+  "controller": "mappo_s2",
+  "episodes": 6,
+  "return": -1248.19,
+  "return_ci95": [
+   -1612.01,
+   -929.3
+  ],
+  "return_std": 471.46,
+  "throughput_vph": 898.22,
+  "throughput_vph_ci95": [
+   871.67,
+   929.02
+  ],
+  "throughput_vph_std": 42.44,
+  "mean_travel_time_s": 51.69,
+  "mean_travel_time_s_ci95": [
+   47.39,
+   56.6
+  ],
+  "mean_travel_time_s_std": 6.29,
+  "mean_stopped_time_per_exited_s": 24.75,
+  "mean_stopped_time_per_exited_s_ci95": [
+   21.4,
+   28.75
+  ],
+  "mean_stopped_time_per_exited_s_std": 5.06,
+  "mean_total_queue": 7.83,
+  "mean_total_queue_ci95": [
+   6.57,
+   9.22
+  ],
+  "mean_total_queue_std": 1.8,
+  "max_total_queue": 21.39,
+  "max_total_queue_ci95": [
+   18.5,
+   24.33
+  ],
+  "max_total_queue_std": 4.04,
+  "vehicles_unserved": 77.17,
+  "vehicles_unserved_ci95": [
+   54.67,
+   103.83
+  ],
+  "vehicles_unserved_std": 34.24,
+  "stops_per_exited": 1.09,
+  "stops_per_exited_ci95": [
+   1.03,
+   1.16
+  ],
+  "stops_per_exited_std": 0.09,
+  "collisions": 0
+ },
+ {
+  "scenario": "east_lopsided",
+  "controller": "mappo_s3",
+  "episodes": 6,
+  "return": -6581.86,
+  "return_ci95": [
+   -8147.59,
+   -5086.29
+  ],
+  "return_std": 2132.41,
+  "throughput_vph": 424.44,
+  "throughput_vph_ci95": [
+   347.66,
+   502.44
+  ],
+  "throughput_vph_std": 104.44,
+  "mean_travel_time_s": 42.97,
+  "mean_travel_time_s_ci95": [
+   35.93,
+   50.33
+  ],
+  "mean_travel_time_s_std": 10.05,
+  "mean_stopped_time_per_exited_s": 20.38,
+  "mean_stopped_time_per_exited_s_ci95": [
+   14.48,
+   27.21
+  ],
+  "mean_stopped_time_per_exited_s_std": 8.74,
+  "mean_total_queue": 15.2,
+  "mean_total_queue_ci95": [
+   12.42,
+   18.44
+  ],
+  "mean_total_queue_std": 4.14,
+  "max_total_queue": 29.56,
+  "max_total_queue_ci95": [
+   24.78,
+   34.72
+  ],
+  "max_total_queue_std": 6.98,
+  "vehicles_unserved": 442.33,
+  "vehicles_unserved_ci95": [
+   366.32,
+   520.19
+  ],
+  "vehicles_unserved_std": 105.7,
+  "stops_per_exited": 0.84,
+  "stops_per_exited_ci95": [
+   0.7,
+   0.96
+  ],
+  "stops_per_exited_std": 0.18,
+  "collisions": 0
+ },
+ {
+  "scenario": "east_lopsided",
+  "controller": "zero_shot",
+  "episodes": 6,
+  "return": -1758.42,
+  "return_ci95": [
+   -2142.46,
+   -1395.92
+  ],
+  "return_std": 548.93,
+  "throughput_vph": 877.11,
+  "throughput_vph_ci95": [
+   851.0,
+   903.33
+  ],
+  "throughput_vph_std": 36.03,
+  "mean_travel_time_s": 58.46,
+  "mean_travel_time_s_ci95": [
+   54.51,
+   62.45
+  ],
+  "mean_travel_time_s_std": 5.68,
+  "mean_stopped_time_per_exited_s": 29.94,
+  "mean_stopped_time_per_exited_s_ci95": [
+   26.22,
+   33.94
+  ],
+  "mean_stopped_time_per_exited_s_std": 5.34,
+  "mean_total_queue": 9.66,
+  "mean_total_queue_ci95": [
+   8.72,
+   10.62
+  ],
+  "mean_total_queue_std": 1.32,
+  "max_total_queue": 24.11,
+  "max_total_queue_ci95": [
+   22.89,
+   25.61
+  ],
+  "max_total_queue_std": 1.89,
+  "vehicles_unserved": 106.67,
+  "vehicles_unserved_ci95": [
+   94.0,
+   118.85
+  ],
+  "vehicles_unserved_std": 17.28,
+  "stops_per_exited": 1.24,
+  "stops_per_exited_ci95": [
+   1.21,
+   1.29
+  ],
+  "stops_per_exited_std": 0.06,
+  "collisions": 0
+ },
+ {
+  "scenario": "left_turn_heavy",
+  "controller": "actuated",
+  "episodes": 6,
+  "return": -6925.25,
+  "return_ci95": [
+   -7446.53,
+   -6499.17
+  ],
+  "return_std": 659.5,
+  "throughput_vph": 912.11,
+  "throughput_vph_ci95": [
+   887.33,
+   931.33
+  ],
+  "throughput_vph_std": 31.83,
+  "mean_travel_time_s": 122.5,
+  "mean_travel_time_s_ci95": [
+   115.53,
+   130.83
+  ],
+  "mean_travel_time_s_std": 10.42,
+  "mean_stopped_time_per_exited_s": 93.92,
+  "mean_stopped_time_per_exited_s_ci95": [
+   87.21,
+   102.2
+  ],
+  "mean_stopped_time_per_exited_s_std": 10.24,
+  "mean_total_queue": 27.45,
+  "mean_total_queue_ci95": [
+   25.96,
+   28.83
+  ],
+  "mean_total_queue_std": 1.92,
+  "max_total_queue": 44.89,
+  "max_total_queue_ci95": [
+   42.78,
+   47.17
+  ],
+  "max_total_queue_std": 2.99,
+  "vehicles_unserved": 396.67,
+  "vehicles_unserved_ci95": [
+   382.67,
+   410.85
+  ],
+  "vehicles_unserved_std": 19.4,
+  "stops_per_exited": 0.9,
+  "stops_per_exited_ci95": [
+   0.87,
+   0.93
+  ],
+  "stops_per_exited_std": 0.04,
+  "collisions": 0
+ },
+ {
+  "scenario": "left_turn_heavy",
+  "controller": "fixed_time",
+  "episodes": 6,
+  "return": -8658.61,
+  "return_ci95": [
+   -9065.36,
+   -8291.19
+  ],
+  "return_std": 534.52,
+  "throughput_vph": 764.22,
+  "throughput_vph_ci95": [
+   737.11,
+   790.67
+  ],
+  "throughput_vph_std": 37.87,
+  "mean_travel_time_s": 136.99,
+  "mean_travel_time_s_ci95": [
+   131.78,
+   141.93
+  ],
+  "mean_travel_time_s_std": 7.16,
+  "mean_stopped_time_per_exited_s": 103.98,
+  "mean_stopped_time_per_exited_s_ci95": [
+   98.81,
+   108.96
+  ],
+  "mean_stopped_time_per_exited_s_std": 7.15,
+  "mean_total_queue": 26.0,
+  "mean_total_queue_ci95": [
+   24.96,
+   27.05
+  ],
+  "mean_total_queue_std": 1.45,
+  "max_total_queue": 42.39,
+  "max_total_queue_ci95": [
+   40.39,
+   44.22
+  ],
+  "max_total_queue_std": 2.71,
+  "vehicles_unserved": 506.67,
+  "vehicles_unserved_ci95": [
+   486.0,
+   525.67
+  ],
+  "vehicles_unserved_std": 27.79,
+  "stops_per_exited": 1.66,
+  "stops_per_exited_ci95": [
+   1.64,
+   1.68
+  ],
+  "stops_per_exited_std": 0.03,
+  "collisions": 0
+ },
+ {
+  "scenario": "left_turn_heavy",
+  "controller": "indep_s1",
+  "episodes": 6,
+  "return": -8118.67,
+  "return_ci95": [
+   -8964.61,
+   -7302.45
+  ],
+  "return_std": 1152.63,
+  "throughput_vph": 798.11,
+  "throughput_vph_ci95": [
+   749.22,
+   833.33
+  ],
+  "throughput_vph_std": 59.44,
+  "mean_travel_time_s": 134.62,
+  "mean_travel_time_s_ci95": [
+   124.63,
+   146.43
+  ],
+  "mean_travel_time_s_std": 15.26,
+  "mean_stopped_time_per_exited_s": 97.99,
+  "mean_stopped_time_per_exited_s_ci95": [
+   88.19,
+   109.62
+  ],
+  "mean_stopped_time_per_exited_s_std": 14.97,
+  "mean_total_queue": 26.8,
+  "mean_total_queue_ci95": [
+   25.57,
+   28.41
+  ],
+  "mean_total_queue_std": 1.96,
+  "max_total_queue": 45.89,
+  "max_total_queue_ci95": [
+   44.56,
+   47.22
+  ],
+  "max_total_queue_std": 1.89,
+  "vehicles_unserved": 484.83,
+  "vehicles_unserved_ci95": [
+   434.5,
+   537.33
+  ],
+  "vehicles_unserved_std": 70.56,
+  "stops_per_exited": 2.02,
+  "stops_per_exited_ci95": [
+   1.98,
+   2.07
+  ],
+  "stops_per_exited_std": 0.06,
+  "collisions": 0
+ },
+ {
+  "scenario": "left_turn_heavy",
+  "controller": "indep_s2",
+  "episodes": 6,
+  "return": -10006.74,
+  "return_ci95": [
+   -11052.29,
+   -8885.4
+  ],
+  "return_std": 1520.06,
+  "throughput_vph": 595.22,
+  "throughput_vph_ci95": [
+   541.0,
+   648.22
+  ],
+  "throughput_vph_std": 74.78,
+  "mean_travel_time_s": 121.02,
+  "mean_travel_time_s_ci95": [
+   101.21,
+   147.66
+  ],
+  "mean_travel_time_s_std": 32.88,
+  "mean_stopped_time_per_exited_s": 87.91,
+  "mean_stopped_time_per_exited_s_ci95": [
+   68.72,
+   114.0
+  ],
+  "mean_stopped_time_per_exited_s_std": 32.17,
+  "mean_total_queue": 30.75,
+  "mean_total_queue_ci95": [
+   28.8,
+   32.84
+  ],
+  "mean_total_queue_std": 2.9,
+  "max_total_queue": 50.11,
+  "max_total_queue_ci95": [
+   47.78,
+   52.17
+  ],
+  "max_total_queue_std": 3.05,
+  "vehicles_unserved": 675.17,
+  "vehicles_unserved_ci95": [
+   614.0,
+   738.02
+  ],
+  "vehicles_unserved_std": 84.28,
+  "stops_per_exited": 1.73,
+  "stops_per_exited_ci95": [
+   1.67,
+   1.79
+  ],
+  "stops_per_exited_std": 0.08,
+  "collisions": 0
+ },
+ {
+  "scenario": "left_turn_heavy",
+  "controller": "indep_s3",
+  "episodes": 6,
+  "return": -10022.23,
+  "return_ci95": [
+   -10700.27,
+   -9382.98
+  ],
+  "return_std": 897.82,
+  "throughput_vph": 577.11,
+  "throughput_vph_ci95": [
+   554.76,
+   600.0
+  ],
+  "throughput_vph_std": 30.85,
+  "mean_travel_time_s": 104.4,
+  "mean_travel_time_s_ci95": [
+   93.86,
+   117.28
+  ],
+  "mean_travel_time_s_std": 15.94,
+  "mean_stopped_time_per_exited_s": 70.36,
+  "mean_stopped_time_per_exited_s_ci95": [
+   60.27,
+   82.94
+  ],
+  "mean_stopped_time_per_exited_s_std": 15.29,
+  "mean_total_queue": 31.13,
+  "mean_total_queue_ci95": [
+   30.12,
+   32.29
+  ],
+  "mean_total_queue_std": 1.48,
+  "max_total_queue": 50.56,
+  "max_total_queue_ci95": [
+   49.72,
+   51.39
+  ],
+  "max_total_queue_std": 1.15,
+  "vehicles_unserved": 712.33,
+  "vehicles_unserved_ci95": [
+   690.67,
+   732.83
+  ],
+  "vehicles_unserved_std": 28.63,
+  "stops_per_exited": 1.82,
+  "stops_per_exited_ci95": [
+   1.78,
+   1.85
+  ],
+  "stops_per_exited_std": 0.05,
+  "collisions": 0
+ },
+ {
+  "scenario": "left_turn_heavy",
+  "controller": "mappo_lowlr_s1",
+  "episodes": 6,
+  "return": -5364.93,
+  "return_ci95": [
+   -5717.84,
+   -5007.35
+  ],
+  "return_std": 491.41,
+  "throughput_vph": 959.67,
+  "throughput_vph_ci95": [
+   936.43,
+   981.0
+  ],
+  "throughput_vph_std": 30.72,
+  "mean_travel_time_s": 110.0,
+  "mean_travel_time_s_ci95": [
+   104.56,
+   116.85
+  ],
+  "mean_travel_time_s_std": 8.37,
+  "mean_stopped_time_per_exited_s": 72.69,
+  "mean_stopped_time_per_exited_s_ci95": [
+   67.6,
+   79.03
+  ],
+  "mean_stopped_time_per_exited_s_std": 7.74,
+  "mean_total_queue": 22.66,
+  "mean_total_queue_ci95": [
+   21.36,
+   24.33
+  ],
+  "mean_total_queue_std": 2.06,
+  "max_total_queue": 41.94,
+  "max_total_queue_ci95": [
+   39.33,
+   45.06
+  ],
+  "max_total_queue_std": 4.03,
+  "vehicles_unserved": 333.67,
+  "vehicles_unserved_ci95": [
+   306.83,
+   360.0
+  ],
+  "vehicles_unserved_std": 37.41,
+  "stops_per_exited": 2.11,
+  "stops_per_exited_ci95": [
+   2.06,
+   2.16
+  ],
+  "stops_per_exited_std": 0.07,
+  "collisions": 0
+ },
+ {
+  "scenario": "left_turn_heavy",
+  "controller": "mappo_lowlr_s2",
+  "episodes": 6,
+  "return": -6760.55,
+  "return_ci95": [
+   -7334.54,
+   -6176.92
+  ],
+  "return_std": 822.95,
+  "throughput_vph": 881.89,
+  "throughput_vph_ci95": [
+   856.56,
+   910.67
+  ],
+  "throughput_vph_std": 39.39,
+  "mean_travel_time_s": 123.6,
+  "mean_travel_time_s_ci95": [
+   113.86,
+   132.47
+  ],
+  "mean_travel_time_s_std": 13.82,
+  "mean_stopped_time_per_exited_s": 86.42,
+  "mean_stopped_time_per_exited_s_ci95": [
+   77.09,
+   94.84
+  ],
+  "mean_stopped_time_per_exited_s_std": 12.92,
+  "mean_total_queue": 24.87,
+  "mean_total_queue_ci95": [
+   23.26,
+   26.3
+  ],
+  "mean_total_queue_std": 2.17,
+  "max_total_queue": 44.94,
+  "max_total_queue_ci95": [
+   43.39,
+   46.33
+  ],
+  "max_total_queue_std": 2.16,
+  "vehicles_unserved": 409.5,
+  "vehicles_unserved_ci95": [
+   392.5,
+   428.0
+  ],
+  "vehicles_unserved_std": 24.97,
+  "stops_per_exited": 2.12,
+  "stops_per_exited_ci95": [
+   2.04,
+   2.2
+  ],
+  "stops_per_exited_std": 0.11,
+  "collisions": 0
+ },
+ {
+  "scenario": "left_turn_heavy",
+  "controller": "mappo_lowlr_s3",
+  "episodes": 6,
+  "return": -7105.31,
+  "return_ci95": [
+   -8028.77,
+   -6238.58
+  ],
+  "return_std": 1297.4,
+  "throughput_vph": 829.67,
+  "throughput_vph_ci95": [
+   780.33,
+   881.33
+  ],
+  "throughput_vph_std": 70.99,
+  "mean_travel_time_s": 108.8,
+  "mean_travel_time_s_ci95": [
+   101.65,
+   118.06
+  ],
+  "mean_travel_time_s_std": 11.68,
+  "mean_stopped_time_per_exited_s": 74.11,
+  "mean_stopped_time_per_exited_s_ci95": [
+   66.43,
+   83.4
+  ],
+  "mean_stopped_time_per_exited_s_std": 12.06,
+  "mean_total_queue": 24.9,
+  "mean_total_queue_ci95": [
+   23.09,
+   26.92
+  ],
+  "mean_total_queue_std": 2.57,
+  "max_total_queue": 45.22,
+  "max_total_queue_ci95": [
+   43.33,
+   46.83
+  ],
+  "max_total_queue_std": 2.4,
+  "vehicles_unserved": 498.0,
+  "vehicles_unserved_ci95": [
+   435.17,
+   555.5
+  ],
+  "vehicles_unserved_std": 83.92,
+  "stops_per_exited": 1.87,
+  "stops_per_exited_ci95": [
+   1.75,
+   1.96
+  ],
+  "stops_per_exited_std": 0.15,
+  "collisions": 0
+ },
+ {
+  "scenario": "left_turn_heavy",
+  "controller": "mappo_s1",
+  "episodes": 6,
+  "return": -7478.96,
+  "return_ci95": [
+   -8593.48,
+   -6303.19
+  ],
+  "return_std": 1583.16,
+  "throughput_vph": 764.67,
+  "throughput_vph_ci95": [
+   646.77,
+   882.89
+  ],
+  "throughput_vph_std": 163.78,
+  "mean_travel_time_s": 106.29,
+  "mean_travel_time_s_ci95": [
+   98.29,
+   114.29
+  ],
+  "mean_travel_time_s_std": 11.01,
+  "mean_stopped_time_per_exited_s": 72.97,
+  "mean_stopped_time_per_exited_s_ci95": [
+   65.71,
+   80.94
+  ],
+  "mean_stopped_time_per_exited_s_std": 10.47,
+  "mean_total_queue": 25.44,
+  "mean_total_queue_ci95": [
+   22.84,
+   27.75
+  ],
+  "mean_total_queue_std": 3.42,
+  "max_total_queue": 44.0,
+  "max_total_queue_ci95": [
+   40.78,
+   46.5
+  ],
+  "max_total_queue_std": 4.14,
+  "vehicles_unserved": 494.5,
+  "vehicles_unserved_ci95": [
+   382.67,
+   599.02
+  ],
+  "vehicles_unserved_std": 150.71,
+  "stops_per_exited": 1.76,
+  "stops_per_exited_ci95": [
+   1.63,
+   1.88
+  ],
+  "stops_per_exited_std": 0.18,
+  "collisions": 0
+ },
+ {
+  "scenario": "left_turn_heavy",
+  "controller": "mappo_s2",
+  "episodes": 6,
+  "return": -8323.65,
+  "return_ci95": [
+   -8879.97,
+   -7648.55
+  ],
+  "return_std": 842.92,
+  "throughput_vph": 766.78,
+  "throughput_vph_ci95": [
+   751.22,
+   783.12
+  ],
+  "throughput_vph_std": 22.38,
+  "mean_travel_time_s": 100.78,
+  "mean_travel_time_s_ci95": [
+   89.39,
+   115.21
+  ],
+  "mean_travel_time_s_std": 17.85,
+  "mean_stopped_time_per_exited_s": 66.37,
+  "mean_stopped_time_per_exited_s_ci95": [
+   55.56,
+   79.99
+  ],
+  "mean_stopped_time_per_exited_s_std": 17.4,
+  "mean_total_queue": 27.17,
+  "mean_total_queue_ci95": [
+   26.35,
+   28.1
+  ],
+  "mean_total_queue_std": 1.23,
+  "max_total_queue": 45.5,
+  "max_total_queue_ci95": [
+   42.72,
+   48.33
+  ],
+  "max_total_queue_std": 3.85,
+  "vehicles_unserved": 544.33,
+  "vehicles_unserved_ci95": [
+   517.67,
+   567.17
+  ],
+  "vehicles_unserved_std": 33.96,
+  "stops_per_exited": 1.8,
+  "stops_per_exited_ci95": [
+   1.73,
+   1.87
+  ],
+  "stops_per_exited_std": 0.09,
+  "collisions": 0
+ },
+ {
+  "scenario": "left_turn_heavy",
+  "controller": "mappo_s3",
+  "episodes": 6,
+  "return": -12233.1,
+  "return_ci95": [
+   -13754.1,
+   -10349.44
+  ],
+  "return_std": 2398.58,
+  "throughput_vph": 496.44,
+  "throughput_vph_ci95": [
+   417.88,
+   587.89
+  ],
+  "throughput_vph_std": 117.79,
+  "mean_travel_time_s": 59.84,
+  "mean_travel_time_s_ci95": [
+   51.4,
+   71.44
+  ],
+  "mean_travel_time_s_std": 13.96,
+  "mean_stopped_time_per_exited_s": 33.2,
+  "mean_stopped_time_per_exited_s_ci95": [
+   26.35,
+   42.58
+  ],
+  "mean_stopped_time_per_exited_s_std": 11.31,
+  "mean_total_queue": 32.89,
+  "mean_total_queue_ci95": [
+   31.07,
+   34.73
+  ],
+  "mean_total_queue_std": 2.68,
+  "max_total_queue": 49.33,
+  "max_total_queue_ci95": [
+   48.33,
+   50.5
+  ],
+  "max_total_queue_std": 1.52,
+  "vehicles_unserved": 813.67,
+  "vehicles_unserved_ci95": [
+   726.67,
+   884.68
+  ],
+  "vehicles_unserved_std": 111.8,
+  "stops_per_exited": 1.11,
+  "stops_per_exited_ci95": [
+   0.97,
+   1.29
+  ],
+  "stops_per_exited_std": 0.22,
+  "collisions": 0
+ },
+ {
+  "scenario": "left_turn_heavy",
+  "controller": "zero_shot",
+  "episodes": 6,
+  "return": -6116.03,
+  "return_ci95": [
+   -6778.3,
+   -5610.77
+  ],
+  "return_std": 843.81,
+  "throughput_vph": 926.56,
+  "throughput_vph_ci95": [
+   901.78,
+   943.11
+  ],
+  "throughput_vph_std": 30.75,
+  "mean_travel_time_s": 112.15,
+  "mean_travel_time_s_ci95": [
+   104.73,
+   122.15
+  ],
+  "mean_travel_time_s_std": 12.47,
+  "mean_stopped_time_per_exited_s": 75.29,
+  "mean_stopped_time_per_exited_s_ci95": [
+   68.54,
+   84.28
+  ],
+  "mean_stopped_time_per_exited_s_std": 11.25,
+  "mean_total_queue": 22.86,
+  "mean_total_queue_ci95": [
+   21.7,
+   24.39
+  ],
+  "mean_total_queue_std": 1.92,
+  "max_total_queue": 41.0,
+  "max_total_queue_ci95": [
+   39.0,
+   43.33
+  ],
+  "max_total_queue_std": 2.94,
+  "vehicles_unserved": 378.5,
+  "vehicles_unserved_ci95": [
+   349.33,
+   411.5
+  ],
+  "vehicles_unserved_std": 43.23,
+  "stops_per_exited": 2.09,
+  "stops_per_exited_ci95": [
+   2.0,
+   2.19
+  ],
+  "stops_per_exited_std": 0.14,
+  "collisions": 0
+ },
+ {
+  "scenario": "ns_corridor_heavy",
+  "controller": "actuated",
+  "episodes": 6,
+  "return": -5044.62,
+  "return_ci95": [
+   -5466.13,
+   -4683.07
+  ],
+  "return_std": 542.63,
+  "throughput_vph": 1428.89,
+  "throughput_vph_ci95": [
+   1414.22,
+   1451.11
+  ],
+  "throughput_vph_std": 27.35,
+  "mean_travel_time_s": 74.79,
+  "mean_travel_time_s_ci95": [
+   71.68,
+   77.84
+  ],
+  "mean_travel_time_s_std": 4.29,
+  "mean_stopped_time_per_exited_s": 47.21,
+  "mean_stopped_time_per_exited_s_ci95": [
+   44.51,
+   49.9
+  ],
+  "mean_stopped_time_per_exited_s_std": 3.76,
+  "mean_total_queue": 20.64,
+  "mean_total_queue_ci95": [
+   19.68,
+   21.5
+  ],
+  "mean_total_queue_std": 1.31,
+  "max_total_queue": 39.33,
+  "max_total_queue_ci95": [
+   38.22,
+   40.44
+  ],
+  "max_total_queue_std": 1.56,
+  "vehicles_unserved": 277.33,
+  "vehicles_unserved_ci95": [
+   253.83,
+   297.33
+  ],
+  "vehicles_unserved_std": 29.78,
+  "stops_per_exited": 0.77,
+  "stops_per_exited_ci95": [
+   0.75,
+   0.79
+  ],
+  "stops_per_exited_std": 0.03,
+  "collisions": 0
+ },
+ {
+  "scenario": "ns_corridor_heavy",
+  "controller": "fixed_time",
+  "episodes": 6,
+  "return": -7244.19,
+  "return_ci95": [
+   -7655.08,
+   -6674.82
+  ],
+  "return_std": 687.13,
+  "throughput_vph": 1357.89,
+  "throughput_vph_ci95": [
+   1342.44,
+   1374.22
+  ],
+  "throughput_vph_std": 22.29,
+  "mean_travel_time_s": 79.12,
+  "mean_travel_time_s_ci95": [
+   77.47,
+   80.65
+  ],
+  "mean_travel_time_s_std": 2.26,
+  "mean_stopped_time_per_exited_s": 47.97,
+  "mean_stopped_time_per_exited_s_ci95": [
+   46.6,
+   49.3
+  ],
+  "mean_stopped_time_per_exited_s_std": 1.89,
+  "mean_total_queue": 20.61,
+  "mean_total_queue_ci95": [
+   20.17,
+   21.03
+  ],
+  "mean_total_queue_std": 0.58,
+  "max_total_queue": 38.61,
+  "max_total_queue_ci95": [
+   37.83,
+   39.39
+  ],
+  "max_total_queue_std": 1.06,
+  "vehicles_unserved": 396.5,
+  "vehicles_unserved_ci95": [
+   379.5,
+   413.5
+  ],
+  "vehicles_unserved_std": 23.12,
+  "stops_per_exited": 1.24,
+  "stops_per_exited_ci95": [
+   1.21,
+   1.26
+  ],
+  "stops_per_exited_std": 0.04,
+  "collisions": 0
+ },
+ {
+  "scenario": "ns_corridor_heavy",
+  "controller": "indep_s1",
+  "episodes": 6,
+  "return": -5856.56,
+  "return_ci95": [
+   -7943.0,
+   -3936.4
+  ],
+  "return_std": 2897.9,
+  "throughput_vph": 1280.78,
+  "throughput_vph_ci95": [
+   1193.44,
+   1364.78
+  ],
+  "throughput_vph_std": 122.48,
+  "mean_travel_time_s": 79.68,
+  "mean_travel_time_s_ci95": [
+   71.48,
+   87.3
+  ],
+  "mean_travel_time_s_std": 11.57,
+  "mean_stopped_time_per_exited_s": 43.61,
+  "mean_stopped_time_per_exited_s_ci95": [
+   36.89,
+   50.07
+  ],
+  "mean_stopped_time_per_exited_s_std": 9.67,
+  "mean_total_queue": 23.61,
+  "mean_total_queue_ci95": [
+   20.22,
+   26.64
+  ],
+  "mean_total_queue_std": 4.64,
+  "max_total_queue": 46.72,
+  "max_total_queue_ci95": [
+   41.39,
+   51.0
+  ],
+  "max_total_queue_std": 6.78,
+  "vehicles_unserved": 426.0,
+  "vehicles_unserved_ci95": [
+   298.77,
+   555.67
+  ],
+  "vehicles_unserved_std": 181.94,
+  "stops_per_exited": 1.73,
+  "stops_per_exited_ci95": [
+   1.61,
+   1.81
+  ],
+  "stops_per_exited_std": 0.15,
+  "collisions": 0
+ },
+ {
+  "scenario": "ns_corridor_heavy",
+  "controller": "indep_s2",
+  "episodes": 6,
+  "return": -6627.45,
+  "return_ci95": [
+   -7961.16,
+   -5298.49
+  ],
+  "return_std": 1845.61,
+  "throughput_vph": 1222.56,
+  "throughput_vph_ci95": [
+   1148.56,
+   1271.57
+  ],
+  "throughput_vph_std": 89.38,
+  "mean_travel_time_s": 83.13,
+  "mean_travel_time_s_ci95": [
+   73.33,
+   92.55
+  ],
+  "mean_travel_time_s_std": 13.56,
+  "mean_stopped_time_per_exited_s": 48.33,
+  "mean_stopped_time_per_exited_s_ci95": [
+   39.48,
+   57.02
+  ],
+  "mean_stopped_time_per_exited_s_std": 12.56,
+  "mean_total_queue": 23.91,
+  "mean_total_queue_ci95": [
+   22.35,
+   25.45
+  ],
+  "mean_total_queue_std": 2.24,
+  "max_total_queue": 45.33,
+  "max_total_queue_ci95": [
+   44.11,
+   46.56
+  ],
+  "max_total_queue_std": 1.73,
+  "vehicles_unserved": 511.5,
+  "vehicles_unserved_ci95": [
+   435.0,
+   616.83
+  ],
+  "vehicles_unserved_std": 131.13,
+  "stops_per_exited": 1.67,
+  "stops_per_exited_ci95": [
+   1.57,
+   1.76
+  ],
+  "stops_per_exited_std": 0.13,
+  "collisions": 0
+ },
+ {
+  "scenario": "ns_corridor_heavy",
+  "controller": "indep_s3",
+  "episodes": 6,
+  "return": -3543.73,
+  "return_ci95": [
+   -4053.29,
+   -3183.02
+  ],
+  "return_std": 604.88,
+  "throughput_vph": 1406.22,
+  "throughput_vph_ci95": [
+   1338.89,
+   1454.78
+  ],
+  "throughput_vph_std": 81.66,
+  "mean_travel_time_s": 64.07,
+  "mean_travel_time_s_ci95": [
+   61.33,
+   66.65
+  ],
+  "mean_travel_time_s_std": 3.8,
+  "mean_stopped_time_per_exited_s": 29.7,
+  "mean_stopped_time_per_exited_s_ci95": [
+   27.75,
+   31.67
+  ],
+  "mean_stopped_time_per_exited_s_std": 2.69,
+  "mean_total_queue": 18.77,
+  "mean_total_queue_ci95": [
+   17.46,
+   20.23
+  ],
+  "mean_total_queue_std": 1.95,
+  "max_total_queue": 38.94,
+  "max_total_queue_ci95": [
+   35.0,
+   42.94
+  ],
+  "max_total_queue_std": 5.67,
+  "vehicles_unserved": 275.0,
+  "vehicles_unserved_ci95": [
+   226.11,
+   329.69
+  ],
+  "vehicles_unserved_std": 73.03,
+  "stops_per_exited": 1.64,
+  "stops_per_exited_ci95": [
+   1.56,
+   1.72
+  ],
+  "stops_per_exited_std": 0.12,
+  "collisions": 0
+ },
+ {
+  "scenario": "ns_corridor_heavy",
+  "controller": "mappo_lowlr_s1",
+  "episodes": 6,
+  "return": -4251.47,
+  "return_ci95": [
+   -5035.31,
+   -3580.96
+  ],
+  "return_std": 1014.44,
+  "throughput_vph": 1386.0,
+  "throughput_vph_ci95": [
+   1302.33,
+   1444.22
+  ],
+  "throughput_vph_std": 100.84,
+  "mean_travel_time_s": 79.61,
+  "mean_travel_time_s_ci95": [
+   75.26,
+   84.32
+  ],
+  "mean_travel_time_s_std": 6.22,
+  "mean_stopped_time_per_exited_s": 42.87,
+  "mean_stopped_time_per_exited_s_ci95": [
+   38.68,
+   48.1
+  ],
+  "mean_stopped_time_per_exited_s_std": 6.46,
+  "mean_total_queue": 21.88,
+  "mean_total_queue_ci95": [
+   20.48,
+   23.28
+  ],
+  "mean_total_queue_std": 2.01,
+  "max_total_queue": 43.56,
+  "max_total_queue_ci95": [
+   40.44,
+   46.5
+  ],
+  "max_total_queue_std": 4.17,
+  "vehicles_unserved": 327.67,
+  "vehicles_unserved_ci95": [
+   269.33,
+   392.0
+  ],
+  "vehicles_unserved_std": 86.33,
+  "stops_per_exited": 1.79,
+  "stops_per_exited_ci95": [
+   1.71,
+   1.88
+  ],
+  "stops_per_exited_std": 0.12,
+  "collisions": 0
+ },
+ {
+  "scenario": "ns_corridor_heavy",
+  "controller": "mappo_lowlr_s2",
+  "episodes": 6,
+  "return": -4493.54,
+  "return_ci95": [
+   -5545.14,
+   -3522.36
+  ],
+  "return_std": 1434.41,
+  "throughput_vph": 1432.11,
+  "throughput_vph_ci95": [
+   1384.0,
+   1480.78
+  ],
+  "throughput_vph_std": 66.85,
+  "mean_travel_time_s": 82.86,
+  "mean_travel_time_s_ci95": [
+   76.41,
+   89.53
+  ],
+  "mean_travel_time_s_std": 9.32,
+  "mean_stopped_time_per_exited_s": 44.38,
+  "mean_stopped_time_per_exited_s_ci95": [
+   38.65,
+   50.4
+  ],
+  "mean_stopped_time_per_exited_s_std": 8.29,
+  "mean_total_queue": 22.1,
+  "mean_total_queue_ci95": [
+   20.48,
+   23.74
+  ],
+  "mean_total_queue_std": 2.31,
+  "max_total_queue": 46.83,
+  "max_total_queue_ci95": [
+   43.89,
+   49.78
+  ],
+  "max_total_queue_std": 4.16,
+  "vehicles_unserved": 313.67,
+  "vehicles_unserved_ci95": [
+   246.67,
+   391.33
+  ],
+  "vehicles_unserved_std": 100.17,
+  "stops_per_exited": 1.93,
+  "stops_per_exited_ci95": [
+   1.86,
+   2.0
+  ],
+  "stops_per_exited_std": 0.1,
+  "collisions": 0
+ },
+ {
+  "scenario": "ns_corridor_heavy",
+  "controller": "mappo_lowlr_s3",
+  "episodes": 6,
+  "return": -3627.96,
+  "return_ci95": [
+   -4624.36,
+   -2800.75
+  ],
+  "return_std": 1275.43,
+  "throughput_vph": 1457.78,
+  "throughput_vph_ci95": [
+   1409.11,
+   1500.67
+  ],
+  "throughput_vph_std": 64.58,
+  "mean_travel_time_s": 73.61,
+  "mean_travel_time_s_ci95": [
+   69.36,
+   78.53
+  ],
+  "mean_travel_time_s_std": 6.52,
+  "mean_stopped_time_per_exited_s": 37.56,
+  "mean_stopped_time_per_exited_s_ci95": [
+   34.02,
+   41.79
+  ],
+  "mean_stopped_time_per_exited_s_std": 5.5,
+  "mean_total_queue": 19.35,
+  "mean_total_queue_ci95": [
+   17.72,
+   21.2
+  ],
+  "mean_total_queue_std": 2.47,
+  "max_total_queue": 38.39,
+  "max_total_queue_ci95": [
+   35.5,
+   41.17
+  ],
+  "max_total_queue_std": 4.04,
+  "vehicles_unserved": 240.0,
+  "vehicles_unserved_ci95": [
+   180.48,
+   315.33
+  ],
+  "vehicles_unserved_std": 96.64,
+  "stops_per_exited": 1.75,
+  "stops_per_exited_ci95": [
+   1.7,
+   1.8
+  ],
+  "stops_per_exited_std": 0.07,
+  "collisions": 0
+ },
+ {
+  "scenario": "ns_corridor_heavy",
+  "controller": "mappo_s1",
+  "episodes": 6,
+  "return": -5581.68,
+  "return_ci95": [
+   -6608.52,
+   -4445.93
+  ],
+  "return_std": 1491.59,
+  "throughput_vph": 1270.44,
+  "throughput_vph_ci95": [
+   1170.94,
+   1378.45
+  ],
+  "throughput_vph_std": 148.71,
+  "mean_travel_time_s": 74.27,
+  "mean_travel_time_s_ci95": [
+   68.91,
+   79.7
+  ],
+  "mean_travel_time_s_std": 7.43,
+  "mean_stopped_time_per_exited_s": 37.85,
+  "mean_stopped_time_per_exited_s_ci95": [
+   33.16,
+   42.44
+  ],
+  "mean_stopped_time_per_exited_s_std": 6.64,
+  "mean_total_queue": 24.52,
+  "mean_total_queue_ci95": [
+   22.28,
+   26.67
+  ],
+  "mean_total_queue_std": 3.04,
+  "max_total_queue": 47.22,
+  "max_total_queue_ci95": [
+   44.06,
+   50.17
+  ],
+  "max_total_queue_std": 4.2,
+  "vehicles_unserved": 450.33,
+  "vehicles_unserved_ci95": [
+   323.97,
+   563.02
+  ],
+  "vehicles_unserved_std": 167.49,
+  "stops_per_exited": 1.83,
+  "stops_per_exited_ci95": [
+   1.78,
+   1.89
+  ],
+  "stops_per_exited_std": 0.08,
+  "collisions": 0
+ },
+ {
+  "scenario": "ns_corridor_heavy",
+  "controller": "mappo_s2",
+  "episodes": 6,
+  "return": -5942.51,
+  "return_ci95": [
+   -7697.23,
+   -4538.87
+  ],
+  "return_std": 2228.15,
+  "throughput_vph": 1293.0,
+  "throughput_vph_ci95": [
+   1194.0,
+   1384.78
+  ],
+  "throughput_vph_std": 128.63,
+  "mean_travel_time_s": 73.49,
+  "mean_travel_time_s_ci95": [
+   68.45,
+   78.22
+  ],
+  "mean_travel_time_s_std": 6.78,
+  "mean_stopped_time_per_exited_s": 37.19,
+  "mean_stopped_time_per_exited_s_ci95": [
+   32.56,
+   41.29
+  ],
+  "mean_stopped_time_per_exited_s_std": 6.21,
+  "mean_total_queue": 22.18,
+  "mean_total_queue_ci95": [
+   19.96,
+   24.93
+  ],
+  "mean_total_queue_std": 3.55,
+  "max_total_queue": 43.11,
+  "max_total_queue_ci95": [
+   40.5,
+   45.11
+  ],
+  "max_total_queue_std": 3.26,
+  "vehicles_unserved": 455.5,
+  "vehicles_unserved_ci95": [
+   346.17,
+   580.38
+  ],
+  "vehicles_unserved_std": 168.73,
+  "stops_per_exited": 1.78,
+  "stops_per_exited_ci95": [
+   1.7,
+   1.86
+  ],
+  "stops_per_exited_std": 0.11,
+  "collisions": 0
+ },
+ {
+  "scenario": "ns_corridor_heavy",
+  "controller": "mappo_s3",
+  "episodes": 6,
+  "return": -9002.93,
+  "return_ci95": [
+   -9779.37,
+   -8127.9
+  ],
+  "return_std": 1174.98,
+  "throughput_vph": 1064.44,
+  "throughput_vph_ci95": [
+   1018.0,
+   1111.15
+  ],
+  "throughput_vph_std": 64.87,
+  "mean_travel_time_s": 56.53,
+  "mean_travel_time_s_ci95": [
+   51.11,
+   64.25
+  ],
+  "mean_travel_time_s_std": 9.46,
+  "mean_stopped_time_per_exited_s": 27.39,
+  "mean_stopped_time_per_exited_s_ci95": [
+   22.65,
+   34.47
+  ],
+  "mean_stopped_time_per_exited_s_std": 8.64,
+  "mean_total_queue": 27.74,
+  "mean_total_queue_ci95": [
+   26.39,
+   28.88
+  ],
+  "mean_total_queue_std": 1.77,
+  "max_total_queue": 47.94,
+  "max_total_queue_ci95": [
+   46.06,
+   49.28
+  ],
+  "max_total_queue_std": 2.26,
+  "vehicles_unserved": 693.5,
+  "vehicles_unserved_ci95": [
+   651.5,
+   734.17
+  ],
+  "vehicles_unserved_std": 59.1,
+  "stops_per_exited": 1.16,
+  "stops_per_exited_ci95": [
+   1.1,
+   1.21
+  ],
+  "stops_per_exited_std": 0.07,
+  "collisions": 0
+ },
+ {
+  "scenario": "ns_corridor_heavy",
+  "controller": "zero_shot",
+  "episodes": 6,
+  "return": -3123.9,
+  "return_ci95": [
+   -3734.06,
+   -2429.69
+  ],
+  "return_std": 888.39,
+  "throughput_vph": 1497.44,
+  "throughput_vph_ci95": [
+   1471.44,
+   1521.9
+  ],
+  "throughput_vph_std": 35.93,
+  "mean_travel_time_s": 69.26,
+  "mean_travel_time_s_ci95": [
+   65.27,
+   72.46
+  ],
+  "mean_travel_time_s_std": 5.1,
+  "mean_stopped_time_per_exited_s": 32.78,
+  "mean_stopped_time_per_exited_s_ci95": [
+   30.18,
+   34.76
+  ],
+  "mean_stopped_time_per_exited_s_std": 3.29,
+  "mean_total_queue": 17.93,
+  "mean_total_queue_ci95": [
+   16.22,
+   19.36
+  ],
+  "mean_total_queue_std": 2.24,
+  "max_total_queue": 38.61,
+  "max_total_queue_ci95": [
+   36.33,
+   41.17
+  ],
+  "max_total_queue_std": 3.51,
+  "vehicles_unserved": 210.33,
+  "vehicles_unserved_ci95": [
+   168.5,
+   259.02
+  ],
+  "vehicles_unserved_std": 64.43,
+  "stops_per_exited": 1.8,
+  "stops_per_exited_ci95": [
+   1.71,
+   1.89
+  ],
+  "stops_per_exited_std": 0.12,
+  "collisions": 0
+ },
+ {
+  "scenario": "pulse_surge",
+  "controller": "actuated",
+  "episodes": 6,
+  "return": -1409.46,
+  "return_ci95": [
+   -1593.89,
+   -1216.58
+  ],
+  "return_std": 266.16,
+  "throughput_vph": 882.44,
+  "throughput_vph_ci95": [
+   863.11,
+   901.89
+  ],
+  "throughput_vph_std": 27.55,
+  "mean_travel_time_s": 67.03,
+  "mean_travel_time_s_ci95": [
+   61.77,
+   71.94
+  ],
+  "mean_travel_time_s_std": 6.99,
+  "mean_stopped_time_per_exited_s": 42.56,
+  "mean_stopped_time_per_exited_s_ci95": [
+   37.78,
+   46.95
+  ],
+  "mean_stopped_time_per_exited_s_std": 6.34,
+  "mean_total_queue": 11.18,
+  "mean_total_queue_ci95": [
+   9.92,
+   12.43
+  ],
+  "mean_total_queue_std": 1.79,
+  "max_total_queue": 38.0,
+  "max_total_queue_ci95": [
+   35.28,
+   41.17
+  ],
+  "max_total_queue_std": 4.1,
+  "vehicles_unserved": 30.5,
+  "vehicles_unserved_ci95": [
+   28.17,
+   32.83
+  ],
+  "vehicles_unserved_std": 3.21,
+  "stops_per_exited": 0.77,
+  "stops_per_exited_ci95": [
+   0.74,
+   0.79
+  ],
+  "stops_per_exited_std": 0.04,
+  "collisions": 0
+ },
+ {
+  "scenario": "pulse_surge",
+  "controller": "fixed_time",
+  "episodes": 6,
+  "return": -1617.07,
+  "return_ci95": [
+   -1701.94,
+   -1539.02
+  ],
+  "return_std": 113.36,
+  "throughput_vph": 839.33,
+  "throughput_vph_ci95": [
+   828.67,
+   850.0
+  ],
+  "throughput_vph_std": 14.6,
+  "mean_travel_time_s": 75.91,
+  "mean_travel_time_s_ci95": [
+   73.88,
+   77.87
+  ],
+  "mean_travel_time_s_std": 2.82,
+  "mean_stopped_time_per_exited_s": 48.88,
+  "mean_stopped_time_per_exited_s_ci95": [
+   47.11,
+   50.53
+  ],
+  "mean_stopped_time_per_exited_s_std": 2.39,
+  "mean_total_queue": 12.68,
+  "mean_total_queue_ci95": [
+   12.12,
+   13.24
+  ],
+  "mean_total_queue_std": 0.78,
+  "max_total_queue": 33.39,
+  "max_total_queue_ci95": [
+   31.5,
+   35.28
+  ],
+  "max_total_queue_std": 2.64,
+  "vehicles_unserved": 45.17,
+  "vehicles_unserved_ci95": [
+   38.0,
+   52.5
+  ],
+  "vehicles_unserved_std": 10.21,
+  "stops_per_exited": 1.16,
+  "stops_per_exited_ci95": [
+   1.13,
+   1.18
+  ],
+  "stops_per_exited_std": 0.03,
+  "collisions": 0
+ },
+ {
+  "scenario": "pulse_surge",
+  "controller": "indep_s1",
+  "episodes": 6,
+  "return": -1258.22,
+  "return_ci95": [
+   -1512.74,
+   -987.08
+  ],
+  "return_std": 360.12,
+  "throughput_vph": 870.11,
+  "throughput_vph_ci95": [
+   852.67,
+   887.11
+  ],
+  "throughput_vph_std": 24.15,
+  "mean_travel_time_s": 61.98,
+  "mean_travel_time_s_ci95": [
+   54.95,
+   68.06
+  ],
+  "mean_travel_time_s_std": 9.43,
+  "mean_stopped_time_per_exited_s": 33.79,
+  "mean_stopped_time_per_exited_s_ci95": [
+   28.33,
+   38.54
+  ],
+  "mean_stopped_time_per_exited_s_std": 7.36,
+  "mean_total_queue": 9.41,
+  "mean_total_queue_ci95": [
+   7.89,
+   10.69
+  ],
+  "mean_total_queue_std": 1.97,
+  "max_total_queue": 31.83,
+  "max_total_queue_ci95": [
+   27.72,
+   36.0
+  ],
+  "max_total_queue_std": 6.01,
+  "vehicles_unserved": 31.67,
+  "vehicles_unserved_ci95": [
+   28.83,
+   34.5
+  ],
+  "vehicles_unserved_std": 4.08,
+  "stops_per_exited": 1.35,
+  "stops_per_exited_ci95": [
+   1.21,
+   1.45
+  ],
+  "stops_per_exited_std": 0.17,
+  "collisions": 0
+ },
+ {
+  "scenario": "pulse_surge",
+  "controller": "indep_s2",
+  "episodes": 6,
+  "return": -2706.18,
+  "return_ci95": [
+   -3355.33,
+   -2123.78
+  ],
+  "return_std": 824.08,
+  "throughput_vph": 737.33,
+  "throughput_vph_ci95": [
+   659.22,
+   807.89
+  ],
+  "throughput_vph_std": 104.12,
+  "mean_travel_time_s": 89.19,
+  "mean_travel_time_s_ci95": [
+   76.59,
+   99.31
+  ],
+  "mean_travel_time_s_std": 16.26,
+  "mean_stopped_time_per_exited_s": 60.19,
+  "mean_stopped_time_per_exited_s_ci95": [
+   49.12,
+   70.11
+  ],
+  "mean_stopped_time_per_exited_s_std": 15.25,
+  "mean_total_queue": 17.51,
+  "mean_total_queue_ci95": [
+   15.6,
+   19.54
+  ],
+  "mean_total_queue_std": 2.65,
+  "max_total_queue": 43.72,
+  "max_total_queue_ci95": [
+   41.06,
+   46.28
+  ],
+  "max_total_queue_std": 3.55,
+  "vehicles_unserved": 149.33,
+  "vehicles_unserved_ci95": [
+   86.82,
+   216.0
+  ],
+  "vehicles_unserved_std": 92.23,
+  "stops_per_exited": 1.38,
+  "stops_per_exited_ci95": [
+   1.26,
+   1.48
+  ],
+  "stops_per_exited_std": 0.16,
+  "collisions": 0
+ },
+ {
+  "scenario": "pulse_surge",
+  "controller": "indep_s3",
+  "episodes": 6,
+  "return": -1103.76,
+  "return_ci95": [
+   -1380.53,
+   -872.43
+  ],
+  "return_std": 357.18,
+  "throughput_vph": 856.11,
+  "throughput_vph_ci95": [
+   826.78,
+   879.89
+  ],
+  "throughput_vph_std": 37.09,
+  "mean_travel_time_s": 55.41,
+  "mean_travel_time_s_ci95": [
+   51.39,
+   59.37
+  ],
+  "mean_travel_time_s_std": 5.59,
+  "mean_stopped_time_per_exited_s": 28.66,
+  "mean_stopped_time_per_exited_s_ci95": [
+   25.46,
+   31.85
+  ],
+  "mean_stopped_time_per_exited_s_std": 4.51,
+  "mean_total_queue": 8.5,
+  "mean_total_queue_ci95": [
+   7.41,
+   9.47
+  ],
+  "mean_total_queue_std": 1.44,
+  "max_total_queue": 29.61,
+  "max_total_queue_ci95": [
+   27.33,
+   31.67
+  ],
+  "max_total_queue_std": 2.95,
+  "vehicles_unserved": 38.5,
+  "vehicles_unserved_ci95": [
+   23.83,
+   60.33
+  ],
+  "vehicles_unserved_std": 27.6,
+  "stops_per_exited": 1.23,
+  "stops_per_exited_ci95": [
+   1.16,
+   1.29
+  ],
+  "stops_per_exited_std": 0.09,
+  "collisions": 0
+ },
+ {
+  "scenario": "pulse_surge",
+  "controller": "mappo_lowlr_s1",
+  "episodes": 6,
+  "return": -797.24,
+  "return_ci95": [
+   -893.96,
+   -717.65
+  ],
+  "return_std": 121.89,
+  "throughput_vph": 902.56,
+  "throughput_vph_ci95": [
+   889.09,
+   914.89
+  ],
+  "throughput_vph_std": 17.69,
+  "mean_travel_time_s": 50.27,
+  "mean_travel_time_s_ci95": [
+   47.54,
+   53.5
+  ],
+  "mean_travel_time_s_std": 4.1,
+  "mean_stopped_time_per_exited_s": 23.89,
+  "mean_stopped_time_per_exited_s_ci95": [
+   21.88,
+   26.28
+  ],
+  "mean_stopped_time_per_exited_s_std": 3.09,
+  "mean_total_queue": 6.94,
+  "mean_total_queue_ci95": [
+   6.36,
+   7.66
+  ],
+  "mean_total_queue_std": 0.91,
+  "max_total_queue": 28.72,
+  "max_total_queue_ci95": [
+   26.56,
+   31.33
+  ],
+  "max_total_queue_std": 3.4,
+  "vehicles_unserved": 18.83,
+  "vehicles_unserved_ci95": [
+   15.5,
+   22.67
+  ],
+  "vehicles_unserved_std": 5.0,
+  "stops_per_exited": 1.15,
+  "stops_per_exited_ci95": [
+   1.1,
+   1.22
+  ],
+  "stops_per_exited_std": 0.09,
+  "collisions": 0
+ },
+ {
+  "scenario": "pulse_surge",
+  "controller": "mappo_lowlr_s2",
+  "episodes": 6,
+  "return": -814.57,
+  "return_ci95": [
+   -912.46,
+   -716.68
+  ],
+  "return_std": 136.96,
+  "throughput_vph": 896.67,
+  "throughput_vph_ci95": [
+   866.56,
+   924.44
+  ],
+  "throughput_vph_std": 39.75,
+  "mean_travel_time_s": 51.21,
+  "mean_travel_time_s_ci95": [
+   48.69,
+   53.73
+  ],
+  "mean_travel_time_s_std": 3.56,
+  "mean_stopped_time_per_exited_s": 24.51,
+  "mean_stopped_time_per_exited_s_ci95": [
+   22.58,
+   26.55
+  ],
+  "mean_stopped_time_per_exited_s_std": 2.76,
+  "mean_total_queue": 7.11,
+  "mean_total_queue_ci95": [
+   6.41,
+   7.81
+  ],
+  "mean_total_queue_std": 0.98,
+  "max_total_queue": 28.78,
+  "max_total_queue_ci95": [
+   26.39,
+   31.89
+  ],
+  "max_total_queue_std": 3.72,
+  "vehicles_unserved": 22.5,
+  "vehicles_unserved_ci95": [
+   19.5,
+   25.5
+  ],
+  "vehicles_unserved_std": 4.32,
+  "stops_per_exited": 1.21,
+  "stops_per_exited_ci95": [
+   1.16,
+   1.26
+  ],
+  "stops_per_exited_std": 0.07,
+  "collisions": 0
+ },
+ {
+  "scenario": "pulse_surge",
+  "controller": "mappo_lowlr_s3",
+  "episodes": 6,
+  "return": -925.89,
+  "return_ci95": [
+   -1041.05,
+   -788.02
+  ],
+  "return_std": 174.11,
+  "throughput_vph": 902.44,
+  "throughput_vph_ci95": [
+   891.78,
+   912.33
+  ],
+  "throughput_vph_std": 14.57,
+  "mean_travel_time_s": 53.57,
+  "mean_travel_time_s_ci95": [
+   49.23,
+   57.15
+  ],
+  "mean_travel_time_s_std": 5.54,
+  "mean_stopped_time_per_exited_s": 26.35,
+  "mean_stopped_time_per_exited_s_ci95": [
+   23.24,
+   29.07
+  ],
+  "mean_stopped_time_per_exited_s_std": 4.11,
+  "mean_total_queue": 7.62,
+  "mean_total_queue_ci95": [
+   6.68,
+   8.37
+  ],
+  "mean_total_queue_std": 1.17,
+  "max_total_queue": 30.22,
+  "max_total_queue_ci95": [
+   27.11,
+   33.17
+  ],
+  "max_total_queue_std": 4.27,
+  "vehicles_unserved": 22.33,
+  "vehicles_unserved_ci95": [
+   20.33,
+   24.17
+  ],
+  "vehicles_unserved_std": 2.58,
+  "stops_per_exited": 1.24,
+  "stops_per_exited_ci95": [
+   1.15,
+   1.31
+  ],
+  "stops_per_exited_std": 0.11,
+  "collisions": 0
+ },
+ {
+  "scenario": "pulse_surge",
+  "controller": "mappo_s1",
+  "episodes": 6,
+  "return": -783.06,
+  "return_ci95": [
+   -844.16,
+   -728.5
+  ],
+  "return_std": 81.4,
+  "throughput_vph": 883.89,
+  "throughput_vph_ci95": [
+   868.67,
+   900.0
+  ],
+  "throughput_vph_std": 22.77,
+  "mean_travel_time_s": 50.03,
+  "mean_travel_time_s_ci95": [
+   47.8,
+   52.5
+  ],
+  "mean_travel_time_s_std": 3.3,
+  "mean_stopped_time_per_exited_s": 23.81,
+  "mean_stopped_time_per_exited_s_ci95": [
+   22.02,
+   25.79
+  ],
+  "mean_stopped_time_per_exited_s_std": 2.64,
+  "mean_total_queue": 6.77,
+  "mean_total_queue_ci95": [
+   6.32,
+   7.24
+  ],
+  "mean_total_queue_std": 0.65,
+  "max_total_queue": 26.5,
+  "max_total_queue_ci95": [
+   24.5,
+   28.33
+  ],
+  "max_total_queue_std": 2.62,
+  "vehicles_unserved": 22.17,
+  "vehicles_unserved_ci95": [
+   20.0,
+   24.0
+  ],
+  "vehicles_unserved_std": 2.79,
+  "stops_per_exited": 1.19,
+  "stops_per_exited_ci95": [
+   1.14,
+   1.25
+  ],
+  "stops_per_exited_std": 0.08,
+  "collisions": 0
+ },
+ {
+  "scenario": "pulse_surge",
+  "controller": "mappo_s2",
+  "episodes": 6,
+  "return": -913.56,
+  "return_ci95": [
+   -1128.43,
+   -688.02
+  ],
+  "return_std": 309.45,
+  "throughput_vph": 876.22,
+  "throughput_vph_ci95": [
+   847.76,
+   903.0
+  ],
+  "throughput_vph_std": 37.64,
+  "mean_travel_time_s": 53.44,
+  "mean_travel_time_s_ci95": [
+   46.71,
+   59.7
+  ],
+  "mean_travel_time_s_std": 9.19,
+  "mean_stopped_time_per_exited_s": 26.76,
+  "mean_stopped_time_per_exited_s_ci95": [
+   21.43,
+   31.78
+  ],
+  "mean_stopped_time_per_exited_s_std": 7.35,
+  "mean_total_queue": 7.56,
+  "mean_total_queue_ci95": [
+   5.96,
+   9.02
+  ],
+  "mean_total_queue_std": 2.13,
+  "max_total_queue": 31.0,
+  "max_total_queue_ci95": [
+   25.39,
+   36.61
+  ],
+  "max_total_queue_std": 7.79,
+  "vehicles_unserved": 27.83,
+  "vehicles_unserved_ci95": [
+   23.33,
+   32.5
+  ],
+  "vehicles_unserved_std": 6.49,
+  "stops_per_exited": 1.18,
+  "stops_per_exited_ci95": [
+   1.07,
+   1.28
+  ],
+  "stops_per_exited_std": 0.14,
+  "collisions": 0
+ },
+ {
+  "scenario": "pulse_surge",
+  "controller": "mappo_s3",
+  "episodes": 6,
+  "return": -3411.95,
+  "return_ci95": [
+   -3888.22,
+   -2857.19
+  ],
+  "return_std": 695.29,
+  "throughput_vph": 600.89,
+  "throughput_vph_ci95": [
+   567.67,
+   637.78
+  ],
+  "throughput_vph_std": 47.18,
+  "mean_travel_time_s": 44.93,
+  "mean_travel_time_s_ci95": [
+   43.38,
+   46.46
+  ],
+  "mean_travel_time_s_std": 2.19,
+  "mean_stopped_time_per_exited_s": 20.62,
+  "mean_stopped_time_per_exited_s_ci95": [
+   19.44,
+   21.7
+  ],
+  "mean_stopped_time_per_exited_s_std": 1.59,
+  "mean_total_queue": 17.13,
+  "mean_total_queue_ci95": [
+   14.55,
+   19.21
+  ],
+  "mean_total_queue_std": 3.16,
+  "max_total_queue": 39.61,
+  "max_total_queue_ci95": [
+   35.94,
+   42.22
+  ],
+  "max_total_queue_std": 4.39,
+  "vehicles_unserved": 274.33,
+  "vehicles_unserved_ci95": [
+   227.65,
+   315.17
+  ],
+  "vehicles_unserved_std": 59.86,
+  "stops_per_exited": 1.0,
+  "stops_per_exited_ci95": [
+   0.96,
+   1.05
+  ],
+  "stops_per_exited_std": 0.06,
+  "collisions": 0
+ },
+ {
+  "scenario": "pulse_surge",
+  "controller": "zero_shot",
+  "episodes": 6,
+  "return": -873.43,
+  "return_ci95": [
+   -1124.84,
+   -705.26
+  ],
+  "return_std": 310.28,
+  "throughput_vph": 865.44,
+  "throughput_vph_ci95": [
+   841.22,
+   897.56
+  ],
+  "throughput_vph_std": 41.08,
+  "mean_travel_time_s": 53.35,
+  "mean_travel_time_s_ci95": [
+   48.18,
+   60.0
+  ],
+  "mean_travel_time_s_std": 8.55,
+  "mean_stopped_time_per_exited_s": 26.53,
+  "mean_stopped_time_per_exited_s_ci95": [
+   22.54,
+   31.66
+  ],
+  "mean_stopped_time_per_exited_s_std": 6.68,
+  "mean_total_queue": 7.34,
+  "mean_total_queue_ci95": [
+   6.14,
+   9.01
+  ],
+  "mean_total_queue_std": 2.09,
+  "max_total_queue": 30.11,
+  "max_total_queue_ci95": [
+   25.5,
+   34.83
+  ],
+  "max_total_queue_std": 6.16,
+  "vehicles_unserved": 22.17,
+  "vehicles_unserved_ci95": [
+   17.5,
+   25.84
+  ],
+  "vehicles_unserved_std": 5.78,
+  "stops_per_exited": 1.22,
+  "stops_per_exited_ci95": [
+   1.12,
+   1.34
+  ],
+  "stops_per_exited_std": 0.16,
+  "collisions": 0
+ }
+]

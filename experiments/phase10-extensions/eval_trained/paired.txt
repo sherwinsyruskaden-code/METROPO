@@ -1,0 +1,433 @@
+scenario          candidate vs            metric                           mean diff                95% CI  better
+ew_corridor_heavy indep     actuated      return                               105.5       [-687.0, 792.5]     67%
+heavy_balanced    indep     actuated      return                             -2139.8    [-2746.2, -1227.9]     17%
+light_balanced    indep     actuated      return                               -40.6         [-74.9, -7.7]     17%
+medium_balanced   indep     actuated      return                              -477.2       [-1107.5, 57.1]     50%
+ns_dominant       indep     actuated      return                              -705.9     [-1130.7, -241.5]     17%
+rush_profile      indep     actuated      return                              -528.8      [-952.6, -111.6]     17%
+ew_corridor_heavy indep     actuated      mean_travel_time_s                    -6.7         [-13.6, -0.1]     83%
+heavy_balanced    indep     actuated      mean_travel_time_s                    -3.6           [-9.7, 2.4]     50%
+light_balanced    indep     actuated      mean_travel_time_s                     3.0            [0.4, 5.6]     17%
+medium_balanced   indep     actuated      mean_travel_time_s                    -6.9          [-13.5, 2.8]     83%
+ns_dominant       indep     actuated      mean_travel_time_s                    -6.4         [-11.1, -1.5]     83%
+rush_profile      indep     actuated      mean_travel_time_s                    -2.4           [-6.1, 1.2]     50%
+ew_corridor_heavy indep     actuated      mean_stopped_time_per_exited_s       -10.7         [-17.3, -4.5]     83%
+heavy_balanced    indep     actuated      mean_stopped_time_per_exited_s        -9.8         [-15.4, -4.2]    100%
+light_balanced    indep     actuated      mean_stopped_time_per_exited_s         1.6           [-0.7, 3.8]     33%
+medium_balanced   indep     actuated      mean_stopped_time_per_exited_s        -8.7          [-15.0, 0.3]     83%
+ns_dominant       indep     actuated      mean_stopped_time_per_exited_s       -10.9         [-15.5, -6.0]    100%
+rush_profile      indep     actuated      mean_stopped_time_per_exited_s        -6.3          [-9.9, -2.7]     83%
+ew_corridor_heavy indep     actuated      throughput_vph                        -9.2         [-86.9, 49.4]     67%
+heavy_balanced    indep     actuated      throughput_vph                      -215.4      [-243.6, -187.4]      0%
+light_balanced    indep     actuated      throughput_vph                        -2.3          [-13.3, 9.3]     33%
+medium_balanced   indep     actuated      throughput_vph                       -74.2       [-111.9, -40.6]      0%
+ns_dominant       indep     actuated      throughput_vph                      -185.6      [-227.2, -139.4]      0%
+rush_profile      indep     actuated      throughput_vph                      -106.4       [-135.0, -77.1]      0%
+ew_corridor_heavy indep     actuated      vehicles_unserved                     14.7         [-39.7, 79.8]     33%
+heavy_balanced    indep     actuated      vehicles_unserved                    178.8        [119.0, 219.7]      0%
+light_balanced    indep     actuated      vehicles_unserved                      1.6           [-5.3, 8.1]     33%
+medium_balanced   indep     actuated      vehicles_unserved                     59.2         [19.1, 102.1]     33%
+ns_dominant       indep     actuated      vehicles_unserved                    142.6        [118.5, 168.4]      0%
+rush_profile      indep     actuated      vehicles_unserved                     99.3         [65.0, 133.4]      0%
+ew_corridor_heavy indep     actuated      mean_total_queue                      -0.9           [-3.1, 1.6]     67%
+heavy_balanced    indep     actuated      mean_total_queue                      -2.1          [-3.8, -0.8]    100%
+light_balanced    indep     actuated      mean_total_queue                       0.4            [0.1, 0.7]     17%
+medium_balanced   indep     actuated      mean_total_queue                      -2.2           [-4.1, 0.3]     83%
+ns_dominant       indep     actuated      mean_total_queue                       0.2           [-0.6, 1.1]     50%
+rush_profile      indep     actuated      mean_total_queue                       0.6           [-0.4, 1.7]     50%
+ew_corridor_heavy indep     fixed_time    return                              1304.0       [506.6, 2049.2]     83%
+heavy_balanced    indep     fixed_time    return                              -403.3      [-1308.6, 659.8]     33%
+light_balanced    indep     fixed_time    return                               217.6        [154.2, 280.3]    100%
+medium_balanced   indep     fixed_time    return                                28.4       [-700.6, 638.9]     67%
+ns_dominant       indep     fixed_time    return                               878.6       [312.2, 1507.3]     83%
+rush_profile      indep     fixed_time    return                               -86.5       [-371.4, 119.9]     50%
+ew_corridor_heavy indep     fixed_time    mean_travel_time_s                   -16.9        [-20.0, -12.9]    100%
+heavy_balanced    indep     fixed_time    mean_travel_time_s                   -11.6          [-21.1, 0.4]     83%
+light_balanced    indep     fixed_time    mean_travel_time_s                   -13.3         [-16.4, -9.9]    100%
+medium_balanced   indep     fixed_time    mean_travel_time_s                   -14.8         [-22.7, -3.4]     83%
+ns_dominant       indep     fixed_time    mean_travel_time_s                    -7.2         [-14.1, -1.1]     67%
+rush_profile      indep     fixed_time    mean_travel_time_s                   -11.0         [-15.8, -6.1]    100%
+ew_corridor_heavy indep     fixed_time    mean_stopped_time_per_exited_s       -19.0        [-22.2, -15.0]    100%
+heavy_balanced    indep     fixed_time    mean_stopped_time_per_exited_s       -14.3         [-23.1, -3.3]     83%
+light_balanced    indep     fixed_time    mean_stopped_time_per_exited_s       -12.8        [-15.4, -10.0]    100%
+medium_balanced   indep     fixed_time    mean_stopped_time_per_exited_s       -14.1         [-21.1, -3.9]     83%
+ns_dominant       indep     fixed_time    mean_stopped_time_per_exited_s        -9.3         [-16.1, -3.4]     83%
+rush_profile      indep     fixed_time    mean_stopped_time_per_exited_s       -11.5         [-15.8, -7.2]    100%
+ew_corridor_heavy indep     fixed_time    throughput_vph                       124.8         [37.1, 189.1]     83%
+heavy_balanced    indep     fixed_time    throughput_vph                       -87.7       [-145.7, -34.4]     17%
+light_balanced    indep     fixed_time    throughput_vph                         0.4         [-19.7, 27.7]     50%
+medium_balanced   indep     fixed_time    throughput_vph                        -8.3         [-51.2, 30.8]     67%
+ns_dominant       indep     fixed_time    throughput_vph                       -71.8       [-113.4, -22.9]     17%
+rush_profile      indep     fixed_time    throughput_vph                       -41.6          [-88.1, 3.4]     17%
+ew_corridor_heavy indep     fixed_time    vehicles_unserved                    -32.5        [-100.9, 51.6]     83%
+heavy_balanced    indep     fixed_time    vehicles_unserved                     66.0          [8.2, 122.4]     17%
+light_balanced    indep     fixed_time    vehicles_unserved                      2.6           [-2.2, 7.7]     33%
+medium_balanced   indep     fixed_time    vehicles_unserved                     26.7         [-24.5, 79.4]     50%
+ns_dominant       indep     fixed_time    vehicles_unserved                     25.9         [-16.4, 67.2]     33%
+rush_profile      indep     fixed_time    vehicles_unserved                     59.5          [31.8, 88.5]      0%
+ew_corridor_heavy indep     fixed_time    mean_total_queue                      -1.4           [-3.5, 1.0]     67%
+heavy_balanced    indep     fixed_time    mean_total_queue                      -1.0           [-3.0, 1.3]     83%
+light_balanced    indep     fixed_time    mean_total_queue                      -2.0          [-2.6, -1.4]    100%
+medium_balanced   indep     fixed_time    mean_total_queue                      -3.4          [-5.6, -0.7]     83%
+ns_dominant       indep     fixed_time    mean_total_queue                       2.0            [0.4, 3.4]     17%
+rush_profile      indep     fixed_time    mean_total_queue                      -0.8          [-1.2, -0.3]     83%
+ew_corridor_heavy indep     zero_shot     return                             -1085.8     [-2040.9, -271.0]     17%
+heavy_balanced    indep     zero_shot     return                             -3143.7    [-4073.3, -2325.7]      0%
+light_balanced    indep     zero_shot     return                               -69.1        [-95.2, -47.6]      0%
+medium_balanced   indep     zero_shot     return                             -1474.1     [-2075.8, -926.6]      0%
+ns_dominant       indep     zero_shot     return                             -2438.0    [-3005.0, -1869.4]      0%
+rush_profile      indep     zero_shot     return                             -1141.9     [-1462.8, -777.5]      0%
+ew_corridor_heavy indep     zero_shot     mean_travel_time_s                     8.2           [0.9, 15.1]     33%
+heavy_balanced    indep     zero_shot     mean_travel_time_s                     9.0           [4.9, 12.7]      0%
+light_balanced    indep     zero_shot     mean_travel_time_s                     3.2            [1.7, 5.0]      0%
+medium_balanced   indep     zero_shot     mean_travel_time_s                    19.5          [13.0, 27.8]      0%
+ns_dominant       indep     zero_shot     mean_travel_time_s                     3.4           [-4.0, 9.6]     33%
+rush_profile      indep     zero_shot     mean_travel_time_s                     7.9           [2.5, 12.7]     17%
+ew_corridor_heavy indep     zero_shot     mean_stopped_time_per_exited_s         6.6          [-0.1, 12.9]     33%
+heavy_balanced    indep     zero_shot     mean_stopped_time_per_exited_s        10.8           [7.5, 14.0]      0%
+light_balanced    indep     zero_shot     mean_stopped_time_per_exited_s         2.9            [1.6, 4.2]      0%
+medium_balanced   indep     zero_shot     mean_stopped_time_per_exited_s        17.5          [11.4, 25.0]      0%
+ns_dominant       indep     zero_shot     mean_stopped_time_per_exited_s         5.8          [-1.1, 11.7]     33%
+rush_profile      indep     zero_shot     mean_stopped_time_per_exited_s         9.0           [4.5, 13.1]     17%
+ew_corridor_heavy indep     zero_shot     throughput_vph                      -134.6       [-226.7, -61.7]      0%
+heavy_balanced    indep     zero_shot     throughput_vph                      -267.8      [-330.1, -211.0]      0%
+light_balanced    indep     zero_shot     throughput_vph                        14.8          [-1.3, 29.9]     67%
+medium_balanced   indep     zero_shot     throughput_vph                       -96.7       [-139.2, -54.5]      0%
+ns_dominant       indep     zero_shot     throughput_vph                      -207.9      [-235.8, -182.8]      0%
+rush_profile      indep     zero_shot     throughput_vph                      -124.8       [-155.2, -98.6]      0%
+ew_corridor_heavy indep     zero_shot     vehicles_unserved                     99.2         [28.3, 185.7]     17%
+heavy_balanced    indep     zero_shot     vehicles_unserved                    210.5        [155.4, 279.2]      0%
+light_balanced    indep     zero_shot     vehicles_unserved                      3.6           [-0.8, 7.6]     50%
+medium_balanced   indep     zero_shot     vehicles_unserved                    101.9         [59.3, 144.9]      0%
+ns_dominant       indep     zero_shot     vehicles_unserved                    194.1        [166.3, 219.7]      0%
+rush_profile      indep     zero_shot     vehicles_unserved                    114.3         [80.0, 141.4]      0%
+ew_corridor_heavy indep     zero_shot     mean_total_queue                       3.6            [1.0, 6.1]     17%
+heavy_balanced    indep     zero_shot     mean_total_queue                       3.5            [2.4, 4.6]      0%
+light_balanced    indep     zero_shot     mean_total_queue                       0.6            [0.4, 0.9]      0%
+medium_balanced   indep     zero_shot     mean_total_queue                       6.1            [4.3, 8.2]      0%
+ns_dominant       indep     zero_shot     mean_total_queue                       4.6            [3.3, 6.0]      0%
+rush_profile      indep     zero_shot     mean_total_queue                       3.8            [2.7, 5.0]      0%
+ew_corridor_heavy mappo     actuated      return                              -987.4     [-1842.1, -132.7]     33%
+heavy_balanced    mappo     actuated      return                             -3493.6    [-4507.9, -2470.9]      0%
+light_balanced    mappo     actuated      return                               -27.0          [-57.4, 5.2]     33%
+medium_balanced   mappo     actuated      return                               116.5       [-702.9, 715.8]     67%
+ns_dominant       mappo     actuated      return                               408.8       [-109.3, 942.6]     67%
+rush_profile      mappo     actuated      return                              -582.0      [-1234.0, -54.0]     17%
+ew_corridor_heavy mappo     actuated      mean_travel_time_s                   -19.1        [-24.0, -16.2]    100%
+heavy_balanced    mappo     actuated      mean_travel_time_s                   -20.5        [-25.4, -15.5]    100%
+light_balanced    mappo     actuated      mean_travel_time_s                     2.7            [0.6, 4.6]     17%
+medium_balanced   mappo     actuated      mean_travel_time_s                   -23.8        [-27.9, -19.8]    100%
+ns_dominant       mappo     actuated      mean_travel_time_s                   -11.6         [-14.0, -9.2]    100%
+rush_profile      mappo     actuated      mean_travel_time_s                   -14.2         [-20.6, -9.7]    100%
+ew_corridor_heavy mappo     actuated      mean_stopped_time_per_exited_s       -20.6        [-24.9, -17.9]    100%
+heavy_balanced    mappo     actuated      mean_stopped_time_per_exited_s       -24.7        [-29.0, -20.3]    100%
+light_balanced    mappo     actuated      mean_stopped_time_per_exited_s         1.2           [-0.6, 2.9]     17%
+medium_balanced   mappo     actuated      mean_stopped_time_per_exited_s       -24.1        [-27.6, -20.7]    100%
+ns_dominant       mappo     actuated      mean_stopped_time_per_exited_s       -16.5        [-18.2, -14.8]    100%
+rush_profile      mappo     actuated      mean_stopped_time_per_exited_s       -17.3        [-22.6, -13.3]    100%
+ew_corridor_heavy mappo     actuated      throughput_vph                      -125.3       [-187.2, -65.6]      0%
+heavy_balanced    mappo     actuated      throughput_vph                      -281.9      [-331.3, -239.1]      0%
+light_balanced    mappo     actuated      throughput_vph                         6.1          [-5.8, 20.6]     67%
+medium_balanced   mappo     actuated      throughput_vph                       -43.6         [-93.8, -9.0]      0%
+ns_dominant       mappo     actuated      throughput_vph                      -141.3       [-200.6, -71.7]     17%
+rush_profile      mappo     actuated      throughput_vph                      -121.0       [-148.6, -98.5]      0%
+ew_corridor_heavy mappo     actuated      vehicles_unserved                     89.2         [54.6, 119.2]      0%
+heavy_balanced    mappo     actuated      vehicles_unserved                    282.9        [215.7, 343.3]      0%
+light_balanced    mappo     actuated      vehicles_unserved                     -0.9           [-7.4, 4.8]     50%
+medium_balanced   mappo     actuated      vehicles_unserved                     37.2          [-8.6, 96.2]     33%
+ns_dominant       mappo     actuated      vehicles_unserved                     98.0         [47.6, 141.4]     17%
+rush_profile      mappo     actuated      vehicles_unserved                    114.7         [82.7, 155.1]      0%
+ew_corridor_heavy mappo     actuated      mean_total_queue                      -0.5           [-1.9, 0.8]     50%
+heavy_balanced    mappo     actuated      mean_total_queue                      -0.6           [-2.1, 0.8]     33%
+light_balanced    mappo     actuated      mean_total_queue                       0.3           [-0.0, 0.6]     17%
+medium_balanced   mappo     actuated      mean_total_queue                      -4.9          [-6.9, -2.7]    100%
+ns_dominant       mappo     actuated      mean_total_queue                      -0.9          [-1.8, -0.1]     67%
+rush_profile      mappo     actuated      mean_total_queue                       0.6           [-1.1, 2.5]     50%
+ew_corridor_heavy mappo     fixed_time    return                               211.1      [-785.8, 1404.2]     33%
+heavy_balanced    mappo     fixed_time    return                             -1757.1     [-3049.1, -678.0]     17%
+light_balanced    mappo     fixed_time    return                               231.2        [179.6, 283.5]    100%
+medium_balanced   mappo     fixed_time    return                               622.0      [-277.3, 1409.7]     67%
+ns_dominant       mappo     fixed_time    return                              1993.3      [1172.2, 2859.0]    100%
+rush_profile      mappo     fixed_time    return                              -139.8       [-741.7, 331.8]     67%
+ew_corridor_heavy mappo     fixed_time    mean_travel_time_s                   -29.3        [-33.7, -24.6]    100%
+heavy_balanced    mappo     fixed_time    mean_travel_time_s                   -28.4        [-35.9, -19.6]    100%
+light_balanced    mappo     fixed_time    mean_travel_time_s                   -13.6        [-16.0, -11.3]    100%
+medium_balanced   mappo     fixed_time    mean_travel_time_s                   -31.7        [-38.2, -26.1]    100%
+ns_dominant       mappo     fixed_time    mean_travel_time_s                   -12.4         [-16.3, -8.6]    100%
+rush_profile      mappo     fixed_time    mean_travel_time_s                   -22.9        [-29.2, -17.4]    100%
+ew_corridor_heavy mappo     fixed_time    mean_stopped_time_per_exited_s       -28.8        [-32.8, -24.5]    100%
+heavy_balanced    mappo     fixed_time    mean_stopped_time_per_exited_s       -29.2        [-36.2, -20.8]    100%
+light_balanced    mappo     fixed_time    mean_stopped_time_per_exited_s       -13.1        [-15.1, -11.2]    100%
+medium_balanced   mappo     fixed_time    mean_stopped_time_per_exited_s       -29.5        [-35.1, -24.7]    100%
+ns_dominant       mappo     fixed_time    mean_stopped_time_per_exited_s       -15.0        [-18.8, -11.5]    100%
+rush_profile      mappo     fixed_time    mean_stopped_time_per_exited_s       -22.5        [-27.8, -17.9]    100%
+ew_corridor_heavy mappo     fixed_time    throughput_vph                         8.7         [-58.5, 78.8]     50%
+heavy_balanced    mappo     fixed_time    throughput_vph                      -154.1       [-249.2, -86.6]      0%
+light_balanced    mappo     fixed_time    throughput_vph                         8.9         [-12.2, 29.3]     50%
+medium_balanced   mappo     fixed_time    throughput_vph                        22.3         [-30.4, 57.3]     83%
+ns_dominant       mappo     fixed_time    throughput_vph                       -27.5         [-93.6, 58.3]     33%
+rush_profile      mappo     fixed_time    throughput_vph                       -56.2        [-98.2, -27.8]      0%
+ew_corridor_heavy mappo     fixed_time    vehicles_unserved                     42.1         [-10.6, 88.8]     17%
+heavy_balanced    mappo     fixed_time    vehicles_unserved                    170.1        [104.0, 257.6]      0%
+light_balanced    mappo     fixed_time    vehicles_unserved                      0.1           [-5.0, 4.5]     33%
+medium_balanced   mappo     fixed_time    vehicles_unserved                      4.7         [-54.7, 73.2]     50%
+ns_dominant       mappo     fixed_time    vehicles_unserved                    -18.7         [-96.7, 48.1]     50%
+rush_profile      mappo     fixed_time    vehicles_unserved                     74.8         [42.3, 120.0]      0%
+ew_corridor_heavy mappo     fixed_time    mean_total_queue                      -1.1           [-2.9, 0.8]     67%
+heavy_balanced    mappo     fixed_time    mean_total_queue                       0.6           [-1.2, 2.7]     33%
+light_balanced    mappo     fixed_time    mean_total_queue                      -2.1          [-2.6, -1.7]    100%
+medium_balanced   mappo     fixed_time    mean_total_queue                      -6.0          [-8.6, -3.5]    100%
+ns_dominant       mappo     fixed_time    mean_total_queue                       0.8           [-1.1, 2.6]     33%
+rush_profile      mappo     fixed_time    mean_total_queue                      -0.8           [-2.4, 1.1]     67%
+ew_corridor_heavy mappo     zero_shot     return                             -2178.7    [-3250.2, -1079.0]      0%
+heavy_balanced    mappo     zero_shot     return                             -4497.5    [-5028.4, -3990.5]      0%
+light_balanced    mappo     zero_shot     return                               -55.5        [-68.8, -42.7]      0%
+medium_balanced   mappo     zero_shot     return                              -880.4     [-1707.6, -337.7]      0%
+ns_dominant       mappo     zero_shot     return                             -1323.3     [-2116.5, -663.5]      0%
+rush_profile      mappo     zero_shot     return                             -1195.1     [-1802.5, -759.1]      0%
+ew_corridor_heavy mappo     zero_shot     mean_travel_time_s                    -4.2          [-8.4, -1.0]     83%
+heavy_balanced    mappo     zero_shot     mean_travel_time_s                    -7.9         [-11.8, -3.9]    100%
+light_balanced    mappo     zero_shot     mean_travel_time_s                     2.9            [1.9, 4.0]      0%
+medium_balanced   mappo     zero_shot     mean_travel_time_s                     2.6           [-1.4, 6.0]     33%
+ns_dominant       mappo     zero_shot     mean_travel_time_s                    -1.8           [-7.7, 4.3]     67%
+rush_profile      mappo     zero_shot     mean_travel_time_s                    -3.9          [-11.1, 2.2]     67%
+ew_corridor_heavy mappo     zero_shot     mean_stopped_time_per_exited_s        -3.3          [-6.1, -0.8]     83%
+heavy_balanced    mappo     zero_shot     mean_stopped_time_per_exited_s        -4.1          [-6.9, -1.2]     67%
+light_balanced    mappo     zero_shot     mean_stopped_time_per_exited_s         2.5            [1.7, 3.6]      0%
+medium_balanced   mappo     zero_shot     mean_stopped_time_per_exited_s         2.1           [-1.1, 4.7]     33%
+ns_dominant       mappo     zero_shot     mean_stopped_time_per_exited_s         0.2           [-4.4, 5.3]     67%
+rush_profile      mappo     zero_shot     mean_stopped_time_per_exited_s        -1.9           [-7.9, 3.0]     33%
+ew_corridor_heavy mappo     zero_shot     throughput_vph                      -250.6      [-307.8, -192.9]      0%
+heavy_balanced    mappo     zero_shot     throughput_vph                      -334.2      [-363.9, -299.0]      0%
+light_balanced    mappo     zero_shot     throughput_vph                        23.2          [-1.4, 48.5]     83%
+medium_balanced   mappo     zero_shot     throughput_vph                       -66.1       [-117.7, -25.7]      0%
+ns_dominant       mappo     zero_shot     throughput_vph                      -163.6       [-224.8, -94.5]      0%
+rush_profile      mappo     zero_shot     throughput_vph                      -139.4      [-178.1, -104.4]      0%
+ew_corridor_heavy mappo     zero_shot     vehicles_unserved                    173.7        [128.8, 217.1]      0%
+heavy_balanced    mappo     zero_shot     vehicles_unserved                    314.6        [277.4, 353.7]      0%
+light_balanced    mappo     zero_shot     vehicles_unserved                      1.1           [-2.0, 4.7]     50%
+medium_balanced   mappo     zero_shot     vehicles_unserved                     79.8         [39.1, 135.4]      0%
+ns_dominant       mappo     zero_shot     vehicles_unserved                    149.5        [109.9, 187.3]      0%
+rush_profile      mappo     zero_shot     vehicles_unserved                    129.7        [107.0, 164.3]      0%
+ew_corridor_heavy mappo     zero_shot     mean_total_queue                       3.9            [2.1, 5.8]      0%
+heavy_balanced    mappo     zero_shot     mean_total_queue                       5.0            [4.2, 5.8]      0%
+light_balanced    mappo     zero_shot     mean_total_queue                       0.5            [0.4, 0.6]      0%
+medium_balanced   mappo     zero_shot     mean_total_queue                       3.4            [1.9, 5.3]      0%
+ns_dominant       mappo     zero_shot     mean_total_queue                       3.5            [2.2, 4.9]      0%
+rush_profile      mappo     zero_shot     mean_total_queue                       3.8            [2.0, 5.8]      0%
+ew_corridor_heavy mappo     indep         return                             -1092.9     [-2043.0, -142.9]     33%
+heavy_balanced    mappo     indep         return                             -1353.8     [-1995.5, -656.0]      0%
+light_balanced    mappo     indep         return                                13.6          [-3.3, 32.1]     67%
+medium_balanced   mappo     indep         return                               593.6         [5.9, 1115.4]     83%
+ns_dominant       mappo     indep         return                              1114.7       [526.2, 1674.2]    100%
+rush_profile      mappo     indep         return                               -53.2       [-399.8, 270.2]     67%
+ew_corridor_heavy mappo     indep         mean_travel_time_s                   -12.4         [-17.5, -6.5]     83%
+heavy_balanced    mappo     indep         mean_travel_time_s                   -16.8        [-20.7, -13.3]    100%
+light_balanced    mappo     indep         mean_travel_time_s                    -0.3           [-2.3, 1.2]     50%
+medium_balanced   mappo     indep         mean_travel_time_s                   -16.9        [-25.1, -10.8]    100%
+ns_dominant       mappo     indep         mean_travel_time_s                    -5.2          [-10.9, 0.9]     67%
+rush_profile      mappo     indep         mean_travel_time_s                   -11.8         [-15.5, -8.8]    100%
+ew_corridor_heavy mappo     indep         mean_stopped_time_per_exited_s        -9.8         [-14.8, -4.6]     83%
+heavy_balanced    mappo     indep         mean_stopped_time_per_exited_s       -14.9        [-17.9, -12.1]    100%
+light_balanced    mappo     indep         mean_stopped_time_per_exited_s        -0.3           [-2.0, 0.9]     50%
+medium_balanced   mappo     indep         mean_stopped_time_per_exited_s       -15.4         [-22.9, -9.9]    100%
+ns_dominant       mappo     indep         mean_stopped_time_per_exited_s        -5.6         [-10.6, -0.3]     83%
+rush_profile      mappo     indep         mean_stopped_time_per_exited_s       -11.0         [-14.5, -8.1]    100%
+ew_corridor_heavy mappo     indep         throughput_vph                      -116.0       [-211.1, -28.6]      0%
+heavy_balanced    mappo     indep         throughput_vph                       -66.4        [-120.4, -5.6]     17%
+light_balanced    mappo     indep         throughput_vph                         8.4          [-5.4, 22.4]     67%
+medium_balanced   mappo     indep         throughput_vph                        30.6          [12.4, 49.1]     83%
+ns_dominant       mappo     indep         throughput_vph                        44.3        [-14.3, 108.9]     83%
+rush_profile      mappo     indep         throughput_vph                       -14.6          [-41.1, 4.0]     33%
+ew_corridor_heavy mappo     indep         vehicles_unserved                     74.6          [9.8, 142.2]     17%
+heavy_balanced    mappo     indep         vehicles_unserved                    104.1         [61.6, 145.9]      0%
+light_balanced    mappo     indep         vehicles_unserved                     -2.5          [-5.7, -0.0]     67%
+medium_balanced   mappo     indep         vehicles_unserved                    -22.1          [-52.8, 9.2]     67%
+ns_dominant       mappo     indep         vehicles_unserved                    -44.6          [-91.2, 2.1]     67%
+rush_profile      mappo     indep         vehicles_unserved                     15.3         [-11.9, 43.8]     50%
+ew_corridor_heavy mappo     indep         mean_total_queue                       0.3           [-1.7, 2.4]     50%
+heavy_balanced    mappo     indep         mean_total_queue                       1.6            [0.7, 2.4]      0%
+light_balanced    mappo     indep         mean_total_queue                      -0.1           [-0.3, 0.1]     67%
+medium_balanced   mappo     indep         mean_total_queue                      -2.7          [-4.1, -1.2]    100%
+ns_dominant       mappo     indep         mean_total_queue                      -1.1          [-2.0, -0.0]     83%
+rush_profile      mappo     indep         mean_total_queue                      -0.0           [-1.4, 1.4]     67%
+ew_corridor_heavy mappo_lowlractuated      return                              1239.4       [636.2, 1898.3]    100%
+heavy_balanced    mappo_lowlractuated      return                               657.0        [15.7, 1121.7]     83%
+light_balanced    mappo_lowlractuated      return                                17.6          [-9.2, 48.7]     67%
+medium_balanced   mappo_lowlractuated      return                               770.8        [597.4, 947.6]    100%
+ns_dominant       mappo_lowlractuated      return                              1384.0       [724.7, 2162.1]    100%
+rush_profile      mappo_lowlractuated      return                               621.8        [343.7, 911.2]    100%
+ew_corridor_heavy mappo_lowlractuated      mean_travel_time_s                   -14.3         [-21.3, -8.1]    100%
+heavy_balanced    mappo_lowlractuated      mean_travel_time_s                    -9.4         [-12.9, -6.0]    100%
+light_balanced    mappo_lowlractuated      mean_travel_time_s                     0.2           [-1.6, 1.7]     33%
+medium_balanced   mappo_lowlractuated      mean_travel_time_s                   -22.1        [-25.3, -18.5]    100%
+ns_dominant       mappo_lowlractuated      mean_travel_time_s                    -8.1         [-12.4, -4.2]    100%
+rush_profile      mappo_lowlractuated      mean_travel_time_s                   -11.0         [-15.6, -6.1]    100%
+ew_corridor_heavy mappo_lowlractuated      mean_stopped_time_per_exited_s       -17.5        [-23.9, -11.5]    100%
+heavy_balanced    mappo_lowlractuated      mean_stopped_time_per_exited_s       -17.1        [-20.2, -13.9]    100%
+light_balanced    mappo_lowlractuated      mean_stopped_time_per_exited_s        -0.9           [-2.5, 0.4]     83%
+medium_balanced   mappo_lowlractuated      mean_stopped_time_per_exited_s       -22.7        [-25.5, -19.9]    100%
+ns_dominant       mappo_lowlractuated      mean_stopped_time_per_exited_s       -14.5        [-18.3, -10.9]    100%
+rush_profile      mappo_lowlractuated      mean_stopped_time_per_exited_s       -15.5        [-19.7, -11.0]    100%
+ew_corridor_heavy mappo_lowlractuated      throughput_vph                       113.6         [67.0, 160.1]    100%
+heavy_balanced    mappo_lowlractuated      throughput_vph                       -16.8         [-46.4, 11.7]     50%
+light_balanced    mappo_lowlractuated      throughput_vph                        -7.1          [-14.8, 0.8]     33%
+medium_balanced   mappo_lowlractuated      throughput_vph                        32.0          [19.4, 44.4]    100%
+ns_dominant       mappo_lowlractuated      throughput_vph                       -16.3         [-49.2, 11.2]     33%
+rush_profile      mappo_lowlractuated      throughput_vph                        -0.6         [-12.2, 16.1]     17%
+ew_corridor_heavy mappo_lowlractuated      vehicles_unserved                    -75.8       [-130.6, -16.1]     83%
+heavy_balanced    mappo_lowlractuated      vehicles_unserved                      9.3         [-24.9, 59.2]     50%
+light_balanced    mappo_lowlractuated      vehicles_unserved                     -2.8           [-8.4, 2.8]     50%
+medium_balanced   mappo_lowlractuated      vehicles_unserved                    -31.9        [-48.2, -17.9]    100%
+ns_dominant       mappo_lowlractuated      vehicles_unserved                     -8.1         [-56.4, 34.7]     50%
+rush_profile      mappo_lowlractuated      vehicles_unserved                     -8.3          [-23.3, 7.5]     67%
+ew_corridor_heavy mappo_lowlractuated      mean_total_queue                      -4.4          [-6.8, -1.6]     83%
+heavy_balanced    mappo_lowlractuated      mean_total_queue                      -4.6          [-5.4, -3.3]    100%
+light_balanced    mappo_lowlractuated      mean_total_queue                      -0.1           [-0.4, 0.1]     67%
+medium_balanced   mappo_lowlractuated      mean_total_queue                      -7.0          [-8.1, -6.0]    100%
+ns_dominant       mappo_lowlractuated      mean_total_queue                      -3.3          [-5.1, -1.8]    100%
+rush_profile      mappo_lowlractuated      mean_total_queue                      -3.4          [-4.5, -2.2]    100%
+ew_corridor_heavy mappo_lowlrfixed_time    return                              2437.8      [1888.9, 2947.6]    100%
+heavy_balanced    mappo_lowlrfixed_time    return                              2393.6      [1736.0, 2965.8]    100%
+light_balanced    mappo_lowlrfixed_time    return                               275.8        [220.0, 333.1]    100%
+medium_balanced   mappo_lowlrfixed_time    return                              1276.3       [993.4, 1645.9]    100%
+ns_dominant       mappo_lowlrfixed_time    return                              2968.5      [2757.6, 3255.0]    100%
+rush_profile      mappo_lowlrfixed_time    return                              1064.0       [924.7, 1198.4]    100%
+ew_corridor_heavy mappo_lowlrfixed_time    mean_travel_time_s                   -24.6        [-26.8, -22.0]    100%
+heavy_balanced    mappo_lowlrfixed_time    mean_travel_time_s                   -17.3         [-23.6, -9.8]    100%
+light_balanced    mappo_lowlrfixed_time    mean_travel_time_s                   -16.1        [-18.7, -13.8]    100%
+medium_balanced   mappo_lowlrfixed_time    mean_travel_time_s                   -29.9        [-36.7, -24.7]    100%
+ns_dominant       mappo_lowlrfixed_time    mean_travel_time_s                    -8.9         [-14.1, -5.2]    100%
+rush_profile      mappo_lowlrfixed_time    mean_travel_time_s                   -19.6        [-22.3, -17.4]    100%
+ew_corridor_heavy mappo_lowlrfixed_time    mean_stopped_time_per_exited_s       -25.7        [-27.8, -23.4]    100%
+heavy_balanced    mappo_lowlrfixed_time    mean_stopped_time_per_exited_s       -21.6        [-27.2, -15.2]    100%
+light_balanced    mappo_lowlrfixed_time    mean_stopped_time_per_exited_s       -15.2        [-17.4, -13.3]    100%
+medium_balanced   mappo_lowlrfixed_time    mean_stopped_time_per_exited_s       -28.0        [-34.0, -23.3]    100%
+ns_dominant       mappo_lowlrfixed_time    mean_stopped_time_per_exited_s       -12.9         [-17.8, -9.4]    100%
+rush_profile      mappo_lowlrfixed_time    mean_stopped_time_per_exited_s       -20.7        [-23.2, -18.5]    100%
+ew_corridor_heavy mappo_lowlrfixed_time    throughput_vph                       247.6        [219.0, 273.8]    100%
+heavy_balanced    mappo_lowlrfixed_time    throughput_vph                       111.0         [57.7, 162.1]    100%
+light_balanced    mappo_lowlrfixed_time    throughput_vph                        -4.3         [-29.1, 21.9]     50%
+medium_balanced   mappo_lowlrfixed_time    throughput_vph                        97.9         [78.8, 119.8]    100%
+ns_dominant       mappo_lowlrfixed_time    throughput_vph                        97.5         [59.2, 138.6]    100%
+rush_profile      mappo_lowlrfixed_time    throughput_vph                        64.2          [43.2, 83.0]    100%
+ew_corridor_heavy mappo_lowlrfixed_time    vehicles_unserved                   -123.0       [-159.2, -77.2]    100%
+heavy_balanced    mappo_lowlrfixed_time    vehicles_unserved                   -103.6       [-151.8, -54.2]    100%
+light_balanced    mappo_lowlrfixed_time    vehicles_unserved                     -1.8           [-7.2, 3.6]     50%
+medium_balanced   mappo_lowlrfixed_time    vehicles_unserved                    -64.4        [-94.9, -36.3]    100%
+ns_dominant       mappo_lowlrfixed_time    vehicles_unserved                   -124.8       [-159.8, -89.9]    100%
+rush_profile      mappo_lowlrfixed_time    vehicles_unserved                    -48.2        [-60.9, -35.0]    100%
+ew_corridor_heavy mappo_lowlrfixed_time    mean_total_queue                      -4.9          [-6.3, -3.1]    100%
+heavy_balanced    mappo_lowlrfixed_time    mean_total_queue                      -3.4          [-4.7, -1.8]    100%
+light_balanced    mappo_lowlrfixed_time    mean_total_queue                      -2.5          [-3.1, -2.0]    100%
+medium_balanced   mappo_lowlrfixed_time    mean_total_queue                      -8.1         [-10.0, -6.8]    100%
+ns_dominant       mappo_lowlrfixed_time    mean_total_queue                      -1.6          [-3.3, -0.2]     83%
+rush_profile      mappo_lowlrfixed_time    mean_total_queue                      -4.7          [-5.1, -4.3]    100%
+ew_corridor_heavy mappo_lowlrzero_shot     return                                48.1       [-542.9, 718.9]     50%
+heavy_balanced    mappo_lowlrzero_shot     return                              -346.8      [-1212.3, 545.0]     50%
+light_balanced    mappo_lowlrzero_shot     return                               -10.9          [-24.3, 4.4]     33%
+medium_balanced   mappo_lowlrzero_shot     return                              -226.2      [-364.7, -119.8]      0%
+ns_dominant       mappo_lowlrzero_shot     return                              -348.1       [-859.8, 169.0]     33%
+rush_profile      mappo_lowlrzero_shot     return                                 8.7       [-289.8, 351.3]     50%
+ew_corridor_heavy mappo_lowlrzero_shot     mean_travel_time_s                     0.5           [-6.9, 8.0]     50%
+heavy_balanced    mappo_lowlrzero_shot     mean_travel_time_s                     3.2           [-2.3, 8.7]     50%
+light_balanced    mappo_lowlrzero_shot     mean_travel_time_s                     0.4           [-0.6, 1.1]     33%
+medium_balanced   mappo_lowlrzero_shot     mean_travel_time_s                     4.3            [2.5, 6.5]      0%
+ns_dominant       mappo_lowlrzero_shot     mean_travel_time_s                     1.8           [-1.8, 5.2]     50%
+rush_profile      mappo_lowlrzero_shot     mean_travel_time_s                    -0.7           [-5.7, 5.1]     50%
+ew_corridor_heavy mappo_lowlrzero_shot     mean_stopped_time_per_exited_s        -0.1           [-6.5, 5.9]     50%
+heavy_balanced    mappo_lowlrzero_shot     mean_stopped_time_per_exited_s         3.5           [-1.8, 8.7]     50%
+light_balanced    mappo_lowlrzero_shot     mean_stopped_time_per_exited_s         0.4           [-0.4, 1.1]     33%
+medium_balanced   mappo_lowlrzero_shot     mean_stopped_time_per_exited_s         3.5            [1.9, 5.5]      0%
+ns_dominant       mappo_lowlrzero_shot     mean_stopped_time_per_exited_s         2.3           [-1.2, 5.4]     33%
+rush_profile      mappo_lowlrzero_shot     mean_stopped_time_per_exited_s        -0.1           [-4.3, 4.7]     50%
+ew_corridor_heavy mappo_lowlrzero_shot     throughput_vph                       -11.7         [-51.3, 25.6]     50%
+heavy_balanced    mappo_lowlrzero_shot     throughput_vph                       -69.1       [-112.5, -32.5]      0%
+light_balanced    mappo_lowlrzero_shot     throughput_vph                        10.0         [-11.7, 33.4]     67%
+medium_balanced   mappo_lowlrzero_shot     throughput_vph                         9.6          [-0.1, 18.9]     83%
+ns_dominant       mappo_lowlrzero_shot     throughput_vph                       -38.6         [-64.1, -5.3]     17%
+rush_profile      mappo_lowlrzero_shot     throughput_vph                       -19.0          [-46.7, 3.3]     50%
+ew_corridor_heavy mappo_lowlrzero_shot     vehicles_unserved                      8.7         [-39.2, 52.6]     33%
+heavy_balanced    mappo_lowlrzero_shot     vehicles_unserved                     40.9          [-4.3, 92.2]     33%
+light_balanced    mappo_lowlrzero_shot     vehicles_unserved                     -0.8           [-4.9, 3.3]     50%
+medium_balanced   mappo_lowlrzero_shot     vehicles_unserved                     10.8          [-5.0, 24.6]     17%
+ns_dominant       mappo_lowlrzero_shot     vehicles_unserved                     43.4          [21.5, 66.4]      0%
+rush_profile      mappo_lowlrzero_shot     vehicles_unserved                      6.7          [-8.4, 19.7]     33%
+ew_corridor_heavy mappo_lowlrzero_shot     mean_total_queue                       0.1           [-2.6, 2.8]     50%
+heavy_balanced    mappo_lowlrzero_shot     mean_total_queue                       1.1           [-0.2, 2.4]     33%
+light_balanced    mappo_lowlrzero_shot     mean_total_queue                       0.1           [-0.0, 0.2]     33%
+medium_balanced   mappo_lowlrzero_shot     mean_total_queue                       1.4            [0.8, 2.0]      0%
+ns_dominant       mappo_lowlrzero_shot     mean_total_queue                       1.1            [0.4, 1.7]      0%
+rush_profile      mappo_lowlrzero_shot     mean_total_queue                      -0.2           [-1.5, 1.2]     67%
+ew_corridor_heavy mappo_lowlrindep         return                              1133.8       [475.2, 2110.9]    100%
+heavy_balanced    mappo_lowlrindep         return                              2796.8      [1858.8, 3690.9]    100%
+light_balanced    mappo_lowlrindep         return                                58.2          [43.2, 74.2]    100%
+medium_balanced   mappo_lowlrindep         return                              1247.9       [635.6, 1880.7]    100%
+ns_dominant       mappo_lowlrindep         return                              2089.9      [1690.9, 2510.2]    100%
+rush_profile      mappo_lowlrindep         return                              1150.5       [876.8, 1466.1]    100%
+ew_corridor_heavy mappo_lowlrindep         mean_travel_time_s                    -7.7         [-12.0, -3.9]    100%
+heavy_balanced    mappo_lowlrindep         mean_travel_time_s                    -5.7          [-14.2, 3.7]     67%
+light_balanced    mappo_lowlrindep         mean_travel_time_s                    -2.8          [-4.5, -1.3]     83%
+medium_balanced   mappo_lowlrindep         mean_travel_time_s                   -15.2         [-24.9, -7.5]    100%
+ns_dominant       mappo_lowlrindep         mean_travel_time_s                    -1.7           [-6.9, 3.8]     67%
+rush_profile      mappo_lowlrindep         mean_travel_time_s                    -8.6         [-14.4, -2.5]     83%
+ew_corridor_heavy mappo_lowlrindep         mean_stopped_time_per_exited_s        -6.7         [-11.3, -2.8]    100%
+heavy_balanced    mappo_lowlrindep         mean_stopped_time_per_exited_s        -7.3          [-15.4, 1.6]     67%
+light_balanced    mappo_lowlrindep         mean_stopped_time_per_exited_s        -2.5          [-3.9, -1.2]     83%
+medium_balanced   mappo_lowlrindep         mean_stopped_time_per_exited_s       -13.9         [-22.9, -6.8]    100%
+ns_dominant       mappo_lowlrindep         mean_stopped_time_per_exited_s        -3.6           [-8.5, 1.7]     67%
+rush_profile      mappo_lowlrindep         mean_stopped_time_per_exited_s        -9.1         [-14.5, -3.4]     83%
+ew_corridor_heavy mappo_lowlrindep         throughput_vph                       122.8         [41.0, 228.7]    100%
+heavy_balanced    mappo_lowlrindep         throughput_vph                       198.7        [142.1, 253.8]    100%
+light_balanced    mappo_lowlrindep         throughput_vph                        -4.7          [-15.9, 7.6]     33%
+medium_balanced   mappo_lowlrindep         throughput_vph                       106.2         [64.4, 153.8]    100%
+ns_dominant       mappo_lowlrindep         throughput_vph                       169.3        [140.0, 200.3]    100%
+rush_profile      mappo_lowlrindep         throughput_vph                       105.8         [67.3, 149.6]    100%
+ew_corridor_heavy mappo_lowlrindep         vehicles_unserved                    -90.5       [-171.6, -30.7]    100%
+heavy_balanced    mappo_lowlrindep         vehicles_unserved                   -169.6      [-226.3, -110.8]    100%
+light_balanced    mappo_lowlrindep         vehicles_unserved                     -4.3          [-6.5, -2.2]    100%
+medium_balanced   mappo_lowlrindep         vehicles_unserved                    -91.1       [-133.0, -49.8]    100%
+ns_dominant       mappo_lowlrindep         vehicles_unserved                   -150.7      [-187.2, -116.8]    100%
+rush_profile      mappo_lowlrindep         vehicles_unserved                   -107.7       [-133.4, -84.9]    100%
+ew_corridor_heavy mappo_lowlrindep         mean_total_queue                      -3.5          [-5.9, -1.5]    100%
+heavy_balanced    mappo_lowlrindep         mean_total_queue                      -2.4          [-4.2, -0.7]     67%
+light_balanced    mappo_lowlrindep         mean_total_queue                      -0.5          [-0.7, -0.4]    100%
+medium_balanced   mappo_lowlrindep         mean_total_queue                      -4.8          [-7.1, -2.6]    100%
+ns_dominant       mappo_lowlrindep         mean_total_queue                      -3.5          [-4.8, -2.5]    100%
+rush_profile      mappo_lowlrindep         mean_total_queue                      -4.0          [-4.6, -3.4]    100%
+ew_corridor_heavy mappo_lowlrmappo         return                              2226.8       [974.9, 3467.2]     83%
+heavy_balanced    mappo_lowlrmappo         return                              4150.6      [3274.1, 5059.6]    100%
+light_balanced    mappo_lowlrmappo         return                                44.6          [36.6, 53.3]    100%
+medium_balanced   mappo_lowlrmappo         return                               654.3        [22.9, 1540.4]     83%
+ns_dominant       mappo_lowlrmappo         return                               975.2       [331.3, 1668.9]     83%
+rush_profile      mappo_lowlrmappo         return                              1203.8       [690.2, 1827.0]    100%
+ew_corridor_heavy mappo_lowlrmappo         mean_travel_time_s                     4.7          [-2.0, 11.1]     33%
+heavy_balanced    mappo_lowlrmappo         mean_travel_time_s                    11.1           [4.1, 18.3]     17%
+light_balanced    mappo_lowlrmappo         mean_travel_time_s                    -2.5          [-3.2, -1.9]    100%
+medium_balanced   mappo_lowlrmappo         mean_travel_time_s                     1.8           [-2.6, 7.8]     67%
+ns_dominant       mappo_lowlrmappo         mean_travel_time_s                     3.5           [-1.0, 8.8]     50%
+rush_profile      mappo_lowlrmappo         mean_travel_time_s                     3.3           [-1.9, 8.3]     33%
+ew_corridor_heavy mappo_lowlrmappo         mean_stopped_time_per_exited_s         3.1           [-3.0, 8.8]     33%
+heavy_balanced    mappo_lowlrmappo         mean_stopped_time_per_exited_s         7.5           [1.1, 14.3]     17%
+light_balanced    mappo_lowlrmappo         mean_stopped_time_per_exited_s        -2.1          [-2.7, -1.6]    100%
+medium_balanced   mappo_lowlrmappo         mean_stopped_time_per_exited_s         1.5           [-2.0, 6.4]     67%
+ns_dominant       mappo_lowlrmappo         mean_stopped_time_per_exited_s         2.0           [-1.8, 6.6]     50%
+rush_profile      mappo_lowlrmappo         mean_stopped_time_per_exited_s         1.8           [-2.8, 6.1]     33%
+ew_corridor_heavy mappo_lowlrmappo         throughput_vph                       238.9        [151.5, 324.0]    100%
+heavy_balanced    mappo_lowlrmappo         throughput_vph                       265.1        [210.5, 323.2]    100%
+light_balanced    mappo_lowlrmappo         throughput_vph                       -13.2         [-21.6, -4.8]     17%
+medium_balanced   mappo_lowlrmappo         throughput_vph                        75.6         [34.8, 134.3]    100%
+ns_dominant       mappo_lowlrmappo         throughput_vph                       125.0         [66.2, 178.3]    100%
+rush_profile      mappo_lowlrmappo         throughput_vph                       120.4         [89.0, 164.4]    100%
+ew_corridor_heavy mappo_lowlrmappo         vehicles_unserved                   -165.1       [-237.1, -91.8]    100%
+heavy_balanced    mappo_lowlrmappo         vehicles_unserved                   -273.6      [-333.4, -215.8]    100%
+light_balanced    mappo_lowlrmappo         vehicles_unserved                     -1.8           [-4.1, 0.1]     67%
+medium_balanced   mappo_lowlrmappo         vehicles_unserved                    -69.1       [-125.3, -32.1]    100%
+ns_dominant       mappo_lowlrmappo         vehicles_unserved                   -106.1       [-156.6, -57.1]    100%
+rush_profile      mappo_lowlrmappo         vehicles_unserved                   -123.0       [-165.4, -92.2]    100%
+ew_corridor_heavy mappo_lowlrmappo         mean_total_queue                      -3.8          [-6.7, -1.0]     83%
+heavy_balanced    mappo_lowlrmappo         mean_total_queue                      -4.0          [-5.3, -2.7]    100%
+light_balanced    mappo_lowlrmappo         mean_total_queue                      -0.4          [-0.5, -0.3]    100%
+medium_balanced   mappo_lowlrmappo         mean_total_queue                      -2.1          [-4.2, -0.0]     83%
+ns_dominant       mappo_lowlrmappo         mean_total_queue                      -2.4          [-3.9, -1.4]    100%
+rush_profile      mappo_lowlrmappo         mean_total_queue                      -4.0          [-6.0, -2.1]    100%

@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "name": "pulse_surge",
-  "description": "Held-out (Phase 10). Moderate demand with a sudden 5-minute surge to 2.5x; the training set only has a smooth ramp.",
+  "description": "Held-out (Phase 10). Moderate demand with a sudden 5-minute surge to about 2.7x; the training set only has a smooth ramp.",
   "duration_s": 1800,
   "demand": {
     "approaches": {

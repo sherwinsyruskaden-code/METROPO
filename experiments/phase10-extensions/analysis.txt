@@ -1,0 +1,198 @@
+##### eval_heldout: 288 episodes, seeds [1000, 1001, 1002, 1003, 1004, 1005], collisions 0
+
+return                             fixed_time     actuated    zero_shot        indep        mappo  mappo_lowlr
+pulse_surge                           -1617.1      -1409.5       -873.4      -1689.4      -1702.9       -845.9
+ns_corridor_heavy                     -7244.2      -5044.6      -3123.9      -5342.6      -6842.4      -4124.3
+left_turn_heavy                       -8658.6      -6925.3      -6116.0      -9382.5      -9345.2      -6410.3
+east_lopsided                         -3395.4      -1622.2      -1758.4      -1044.8      -3077.1      -1368.9
+
+mean_travel_time_s                 fixed_time     actuated    zero_shot        indep        mappo  mappo_lowlr
+pulse_surge                              75.9         67.0         53.4         68.9         49.5         51.7
+ns_corridor_heavy                        79.1         74.8         69.3         75.6         68.1         78.7
+left_turn_heavy                         137.0        122.5        112.2        120.0         89.0        114.1
+east_lopsided                            72.1         54.1         58.5         47.0         49.3         54.2
+
+mean_stopped_time_per_exited_s     fixed_time     actuated    zero_shot        indep        mappo  mappo_lowlr
+pulse_surge                              48.9         42.6         26.5         40.9         23.7         24.9
+ns_corridor_heavy                        48.0         47.2         32.8         40.5         34.1         41.6
+left_turn_heavy                         104.0         93.9         75.3         85.4         57.5         77.7
+east_lopsided                            45.9         30.2         29.9         20.4         23.4         26.5
+
+throughput_vph                     fixed_time     actuated    zero_shot        indep        mappo  mappo_lowlr
+pulse_surge                             839.3        882.4        865.4        821.2        787.0        900.6
+ns_corridor_heavy                      1357.9       1428.9       1497.4       1303.2       1209.3       1425.3
+left_turn_heavy                         764.2        912.1        926.6        656.8        676.0        890.4
+east_lopsided                           753.6        894.1        877.1        929.3        743.6        900.7
+
+vehicles_unserved                  fixed_time     actuated    zero_shot        indep        mappo  mappo_lowlr
+pulse_surge                              45.2         30.5         22.2         73.2        108.1         21.2
+ns_corridor_heavy                       396.5        277.3        210.3        404.2        533.1        293.8
+left_turn_heavy                         506.7        396.7        378.5        624.1        617.5        413.7
+east_lopsided                           191.2         99.7        106.7         66.6        205.4         83.6
+
+mean_total_queue                   fixed_time     actuated    zero_shot        indep        mappo  mappo_lowlr
+pulse_surge                              12.7         11.2          7.3         11.8         10.5          7.2
+ns_corridor_heavy                        20.6         20.6         17.9         22.1         24.8         21.1
+left_turn_heavy                          26.0         27.4         22.9         29.6         28.5         24.1
+east_lopsided                            11.0          8.5          9.7          6.5         10.3          8.2
+
+max_total_queue                    fixed_time     actuated    zero_shot        indep        mappo  mappo_lowlr
+pulse_surge                              33.4         38.0         30.1         35.1         32.4         29.2
+ns_corridor_heavy                        38.6         39.3         38.6         43.7         46.1         42.9
+left_turn_heavy                          42.4         44.9         41.0         48.9         46.3         44.0
+east_lopsided                            23.3         22.6         24.1         19.4         23.9         20.9
+
+blocked_exit_s                     fixed_time     actuated    zero_shot        indep        mappo  mappo_lowlr
+pulse_surge                             122.2        233.4        157.0        857.7        416.0         66.6
+ns_corridor_heavy                        80.4          0.0        216.8       1332.0       1401.9        812.1
+left_turn_heavy                        1378.0       1400.0       1519.4       3304.6       2553.3       1735.9
+east_lopsided                           432.7        199.5        206.2         88.2        339.9        182.3
+
+paired difference in return: mean [95% CI], * = excludes 0
+zero_shot - actuated                  536 [98,866]*        1921 [1111,2700]*          809 [510,1105]*         -136 [-448,160] 
+zero_shot - fixed_time               744 [481,943]*        4120 [3447,4859]*        2543 [2049,2962]*        1637 [1019,2223]*
+mappo_lowlr - mappo                 857 [662,1047]*        2718 [1953,3417]*        2935 [2570,3500]*        1708 [1245,2195]*
+mappo_lowlr - zero_shot              28 [-145,236]       -1000 [-1696,-180]*         -294 [-682,200]             390 [39,770]*
+mappo_lowlr - actuated               564 [299,811]*          920 [388,1396]*           515 [120,900]*            253 [56,437]*
+mappo - zero_shot                -829 [-1039,-602]*     -3718 [-4759,-2834]*     -3229 [-3946,-2508]*      -1319 [-2074,-579]*
+indep - zero_shot                -816 [-1200,-437]*     -2219 [-3056,-1271]*     -3267 [-4117,-2371]*          714 [380,1012]*
+mappo - indep                       -13 [-264,239]       -1500 [-2346,-517]*           37 [-628,659]      -2032 [-2497,-1534]*
+
+paired difference in throughput_vph: mean [95% CI], * = excludes 0
+zero_shot - actuated                  -17 [-59,31]              69 [33,104]*               14 [5,23]*            -17 [-42,-0]*
+zero_shot - fixed_time                  26 [-1,58]             140 [99,175]*           162 [130,201]*            124 [92,161]*
+mappo_lowlr - mappo                  114 [100,125]*           216 [158,275]*           214 [178,265]*           157 [127,181]*
+mappo_lowlr - zero_shot                  35 [6,62]*          -72 [-110,-36]*           -36 [-52,-19]*              24 [-1,45] 
+mappo_lowlr - actuated                 18 [-10,46]              -4 [-47,38]             -22 [-40,-3]*              7 [-17,30] 
+mappo - zero_shot                   -78 [-114,-51]*        -288 [-336,-247]*        -251 [-305,-202]*         -134 [-168,-94]*
+indep - zero_shot                    -44 [-70,-15]*        -194 [-241,-156]*        -270 [-304,-228]*              52 [25,78]*
+mappo - indep                         -34 [-63,-3]*          -94 [-134,-41]*             19 [-41,74]         -186 [-207,-166]*
+
+paired difference in vehicles_unserved: mean [95% CI], * = excludes 0
+zero_shot - actuated                   -8 [-11,-5]*          -67 [-118,-16]*             -18 [-44,6]                7 [-7,21] 
+zero_shot - fixed_time               -23 [-28,-19]*        -186 [-215,-142]*        -128 [-151,-104]*           -84 [-98,-71]*
+mappo_lowlr - mappo                 -87 [-101,-71]*        -239 [-291,-176]*        -204 [-234,-176]*        -122 [-142,-102]*
+mappo_lowlr - zero_shot                  -1 [-4,3]              83 [36,126]*               35 [2,67]*           -23 [-30,-18]*
+mappo_lowlr - actuated                 -9 [-12,-6]*             16 [-19,53]               17 [-5,44]             -16 [-27,-4]*
+mappo - zero_shot                      86 [68,101]*           323 [265,388]*           239 [184,291]*             99 [80,119]*
+indep - zero_shot                       51 [29,78]*           194 [148,239]*           246 [200,290]*           -40 [-51,-29]*
+mappo - indep                            35 [8,63]*            129 [63,187]*             -7 [-53,43]            139 [119,158]*
+
+return per training run (between-run spread)
+indep_s1                           -1258        -5857        -8119         -765
+indep_s2                           -2706        -6627       -10007         -932
+indep_s3                           -1104        -3544       -10022        -1437
+mappo_s1                            -783        -5582        -7479        -1401
+mappo_s2                            -914        -5943        -8324        -1248
+mappo_s3                           -3412        -9003       -12233        -6582
+mappo_lowlr_s1                            -797        -4251        -5365        -1470
+mappo_lowlr_s2                            -815        -4494        -6761        -1410
+mappo_lowlr_s3                            -926        -3628        -7105        -1227
+
+##### eval_trained: 432 episodes, seeds [1000, 1001, 1002, 1003, 1004, 1005], collisions 0
+
+return                             fixed_time     actuated    zero_shot        indep        mappo  mappo_lowlr
+light_balanced                         -527.6       -269.3       -240.8       -309.9       -296.3       -251.7
+medium_balanced                       -2389.4      -1883.8       -886.9      -2361.0      -1767.3      -1113.0
+heavy_balanced                        -8942.8      -7206.3      -6202.4      -9346.1     -10699.9      -6549.3
+ns_dominant                           -6355.8      -4771.3      -3039.2      -5477.2      -4362.5      -3387.3
+rush_profile                          -2642.8      -2200.6      -1587.5      -2729.4      -2782.6      -1578.8
+ew_corridor_heavy                     -4671.4      -3472.9      -2281.6      -3367.4      -4460.3      -2233.5
+
+mean_travel_time_s                 fixed_time     actuated    zero_shot        indep        mappo  mappo_lowlr
+light_balanced                           49.4         33.1         32.9         36.1         35.8         33.3
+medium_balanced                          81.2         73.3         46.9         66.4         49.5         51.2
+heavy_balanced                          111.1        103.2         90.6         99.6         82.7         93.9
+ns_dominant                              84.3         83.6         73.7         77.1         71.9         75.5
+rush_profile                             87.0         78.4         68.0         75.9         64.1         67.4
+ew_corridor_heavy                        86.9         76.7         61.8         70.1         57.6         62.4
+
+mean_stopped_time_per_exited_s     fixed_time     actuated    zero_shot        indep        mappo  mappo_lowlr
+light_balanced                           27.8         13.5         12.2         15.1         14.7         12.6
+medium_balanced                          53.0         47.7         21.5         39.0         23.6         25.0
+heavy_balanced                           78.7         74.2         53.6         64.4         49.5         57.1
+ns_dominant                              54.4         55.9         39.2         45.1         39.4         41.5
+rush_profile                             57.7         52.5         37.2         46.2         35.2         37.1
+ew_corridor_heavy                        57.8         49.6         32.3         38.8         29.0         32.1
+
+throughput_vph                     fixed_time     actuated    zero_shot        indep        mappo  mappo_lowlr
+light_balanced                          576.6        579.3        562.2        577.0        585.4        572.3
+medium_balanced                        1029.4       1095.3       1117.8       1021.1       1051.7       1127.3
+heavy_balanced                         1196.0       1323.8       1376.1       1108.3       1041.9       1307.0
+ns_dominant                            1189.3       1303.1       1325.4       1117.6       1161.8       1286.9
+rush_profile                            877.0        941.8        960.2        835.4        820.8        941.2
+ew_corridor_heavy                      1045.7       1179.7       1305.0       1170.4       1054.4       1293.3
+
+vehicles_unserved                  fixed_time     actuated    zero_shot        indep        mappo  mappo_lowlr
+light_balanced                           20.5         21.5         19.5         23.1         20.6         18.7
+medium_balanced                         135.8        103.3         60.7        162.6        140.5         71.4
+heavy_balanced                          542.0        429.2        397.5        608.0        712.1        438.4
+ns_dominant                             374.2        257.5        206.0        400.1        355.5        249.4
+rush_profile                             84.5         44.7         29.7        144.0        159.3         36.3
+ew_corridor_heavy                       271.2        224.0        139.5        238.7        313.2        148.2
+
+mean_total_queue                   fixed_time     actuated    zero_shot        indep        mappo  mappo_lowlr
+light_balanced                            4.9          2.5          2.3          2.9          2.8          2.4
+medium_balanced                          17.4         16.3          8.0         14.1         11.4          9.3
+heavy_balanced                           30.0         31.2         25.5         29.0         30.6         26.6
+ns_dominant                              20.6         22.3         17.9         22.5         21.4         19.0
+rush_profile                             16.0         14.7         11.4         15.2         15.2         11.3
+ew_corridor_heavy                        19.1         18.5         14.1         17.6         17.9         14.1
+
+max_total_queue                    fixed_time     actuated    zero_shot        indep        mappo  mappo_lowlr
+light_balanced                           12.7         11.4          8.7         10.1          9.7          8.7
+medium_balanced                          34.5         33.0         20.4         31.7         27.6         23.1
+heavy_balanced                           51.4         51.6         47.3         50.4         49.7         48.7
+ns_dominant                              39.1         40.9         38.7         44.5         44.9         40.9
+rush_profile                             38.0         44.3         37.4         40.7         39.8         36.9
+ew_corridor_heavy                        38.6         41.4         31.2         39.9         37.2         33.8
+
+blocked_exit_s                     fixed_time     actuated    zero_shot        indep        mappo  mappo_lowlr
+light_balanced                            0.0          0.0          0.0          5.6          0.0          0.0
+medium_balanced                         355.0        104.7         79.0       1004.0        299.8        146.1
+heavy_balanced                         1614.6       1257.6        993.9       2239.7       1985.4       1357.5
+ns_dominant                             350.6        163.1        733.8       1833.2       1324.3        964.0
+rush_profile                            305.0        480.7        394.2       1110.9        884.7        394.7
+ew_corridor_heavy                      1192.6       1397.7        408.5       1376.5       1082.7        589.4
+
+paired difference in return: mean [95% CI], * = excludes 0
+zero_shot - actuated                    29 [-8,68]           997 [847,1153]*           1004 [9,2079]*        1732 [1033,2579]*           613 [369,886]*         1191 [807,1575]*
+zero_shot - fixed_time               287 [231,335]*        1502 [1182,1870]*        2740 [1492,3681]*        3317 [2748,3916]*         1055 [775,1287]*        2390 [1789,2944]*
+mappo_lowlr - mappo                     45 [37,53]*           654 [23,1540]*        4151 [3274,5060]*          975 [331,1669]*         1204 [690,1827]*         2227 [975,3467]*
+mappo_lowlr - zero_shot                -11 [-24,4]         -226 [-365,-120]*        -347 [-1212,545]          -348 [-860,169]             9 [-290,351]            48 [-543,719] 
+mappo_lowlr - actuated                  18 [-9,49]            771 [597,948]*           657 [16,1122]*         1384 [725,2162]*           622 [344,911]*         1239 [636,1898]*
+mappo - zero_shot                    -56 [-69,-43]*       -880 [-1708,-338]*     -4497 [-5028,-3991]*      -1323 [-2117,-664]*      -1195 [-1803,-759]*     -2179 [-3250,-1079]*
+indep - zero_shot                    -69 [-95,-48]*      -1474 [-2076,-927]*     -3144 [-4073,-2326]*     -2438 [-3005,-1869]*      -1142 [-1463,-777]*      -1086 [-2041,-271]*
+mappo - indep                           14 [-3,32]             594 [6,1115]*      -1354 [-1995,-656]*         1115 [526,1674]*          -53 [-400,270]       -1093 [-2043,-143]*
+
+paired difference in throughput_vph: mean [95% CI], * = excludes 0
+zero_shot - actuated                   -17 [-39,4]               22 [10,36]*               52 [9,92]*             22 [-27,71]                18 [0,39]*           125 [101,144]*
+zero_shot - fixed_time                 -14 [-33,7]              88 [73,109]*           180 [102,248]*            136 [81,196]*             83 [49,120]*           259 [235,280]*
+mappo_lowlr - mappo                   -13 [-22,-5]*             76 [35,134]*           265 [210,323]*            125 [66,178]*            120 [89,164]*           239 [152,324]*
+mappo_lowlr - zero_shot                10 [-12,33]               10 [-0,19]           -69 [-113,-33]*            -39 [-64,-5]*             -19 [-47,3]             -12 [-51,26] 
+mappo_lowlr - actuated                  -7 [-15,1]               32 [19,44]*            -17 [-46,12]             -16 [-49,11]              -1 [-12,16]             114 [67,160]*
+mappo - zero_shot                       23 [-1,48]           -66 [-118,-26]*        -334 [-364,-299]*         -164 [-225,-95]*        -139 [-178,-104]*        -251 [-308,-193]*
+indep - zero_shot                       15 [-1,30]           -97 [-139,-55]*        -268 [-330,-211]*        -208 [-236,-183]*         -125 [-155,-99]*         -135 [-227,-62]*
+mappo - indep                            8 [-5,22]               31 [12,49]*           -66 [-120,-6]*            44 [-14,109]              -15 [-41,4]          -116 [-211,-29]*
+
+paired difference in vehicles_unserved: mean [95% CI], * = excludes 0
+zero_shot - actuated                     -2 [-8,4]            -43 [-65,-21]*            -32 [-98,26]            -52 [-88,-18]*            -15 [-29,-2]*          -84 [-113,-54]*
+zero_shot - fixed_time                   -1 [-8,5]           -75 [-108,-41]*         -144 [-218,-74]*        -168 [-214,-135]*           -55 [-72,-38]*        -132 [-160,-102]*
+mappo_lowlr - mappo                      -2 [-4,0]           -69 [-125,-32]*        -274 [-333,-216]*         -106 [-157,-57]*         -123 [-165,-92]*         -165 [-237,-92]*
+mappo_lowlr - zero_shot                  -1 [-5,3]               11 [-5,25]               41 [-4,92]               43 [22,66]*               7 [-8,20]               9 [-39,53] 
+mappo_lowlr - actuated                   -3 [-8,3]            -32 [-48,-18]*              9 [-25,59]              -8 [-56,35]               -8 [-23,8]           -76 [-131,-16]*
+mappo - zero_shot                         1 [-2,5]              80 [39,135]*           315 [277,354]*           150 [110,187]*           130 [107,164]*           174 [129,217]*
+indep - zero_shot                         4 [-1,8]             102 [59,145]*           210 [155,279]*           194 [166,220]*            114 [80,141]*             99 [28,186]*
+mappo - indep                           -2 [-6,-0]*             -22 [-53,9]             104 [62,146]*             -45 [-91,2]              15 [-12,44]              75 [10,142]*
+
+return per training run (between-run spread)
+indep_s1                            -277        -1727        -8642        -4934        -1894        -1865
+indep_s2                            -358        -4187       -11522        -8036        -4172        -3655
+indep_s3                            -294        -1170        -7874        -3461        -2122        -4583
+mappo_s1                            -275        -1043        -7693        -5025        -1729        -2240
+mappo_s2                            -261         -930        -9164        -3627        -1975        -2112
+mappo_s3                            -352        -3329       -15242        -4436        -4643        -9029
+mappo_lowlr_s1                            -248         -969        -6298        -4138        -1714        -1690
+mappo_lowlr_s2                            -254        -1255        -7597        -3710        -1618        -2255
+mappo_lowlr_s3                            -253        -1115        -5752        -2313        -1405        -2756
+

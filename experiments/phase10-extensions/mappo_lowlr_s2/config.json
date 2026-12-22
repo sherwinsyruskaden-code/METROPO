@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "description": "Phase 10 ablation: MAPPO as mappo_corridor_spill.json but with a 3x lower actor learning rate (1e-4), to test whether gentler fine-tuning keeps or improves on the warm start.",
+  "seed": 2,
+  "env_config": "corridor3_spill",
+  "init_checkpoint": "experiments/phase6-ppo/run4/last.pt",
+  "train_scenarios": [
+    "light_balanced",
+    "medium_balanced",
+    "heavy_balanced",
+    "ns_dominant",
+    "rush_profile",
+    "ew_corridor_heavy"
+  ],
+  "updates": 100,
+  "episodes_per_update": 2,
+  "hidden_sizes": [
+    64,
+    64
+  ],
+  "learning_rate": 0.0001,
+  "reward_scale": 0.1,
+  "gamma": 0.99,
+  "gae_lambda": 0.95,
+  "clip_ratio": 0.2,
+  "entropy_coef": 0.01,
+  "value_coef": 0.5,
+  "max_grad_norm": 0.5,
+  "epochs": 8,
+  "minibatch_size": 180,
+  "torch_threads": 2,
+  "critic_learning_rate": 0.001,
+  "critic_hidden": [
+    128,
+    128
+  ],
+  "critic_warmup_updates": 5,
+  "team_reward_weight": 0.5
+}
