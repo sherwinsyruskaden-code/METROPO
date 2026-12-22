@@ -1,6 +1,6 @@
 # ADR-0007: Godot Mobile renderer as the rendering baseline
 
-- Status: Accepted (revisable)
+- Status: Superseded by [ADR-0017](0017-forward-plus-procedural-visuals.md)
 - Date: 2026-12-19
 
 ## Context

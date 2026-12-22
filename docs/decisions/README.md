@@ -19,5 +19,9 @@ Decisions are revisable. To change one, add a new ADR that supersedes it; do not
 | [0013](0013-linked-corridor-for-multi-agent.md) | Multi-intersection = linked corridor of single-intersection sims |
 | [0014](0014-spillback-and-mappo-design.md) | Optional spill-back coupling; MAPPO with a centralised critic |
 | [0015](0015-phase10-extensions.md) | Phase 10: gentler fine-tuning ablation and held-out demand test |
+| [0016](0016-connected-city-networks.md) | Connected city networks in one engine |
+| [0017](0017-forward-plus-procedural-visuals.md) | Forward+ renderer, procedural visuals (supersedes 0007) |
+| [0018](0018-app-shell-and-camera.md) | Startup screen, application shell, free camera |
+| [0019](0019-four-agent-training.md) | Four agents on the connected grid, parallel rollouts |
 
 Template sections: Context, Decision, Alternatives considered, Advantages, Disadvantages, Consequences.
