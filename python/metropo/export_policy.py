@@ -1,6 +1,10 @@
 """Export a trained actor network to JSON so Godot can run it (inference only).
 
     python -m metropo.export_policy --checkpoint <last.pt> --out <policy.json>
+    python -m metropo.export_policy --run <run folder> --out-dir <policy set folder>
+
+The second form exports every agent of a multi-agent run (`last_<junction>.pt`) to
+`<junction>.json`, the layout the application reads (configs/app/app.json).
 
 Format (schema_version 1): obs_size, n_actions, action_mode, phase_cycle and the layers
 (weights `w[out][in]`, biases `b[out]`) of the tanh MLP. Policies are model checkpoints and
@@ -57,15 +61,42 @@ def default_phase_cycle() -> list[str]:
 
 def main() -> None:
     p = argparse.ArgumentParser()
-    p.add_argument("--checkpoint", type=Path, required=True)
-    p.add_argument("--out", type=Path, required=True)
+    source = p.add_mutually_exclusive_group(required=True)
+    source.add_argument("--checkpoint", type=Path)
+    source.add_argument("--run", type=Path)
+    p.add_argument("--out", type=Path)
+    p.add_argument("--out-dir", type=Path)
     a = p.parse_args()
+    if a.run is not None:
+        if a.out_dir is None:
+            p.error("--run needs --out-dir")
+        for path in export_run(a.run, a.out_dir):
+            print(f"wrote {path}")
+        return
+    if a.out is None:
+        p.error("--checkpoint needs --out")
+    _export_file(a.checkpoint, a.out)
+    print(f"wrote {a.out} ({a.out.stat().st_size} bytes)")
+
+
+def _export_file(checkpoint: Path, out: Path) -> None:
     from metropo.train import load_checkpoint
 
-    net = load_checkpoint(a.checkpoint)
-    a.out.parent.mkdir(parents=True, exist_ok=True)
-    a.out.write_text(json.dumps(export_actor(net, default_phase_cycle())))
-    print(f"wrote {a.out} ({a.out.stat().st_size} bytes)")
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(json.dumps(export_actor(load_checkpoint(checkpoint), default_phase_cycle())))
+
+
+def export_run(run: Path, out_dir: Path) -> list[Path]:
+    """Export each agent of a multi-agent run; returns the files written."""
+    checkpoints = sorted(run.glob("last_*.pt"))
+    if not checkpoints:
+        raise FileNotFoundError(f"no last_<junction>.pt in {run}")
+    written = []
+    for c in checkpoints:
+        out = out_dir / f"{c.stem.removeprefix('last_')}.json"
+        _export_file(c, out)
+        written.append(out)
+    return written
 
 
 if __name__ == "__main__":

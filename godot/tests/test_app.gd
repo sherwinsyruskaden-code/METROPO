@@ -90,6 +90,28 @@ func _test_session() -> void:
 	var s: SessionConfig = SessionConfig.create(missing)
 	s.controller = "ippo"
 	_check(s.problems().size() == 1 and s.problems()[0].contains("COMMAND"), "missing policy files name the command that creates them")
+	# Four different policy files must give four agents that act on their own weights.
+	var fixture: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://tests/fixtures/policy_tiny.json"))
+	var files: Array[String] = []
+	for i: int in 4:
+		var bias: Array = (fixture["layers"] as Array).back()["b"]
+		for k: int in bias.size():
+			bias[k] = 100.0 if k == i else 0.0      # agent i always chooses action i
+		files.append("user://test_policy_%d.json" % i)
+		var f := FileAccess.open(files[i], FileAccess.WRITE)
+		f.store_string(JSON.stringify(fixture))
+		f.close()
+	var grid: CityNetwork = CityNetwork.load_id("grid2x2")
+	var agent_errors: Array[String] = []
+	var agents: Array[SignalController] = CityControllers.learned(files, grid, agent_errors)
+	_check(agent_errors.is_empty() and agents.size() == 4, "one agent per junction from four policy files %s" % [agent_errors])
+	var r4: CityRunner = _runner(_session("grid2x2", "actuated", "medium"))
+	r4.controllers = agents
+	for i: int in 1200:
+		r4.step()
+	_check(agents[0].switches == 1 and agents[1].switches > 3 and agents[3].switches > 3, "each agent follows its own policy (switches %s)" % [agents.map(func(c: SignalController) -> int: return c.switches)])
+	for f: String in files:
+		DirAccess.remove_absolute(f)
 	var errors: Array[String] = []
 	var parsed: SessionConfig = SessionConfig.create(_app)
 	_check(parsed.apply_arguments(PackedStringArray(["--network=corridor3", "--controller=fixed_time", "--density=heavy", "--seed=9"]), errors)

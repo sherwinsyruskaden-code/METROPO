@@ -120,7 +120,7 @@ func preset_transform(preset: int, junction_index: int) -> Transform3D:
 		Mode.INTERSECTION:
 			return _looking_at(at + Vector3(13.5, 14.0, 35.0), at + Vector3(-1.5, 0.0, 0.5))
 		Mode.STREET:
-			return _looking_at(at + Vector3(8.7, 1.75, 20.5), at + Vector3(-2.5, 2.3, -4.0))
+			return _looking_at(at + Vector3(8.9, 1.75, 15.0), at + Vector3(-3.5, 2.0, -6.0))
 		Mode.TOP:
 			return Transform3D(Basis(Vector3.RIGHT, -PI * 0.5), at + Vector3(0, 78, 0))
 	# overview: frame the junctions, not the long entry roads

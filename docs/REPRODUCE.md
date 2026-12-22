@@ -13,7 +13,13 @@ $env:METROPO_GODOT = "C:\path\to\Godot_v4.8-stable_win64_console.exe"
 ```
 
 ## Look at it (graphical)
-Open `godot/` in Godot 4.8 and press F5 (or run the non-console exe with `--path godot`). Keys: `1 2 3` views, `Tab` next view, `O` lane overlay, `C` signal controller (manual, fixed-time, actuated, ppo), `P` next phase (manual mode), `Space` pause, `[` `]` simulation speed, `Esc` quit. `ppo` needs an exported policy (below); without one the key skips it with a warning.
+Open `godot/` in Godot 4.8 and press F5 (or run the non-console exe with `--path godot`). The startup screen asks for network, signal controller, traffic and seed. The `Keys` button lists all controls. To skip the startup screen:
+```powershell
+& $env:METROPO_GODOT --path godot -- --network=grid2x2 --controller=actuated --density=heavy --seed=1
+```
+`--controller`: `manual`, `fixed_time`, `actuated`, `ippo`, `mappo`; `--density`: `light`, `medium`, `heavy`, `rush_hour`, or `--rates=N,E,S,W` (vehicles per hour); `--time`: 0 day, 1 sunset, 2 night. The learned controllers need exported policies; the startup screen shows the exact command when they are missing.
+
+The Phase 1-10 scene is still there: `& $env:METROPO_GODOT --path godot res://scenes/main/main.tscn` (keys `1 2 3`, `Tab`, `O`, `C`, `P`, `Space`, `[`, `]`).
 
 ## Run all tests
 ```powershell
