@@ -2,6 +2,8 @@ extends SceneTree
 ## RL protocol server: exposes RlEnvironment to a Python client over loopback TCP, one JSON
 ## object per line (see interfaces/README.md). Run (headless):
 ##   godot --headless --path godot --script res://tools/rl_server.gd -- --port=47000
+## `--config=<name>` picks configs/rl/<name>.json. With "city_network" in it the server
+## runs a connected city (CityEnvironment), otherwise the Phase 5-10 environments.
 ## Accepts a single client, answers strictly request/response, exits on `close`,
 ## disconnect, or 120 s without a request.
 
@@ -9,7 +11,7 @@ const PROTOCOL: int = 1
 const IDLE_TIMEOUT_MS: int = 120000
 const ACCEPT_TIMEOUT_MS: int = 30000
 
-var _env: CorridorEnvironment
+var _env: Variant   # CorridorEnvironment or CityEnvironment (same interface)
 var _peer: StreamPeerTCP
 var _buffer: String = ""
 
@@ -30,7 +32,11 @@ func _serve() -> void:
 		push_error("rl_server: --port=<n> is required")
 		quit(2)
 		return
-	_env = CorridorEnvironment.create(config_path)
+	var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(NetworkLoader.resolve_path(config_path)))
+	if typeof(parsed) == TYPE_DICTIONARY and (parsed as Dictionary).has("city_network"):
+		_env = CityEnvironment.create(config_path)
+	else:
+		_env = CorridorEnvironment.create(config_path)
 	if not _env.errors.is_empty():
 		push_error("rl_server: %s" % [_env.errors])
 		quit(2)

@@ -219,6 +219,15 @@ func pending_arrivals() -> int:
 	return n + _external.size()
 
 
+## City mode: vehicles waiting outside the entry roads of each junction.
+func pending_per_junction() -> PackedInt64Array:
+	var out := PackedInt64Array()
+	out.resize(_junction_networks.size())
+	for src: Dictionary in _sources:
+		out[src["junction"]] += (src["pending"] as Array).size()
+	return out
+
+
 func pending_arrivals_of(approach_id: String) -> int:
 	var n: int = 0
 	for src: Dictionary in _sources:
@@ -342,7 +351,7 @@ func _build_sources() -> void:
 		var entry: Dictionary = config.demand[a.id]
 		var rate_max_per_s: float = float(entry["rate_vph"]) * peak / 3600.0
 		var src: Dictionary = {
-			"approach": a.id, "rate_max_per_s": rate_max_per_s, "next_s": INF,
+			"approach": a.id, "junction": maxi(0, (_lane_segments_in[a.id] as Array[SimSegment])[0].junction_index), "rate_max_per_s": rate_max_per_s, "next_s": INF,
 			"entry": entry, "pending": [] as Array[Arrival],
 		}
 		if rate_max_per_s > 0.0:

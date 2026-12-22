@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "description": "Independent PPO on the connected 2x2 grid: four separate actors, critics, optimisers and rewards. Same budget, scenarios, learning rate, warm start and episode seeds as the other algorithm.",
+  "algorithm": "ippo",
+  "seed": 1,
+  "env_config": "grid2x2",
+  "init_checkpoint": "experiments/phase6-ppo/run4/last.pt",
+  "train_scenarios": [
+    "light_balanced",
+    "medium_balanced",
+    "heavy_balanced",
+    "ns_dominant",
+    "rush_profile",
+    "grid2x2/hotspot_nw",
+    "grid2x2/tidal_ew"
+  ],
+  "updates": 50,
+  "episodes_per_update": 6,
+  "hidden_sizes": [
+    64,
+    64
+  ],
+  "learning_rate": 0.0001,
+  "reward_scale": 0.1,
+  "gamma": 0.99,
+  "gae_lambda": 0.95,
+  "clip_ratio": 0.2,
+  "entropy_coef": 0.01,
+  "value_coef": 0.5,
+  "max_grad_norm": 0.5,
+  "epochs": 8,
+  "minibatch_size": 360,
+  "torch_threads": 2,
+  "critic_learning_rate": 0.001,
+  "critic_warmup_updates": 4
+}

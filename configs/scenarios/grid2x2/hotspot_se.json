@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "name": "grid2x2/hotspot_se",
+  "description": "Two heavy entry roads at the south-east junction (held out: never used for training).",
+  "duration_s": 1800,
+  "demand": {
+    "approaches": {
+      "AP_N": {
+        "rate_vph": 250,
+        "turn_split": {
+          "straight": 0.6,
+          "left": 0.2,
+          "right": 0.2
+        }
+      },
+      "AP_E": {
+        "rate_vph": 250,
+        "turn_split": {
+          "straight": 0.6,
+          "left": 0.2,
+          "right": 0.2
+        }
+      },
+      "AP_S": {
+        "rate_vph": 250,
+        "turn_split": {
+          "straight": 0.6,
+          "left": 0.2,
+          "right": 0.2
+        }
+      },
+      "AP_W": {
+        "rate_vph": 250,
+        "turn_split": {
+          "straight": 0.6,
+          "left": 0.2,
+          "right": 0.2
+        }
+      },
+      "I3_AP_S": {
+        "rate_vph": 650,
+        "turn_split": {
+          "straight": 0.6,
+          "left": 0.2,
+          "right": 0.2
+        }
+      },
+      "I3_AP_E": {
+        "rate_vph": 650,
+        "turn_split": {
+          "straight": 0.6,
+          "left": 0.2,
+          "right": 0.2
+        }
+      }
+    },
+    "profile": [
+      [
+        0,
+        1.0
+      ]
+    ]
+  }
+}
