@@ -24,12 +24,16 @@ Traffic-signal timing strongly affects congestion, yet fixed-time and simple act
 - FR-SIM-6 (M): Collision avoidance; collisions are detected and reported as errors, not silently ignored.
 - FR-SIM-7 (M): Configurable, seedable, time-varying demand.
 - FR-SIM-8 (M): Deterministic: same config + seed → same trajectory.
+- FR-SIM-9 (S): Connected networks in which one vehicle drives from entry to exit across several junctions (single, three-junction corridor, 2 x 2 grid, custom; `docs/architecture/CITY_NETWORK.md`). *Phase 11.*
 
 ### 3.2 Visualisation
 - FR-VIS-1 (M): 3D roads, intersections, markings, signals, vehicles, simple buildings.
 - FR-VIS-2 (S): Multiple camera perspectives (overview, intersection, follow).
 - FR-VIS-3 (S): Live overlay of agent decisions (current phase, chosen action, queue lengths, reward).
 - FR-VIS-4 (M): Rendering is optional and cannot change simulation results.
+- FR-VIS-5 (S): Detailed city, vehicles, day/sunset/night and rain (`docs/architecture/VISUALS.md`). *Phase 12.*
+- FR-VIS-6 (S): Startup screen for network, controller, demand, seed and visuals; every option takes effect. *Phase 13.*
+- FR-VIS-7 (S): Live metrics, agent decisions, map with the camera position, and controls for speed, pause and demand. *Phase 14.*
 
 ### 3.3 AI
 - FR-AI-1 (M): Gym-style environment (`reset`, `step`, observation/action/reward spaces) over the simulator.
@@ -37,6 +41,7 @@ Traffic-signal timing strongly affects congestion, yet fixed-time and simple act
 - FR-AI-3 (M): Single-agent PPO (PyTorch) with logged training.
 - FR-AI-4 (S): Multiple independent PPO agents, one per intersection.
 - FR-AI-5 (S): MAPPO with centralised critic and decentralised actors. *Implemented in Phase 9 (`docs/architecture/MAPPO.md`).*
+- FR-AI-7 (S): Four separately trained agents on the connected 2 x 2 grid, independent PPO and MAPPO, evaluated against fixed-time, actuated and the reused single-agent policy (`docs/architecture/FOUR_AGENTS.md`). *Phase 15.*
 - FR-AI-6 (O): GNN-based or forecasting extensions; emergency-vehicle handling. *Not built; reasons in ADR-0015.*
 
 ### 3.4 Experiments

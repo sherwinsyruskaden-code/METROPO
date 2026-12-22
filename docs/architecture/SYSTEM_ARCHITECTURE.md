@@ -1,6 +1,6 @@
 # System Architecture — METROPO
 
-Status: Phase 0 design intent. Nothing here is built yet; details will be revised as phases land (changes recorded via ADRs).
+Status: describes the system as built (Phases 0-15). Changes are recorded in the ADRs.
 
 ## 1. Overview
 A **modular monolith**: one repository, one deployable "application" composed of two runtimes — Godot (simulation and visualisation) and Python (AI) — with a narrow, explicit interface between them.
@@ -29,13 +29,14 @@ flowchart LR
 ## 2. Components and responsibilities
 | Component | Location | Responsibility | Must not |
 |---|---|---|---|
-| Traffic simulation core | `godot/scripts` | Road network, vehicles, signals, time stepping, metrics | Depend on cameras/meshes |
-| Visualisation | `godot/scenes`, `assets` | Draw state, cameras, overlays | Alter simulation state |
+| Traffic simulation core | `godot/scripts/{network,city,simulation,control,rl}` | Road network, vehicles, signals, controllers, time stepping, metrics | Depend on cameras/meshes |
+| Visualisation | `godot/scripts/{visual,camera}`, `godot/assets/shaders` | Draw state, cameras ([VISUALS.md](VISUALS.md)) | Alter simulation state |
+| App shell | `godot/scripts/{app,ui}`, `configs/app` | Startup screen, session, HUD, live controls (ADR-0018) | Contain traffic or learning logic |
 | Simulation interface | `interfaces/` | Specify messages: reset, step, observe, apply action, metrics | Contain logic |
-| RL environment | `ai/environment` | Gym-style wrapper: observation, action, reward definitions | Contain learning code |
-| Agents/controllers | `ai/agents`, `ai/networks` | Baselines and PPO policy/value networks | Talk to Godot directly |
-| Training | `ai/training` | PPO loop, rollouts, checkpoints | Require rendering |
-| Evaluation | `ai/evaluation`, `experiments` | Scenario runs, metrics, comparison, records | Change training code |
+| RL environment | `python/metropo/env.py` | Gym-style wrapper: observation, action, reward definitions | Contain learning code |
+| Agents | `python/metropo/{ppo,mappo}.py` | Policy and value networks, update rules (the baselines run inside Godot) | Talk to Godot directly |
+| Training | `python/metropo/train*.py`, `city_rollout.py` | PPO loop, rollouts, checkpoints | Require rendering |
+| Evaluation | `python/metropo/evaluate*.py`, `experiments` | Scenario runs, metrics, comparison, records | Change training code |
 
 ## 3. Separation of concerns
 - Simulation correctness is independent of rendering and of AI.
@@ -51,8 +52,8 @@ flowchart LR
 5. The agent selects the next action.
 Rendering (if enabled) happens in Godot independently of this loop.
 
-## 5. Future Godot–Python communication
-Not implemented in Phase 0. Requirements are in [interfaces/README.md](../../interfaces/README.md). Candidate transports (decision deferred to Phase 5, to be recorded in an ADR): local TCP socket with a simple message format, or Godot's headless process driven via stdin/stdout. Prefer the simplest option that is deterministic, synchronous and dependency-light.
+## 5. Godot–Python communication
+Loopback TCP with one JSON message per line, synchronous (ADR-0011). The message format is specified in [interfaces/README.md](../../interfaces/README.md). Trained policies reach the app as exported JSON weight files, so watching an agent needs no Python process.
 
 ## 6. Simulation and AI boundaries
 The simulator is authoritative for state. Python never mutates vehicles directly; it only issues control actions (signal phases). The simulator must remain usable without Python (baseline controllers can run inside Godot or via the interface).
