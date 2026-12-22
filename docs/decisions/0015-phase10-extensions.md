@@ -19,5 +19,8 @@ Phase 9 (`docs/architecture/MAPPO.md`) found: (1) MAPPO is not consistently bett
 ## Evaluation rules (fixed before running)
 Same six-seed paired design as Phase 9 (evaluation seeds 1000-1005), training seeds 1-3, no tuning on the evaluation scenarios, all results reported including negative ones. The held-out scenarios are listed in `HELDOUT_SCENARIOS` and excluded from every training config.
 
+## Outcome
+Gentler fine-tuning beat Phase 9 MAPPO in all 10 scenarios and removed the collapsed runs, but matched rather than beat zero-shot; the single-agent policy beat actuated on 3 of 4 unseen scenarios. See [PHASE10_EXTENSIONS.md](../architecture/PHASE10_EXTENSIONS.md), including why this does not prove that no gain is possible.
+
 ## Consequences
 Small cost (one 3-run training batch of about 3 h on CPU, one evaluation). No new dependencies, no interface or engine change. A negative result is acceptable and will be recorded.

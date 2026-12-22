@@ -78,9 +78,10 @@ Common to all phases: update README status and docs; small reviewable commits; r
 - **Testing**: unit tests of centralised critic inputs; reproducibility checks.
 - **Result**: spill-back coupling added (ADR-0014); MAPPO (CTDE) implemented; 3 training seeds each of independent PPO and MAPPO, 324 evaluation episodes. MAPPO is not consistently better than independent PPO and neither beats the single-agent policy reused unchanged. Details and negative results: [MAPPO.md](../architecture/MAPPO.md).
 
-## Phase 10 — Advanced extensions (optional)
+## Phase 10 — Advanced extensions (complete)
 - **Objectives**: pursue selected extensions: GNNs, traffic forecasting, emergency-vehicle coordination.
 - **Deliverables**: chosen extension(s) with ADR, experiments, documentation. Scope chosen with the owner at the time.
 - **Dependencies**: Phase 9 (or Phase 7 for forecasting).
 - **Acceptance**: each extension compared to the prior best method; negative results recorded.
 - **Testing**: per-extension unit tests; resource budget check.
+- **Result**: two extensions chosen from the Phase 9 findings (ADR-0015): gentler MAPPO fine-tuning and an unseen-demand test. GNNs, forecasting and emergency vehicles were considered and not built. Results: [PHASE10_EXTENSIONS.md](../architecture/PHASE10_EXTENSIONS.md).

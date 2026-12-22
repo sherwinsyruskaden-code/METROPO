@@ -37,7 +37,7 @@ Traffic-signal timing strongly affects congestion, yet fixed-time and simple act
 - FR-AI-3 (M): Single-agent PPO (PyTorch) with logged training.
 - FR-AI-4 (S): Multiple independent PPO agents, one per intersection.
 - FR-AI-5 (S): MAPPO with centralised critic and decentralised actors. *Implemented in Phase 9 (`docs/architecture/MAPPO.md`).*
-- FR-AI-6 (O): GNN-based or forecasting extensions; emergency-vehicle handling.
+- FR-AI-6 (O): GNN-based or forecasting extensions; emergency-vehicle handling. *Not built; reasons in ADR-0015.*
 
 ### 3.4 Experiments
 - FR-EXP-1 (M): Every run records config, seed, code revision and metrics.

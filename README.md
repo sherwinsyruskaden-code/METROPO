@@ -1,16 +1,10 @@
 # METROPO
 
-> **Status: Phase 9 complete — MAPPO with a centralised critic on a spill-back-coupled corridor (`docs/architecture/MAPPO.md`). Honest result: MAPPO is not consistently better than independent PPO, and neither beats the single-agent policy reused unchanged; travel time alone is misleading because learned policies can serve fewer vehicles. Earlier: Phase 8 complete — three linked intersections with one independent PPO agent each (`docs/architecture/MULTI_INTERSECTION.md`); learned control beats both baselines on travel time, but fine-tuning the agents did not beat reusing the single-agent policy. Earlier: Phase 7 complete — evaluation and reproducibility.** 375-episode comparison of baselines and three independently trained PPO policies with bootstrap intervals (`docs/architecture/EVALUATION.md`); `docs/REPRODUCE.md` explains how to run everything; a trained policy can be exported and run in the app (key `C`). PPO is clearly better on medium, skewed and ramping demand, tied on light demand, and mixed under saturation; training seeds vary a lot. Next: Phase 10 (extensions).
+> **Status: all planned phases (0-10) are complete.** Three linked intersections run in a custom Godot traffic engine, controlled by fixed-time, actuated, PPO, independent multi-agent PPO or MAPPO controllers.
 >
-> Earlier: Phase 6 — single-agent PPO. A small in-repo PPO (PyTorch, CPU) trained for 67 min beats the fixed-time and actuated baselines on 4 of 5 demand scenarios (5 seeds; see `docs/architecture/TRAINING.md`, including the failed first attempts). Rigorous multi-seed evaluation is Phase 7.
+> **Main result:** one PPO policy trained on a single intersection and reused unchanged at all three beats actuated control on episode return in 8 of 10 demand scenarios (paired 95% intervals exclude 0; the other two are not distinguishable), including 3 of 4 it never trained on. Multi-agent fine-tuning, including MAPPO, has not shown an overall gain over it. Details: [Phase 10](docs/architecture/PHASE10_EXTENSIONS.md), [MAPPO](docs/architecture/MAPPO.md), [independent PPO](docs/architecture/MULTI_INTERSECTION.md), [single-agent evaluation](docs/architecture/EVALUATION.md).
 >
-> Earlier: Phase 5 — RL environment and Godot-Python interface. `MetropoEnv` (Python, Gymnasium-style) drives the headless Godot simulation over a loopback JSON protocol (`interfaces/README.md`); see `docs/architecture/RL_ENVIRONMENT.md`. No learning agent yet (Phase 6).
->
-> Earlier: Phase 4 — signal controllers and baselines. Fixed-time and vehicle-actuated controllers, five demand scenarios and a baseline runner (`docs/architecture/SIGNAL_CONTROL.md`); key `C` cycles controllers in the visual app. No AI yet.
->
-> Earlier: Phase 3 — traffic movement and simulation engine. Vehicles (IDM car following, claim-based junction admission, seeded demand) run in a deterministic node-free engine, headless at ~500x real time and visualised in `godot/` (keys: P next phase, Space pause, [ ] speed). Details: `docs/architecture/TRAFFIC_ENGINE.md`.
->
-> Earlier: Phase 2 — data-driven intersection network. A 3D four-way intersection built from a validated JSON road network (lanes, turning connections, static signal phases) with three switchable cameras exists in `godot/`. 
+> How to run everything: [REPRODUCE.md](docs/REPRODUCE.md). All results are from simulation. The windowed app has not yet been checked by hand by the project owner.
 
 METROPO is a custom 3D urban traffic simulation and intelligent traffic-management platform. Its long-term aim is a visually convincing simulated city in which reinforcement-learning (RL) agents learn to control traffic signals, and eventually coordinate across multiple intersections.
 
@@ -22,34 +16,33 @@ METROPO is a custom 3D urban traffic simulation and intelligent traffic-manageme
 4. Extend to multiple independent PPO agents, then MAPPO coordination.
 5. Keep everything runnable on a 16 GB laptop alongside other applications.
 
-## Technology stack (planned)
+## Technology stack
 
-| Concern | Choice | Status |
-|---|---|---|
-| Simulation + visualisation | Godot 4.8 (standard build, Mobile renderer) | Foundation built (Phase 1) |
-| AI backend / RL environment | Python | Planned (Phase 5) |
-| Neural networks | PyTorch (CPU first) | Planned (Phase 6) |
-| Algorithm | PPO, later MAPPO | Planned |
-| Optional extensions | GNNs, traffic forecasting | Optional (Phase 10) |
-| Version control | Git + GitHub | Active |
+| Concern | Choice |
+|---|---|
+| Simulation + visualisation | Godot 4.8 (standard build, Mobile renderer), GDScript |
+| AI backend / RL environment | Python 3.11+, NumPy |
+| Neural networks | PyTorch (CPU only) |
+| Algorithms | PPO, independent PPO, MAPPO (all implemented in this repository) |
+| Checks | pytest, ruff, headless Godot suites |
 
-No dependencies are installed in Phase 0. Rationale for each choice is in [docs/decisions](docs/decisions/README.md).
+Rationale for each choice is in [docs/decisions](docs/decisions/README.md).
 
 ## High-level architecture
 
 ```
-Godot simulation  <->  Simulation interface  <->  Python AI backend  ->  RL agent
- (3D, traffic,         (to be specified,         (Gym-style env,         (PPO, later
-  rendering)            not yet built)            training, eval)         MAPPO)
+Godot simulation  <->  loopback TCP, JSON lines  <->  Python environment  ->  agents
+ (3D view, traffic      (interfaces/README.md)        (reset/step, training,   (PPO,
+  engine, controllers)                                 evaluation)              MAPPO)
 ```
 
 A modular monolith: one repository, clear module boundaries, no microservices. The traffic simulation must be able to run **headless** (no rendering) for training. Details: [SYSTEM_ARCHITECTURE.md](docs/architecture/SYSTEM_ARCHITECTURE.md).
 
-## Planned phases
+## Phases (all complete)
 
-0. Project initialisation (done)
-1. Godot project setup and 3D environment foundation (done)
-2. Single-intersection simulation: data-driven network (done, in review)
+0. Project initialisation
+1. Godot project setup and 3D environment foundation
+2. Single-intersection simulation: data-driven network
 3. Traffic movement and simulation engine
 4. Traditional signal controllers and baselines
 5. RL environment design
@@ -57,18 +50,18 @@ A modular monolith: one repository, clear module boundaries, no microservices. T
 7. Evaluation and reproducibility
 8. Multiple independent PPO agents
 9. MAPPO and multi-agent coordination
-10. Advanced extensions (GNNs, forecasting, emergency vehicles)
+10. Extensions: gentler MAPPO fine-tuning and an unseen-demand test (GNNs, forecasting and emergency vehicles were not built, see ADR-0015)
 
 Full detail: [DEVELOPMENT_ROADMAP.md](docs/roadmap/DEVELOPMENT_ROADMAP.md).
 
 ## Requirements
 
-Reference development machine: Windows 11, AMD Ryzen 7 7840HS, RTX 4060 Laptop (8 GB VRAM), 16 GB RAM, VS Code, Git. Software to be installed later, per phase: Godot 4.x, Python 3.11+ (exact versions fixed when adopted), PyTorch.
+Reference development machine: Windows 11, AMD Ryzen 7 7840HS, RTX 4060 Laptop (8 GB VRAM), 16 GB RAM, VS Code, Git. Software: Godot 4.8-stable, Python 3.11+, NumPy, PyTorch (CPU build).
 
 ## Run the Godot project
 1. Install the **standard** Godot 4.8-stable build (not .NET) from https://godotengine.org/download (portable; no installer).
 2. Open Godot, *Import* `godot/project.godot`, press **F5**. Or run `Godot_v4.8-stable_win64.exe --path godot`.
-3. Controls: `1` City Overview, `2` Intersection, `3` Inspection, `Tab` next view, `O` toggle lane/movement overlay, `Esc` quit.
+3. Controls: `1` City Overview, `2` Intersection, `3` Inspection, `Tab` next view, `O` toggle lane/movement overlay, `C` signal controller, `P` next phase, `Space` pause, `[` `]` speed, `Esc` quit.
 4. Headless checks: `powershell -File godot/tests/run_headless_checks.ps1` (set `METROPO_GODOT` to the console exe if not in the default path).
 
 Details and measured performance: [GODOT_FOUNDATION.md](docs/architecture/GODOT_FOUNDATION.md). The road network format and validation rules: [ROAD_NETWORK.md](docs/architecture/ROAD_NETWORK.md).
@@ -77,7 +70,7 @@ Details and measured performance: [GODOT_FOUNDATION.md](docs/architecture/GODOT_
 
 ```
 godot/         Godot project (project.godot, scenes, scripts, assets, resources, tests)
-ai/            Python: environment, agents, networks, training, evaluation
+python/        Python package `metropo`: environment, agents, training, evaluation
 interfaces/    Simulation <-> AI interface specification
 tests/         simulation, ai, integration
 experiments/   Experiment records (configs + summaries, not heavy artifacts)
