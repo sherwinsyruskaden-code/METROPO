@@ -35,7 +35,6 @@ func _run() -> void:
 		s.runner.step()
 	for v: String in views:
 		s.choose_view({"overview": 1, "intersection": 2, "street": 3, "top": 4, "follow": 5}[v])
-		for i: int in 90:
-			await process_frame
+		await create_timer(CityCamera.TRANSITION_S + 0.6).timeout
 		root.get_texture().get_image().save_png(out.path_join("%s_%s.png" % [prefix, v]))
 	quit(0)

@@ -310,12 +310,32 @@ func _test_shell() -> void:
 	var focusable: Array[Node] = s.hud.find_children("*", "Control", true, false).filter(func(c: Control) -> bool: return c.get_window() == root and c.focus_mode != Control.FOCUS_NONE)   # an open drop-down list is its own window
 	_check(focusable.is_empty(), "HUD controls never take the keyboard %s" % [focusable])
 	var ev := InputEventKey.new()
-	ev.physical_keycode = KEY_SPACE
+	ev.physical_keycode = KEY_K
 	ev.pressed = true
 	Input.parse_input_event(ev)
 	await process_frame
 	await process_frame
-	_check(s.runner.paused, "Space pauses")
+	_check(s.runner.paused, "K pauses")
+	for keys: Array in [[KEY_SPACE, Vector3.UP, "Space flies up"], [KEY_CTRL, Vector3.DOWN, "Ctrl flies down"]]:
+		var key := InputEventKey.new()
+		key.keycode = keys[0]
+		key.physical_keycode = keys[0]
+		key.pressed = true
+		Input.parse_input_event(key)
+		Input.flush_buffered_events()
+		_check(CityCamera.pressed_direction() == keys[1] and s.runner.paused, "%s and does not touch the pause" % keys[2])
+		key = key.duplicate()
+		key.pressed = false
+		Input.parse_input_event(key)
+		Input.flush_buffered_events()
+	var map: NetworkMap = s.hud.find_children("*", "NetworkMap", true, false)[0]
+	s.camera.show_preset(CityCamera.Mode.INTERSECTION, true)
+	s.hud.update(s.runner, s.camera, 0.0)
+	var i0: Vector2 = map.viewer_mark()
+	s.camera.next_junction()
+	s.camera.show_preset(CityCamera.Mode.INTERSECTION, true)
+	s.hud.update(s.runner, s.camera, 0.0)
+	_check(map.viewer_mark().x > i0.x + 10.0 and absf(map.viewer_mark().y - i0.y) < 1.0, "the map mark moves with the camera (east = right)")
 	app.show_start_screen()
 	await process_frame
 	_check(app.running == null and app.screen != null and app.session.network_id == "corridor3", "Menu returns to the startup screen and keeps the choices")

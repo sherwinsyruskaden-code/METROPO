@@ -16,7 +16,7 @@ signal phase_pressed
 signal time_pressed
 
 const REFRESH_S: float = 0.25
-const HELP: String = "Move  W A S D, Q down, E up, Shift faster\nLook  hold right mouse button\nWheel  flying speed, or distance when following\nFollow  click a vehicle, , and . for others, F for free\nViews  1 overview, 2 junction, 3 street, 4 top, Tab next junction\nSpace  pause      [ and ]  speed      R  restart\nC  next controller      P  next phase (manual)\n- and =  density      T  time of day      B  signal bars\nH  hide this display      Esc  startup screen"
+const HELP: String = "Move  W A S D, Space up, Ctrl down, Shift faster\nLook  hold right mouse button\nWheel  flying speed, or distance when following\nFollow  click a vehicle, , and . for others, F for free\nViews  1 overview, 2 junction, 3 street, 4 top, Tab next junction\nK  pause      [ and ]  speed      R  restart\nC  next controller      P  next phase (manual)\n- and =  density      T  time of day      B  signal bars\nH  hide this display      Esc  startup screen"
 
 var _values: Dictionary = {}
 var _title: Label
@@ -92,12 +92,12 @@ func _build_map(city: CityNetwork) -> void:
 	_map_text = UiKit.label("", 14)
 	_phase = UiKit.button("Next phase", func() -> void: phase_pressed.emit(), "Manual signals (P)")
 	panel.add_child(UiKit.line([_map, _map_text, _phase], 8, true))
-	panel.tooltip_text = "Bars show the queue on each approach, green to red. The mark on a junction shows who has green."
+	panel.tooltip_text = "Bars show the queue on each approach, green to red. The mark on a junction shows who has green. The blue arrow is you."
 	_place(panel, Control.PRESET_TOP_RIGHT, Vector2(-16, 16))
 
 
 func _build_bar(session: SessionConfig) -> void:
-	_pause = UiKit.button("Pause", func() -> void: pause_pressed.emit(), "Space")
+	_pause = UiKit.button("Pause", func() -> void: pause_pressed.emit(), "K")
 	_pause.custom_minimum_size.x = 78
 	_speed = UiKit.label("1x", 16, UiKit.PAINT, 600)
 	_speed.custom_minimum_size.x = 40
@@ -166,7 +166,7 @@ func _build_messages() -> void:
 	_place(_help, Control.PRESET_CENTER_RIGHT, Vector2(-16, 60))
 
 
-## Buttons must not swallow keys such as Space, so nothing in the HUD takes focus.
+## Buttons must not swallow keys such as Space (fly up), so nothing in the HUD takes focus.
 func _no_focus(c: Control) -> void:
 	c.focus_mode = Control.FOCUS_NONE
 	for k: Node in c.get_children():
@@ -214,6 +214,7 @@ func value(key: String) -> String:
 
 ## Called every frame; the texts themselves change four times a second.
 func update(runner: CityRunner, camera: CityCamera, delta: float) -> void:
+	_map.show_viewer(camera.global_transform)
 	if _toast.visible:
 		_toast_left_s -= delta
 		_toast.modulate.a = clampf(_toast_left_s * 2.0, 0.0, 1.0)

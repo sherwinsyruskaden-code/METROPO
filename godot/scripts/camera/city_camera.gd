@@ -3,7 +3,7 @@ extends Camera3D
 ## Free flight, four presets and vehicle following. Only reads the scene; it never touches
 ## the simulation, and it leaves every key it does not use to the session.
 ##
-## Free: W A S D move, Q/E down/up, Shift faster, wheel changes the speed, hold the right
+## Free: W A S D move, Space up, Ctrl down (also E / Q), Shift faster, wheel changes the speed, hold the right
 ## mouse button to look around. Following: drag with the right button to orbit, wheel zooms.
 
 signal mode_changed(mode: int)
@@ -196,7 +196,7 @@ func look(pixels: Vector2) -> void:
 ## Wanted direction in camera terms: x right, y up, z backwards.
 static func pressed_direction() -> Vector3:
 	var d := Vector3.ZERO
-	for k: Array in [[KEY_W, Vector3.FORWARD], [KEY_S, Vector3.BACK], [KEY_A, Vector3.LEFT], [KEY_D, Vector3.RIGHT], [KEY_E, Vector3.UP], [KEY_Q, Vector3.DOWN]]:
+	for k: Array in [[KEY_W, Vector3.FORWARD], [KEY_S, Vector3.BACK], [KEY_A, Vector3.LEFT], [KEY_D, Vector3.RIGHT], [KEY_SPACE, Vector3.UP], [KEY_CTRL, Vector3.DOWN], [KEY_E, Vector3.UP], [KEY_Q, Vector3.DOWN]]:
 		if Input.is_physical_key_pressed(k[0]):
 			d += k[1]
 	return d

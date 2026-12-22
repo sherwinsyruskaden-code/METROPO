@@ -172,7 +172,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	if k == null or not k.pressed or k.echo:
 		return
 	match k.physical_keycode:
-		KEY_SPACE: toggle_pause()
+		KEY_K: toggle_pause()
 		KEY_BRACKETLEFT: runner.change_speed(-1)
 		KEY_BRACKETRIGHT: runner.change_speed(1)
 		KEY_R: restart()
