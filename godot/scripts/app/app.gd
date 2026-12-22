@@ -4,6 +4,7 @@ extends Node
 ## line (see SessionConfig.apply_arguments) start a session directly.
 
 const SETTINGS: String = "user://settings.cfg"
+const SAVED: Array[String] = ["mouse_sensitivity", "fly_speed_mps", "high_quality"]
 
 var config: AppConfig
 var session: SessionConfig
@@ -22,7 +23,7 @@ func _ready() -> void:
 	settings = config.camera.duplicate()
 	var stored := ConfigFile.new()
 	if stored.load(SETTINGS) == OK:
-		for key: String in ["mouse_sensitivity", "fly_speed_mps"]:
+		for key: String in SAVED:
 			settings[key] = stored.get_value("camera", key, settings[key])
 	var errors: Array[String] = []
 	var direct: bool = session.apply_arguments(OS.get_cmdline_user_args(), errors)
@@ -66,6 +67,6 @@ func start_session() -> void:
 
 func _save_settings() -> void:
 	var f := ConfigFile.new()
-	for key: String in ["mouse_sensitivity", "fly_speed_mps"]:
+	for key: String in SAVED:
 		f.set_value("camera", key, settings[key])
 	f.save(SETTINGS)

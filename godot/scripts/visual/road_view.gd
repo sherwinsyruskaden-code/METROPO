@@ -6,7 +6,7 @@ extends Node3D
 const KERB_H: float = 0.14
 const KERB_W: float = 0.28
 const WALK_W: float = 4.2
-const RUNOUT_M: float = 160.0      ## roads leaving the city continue visually this far
+const RUNOUT_M: float = 520.0      ## roads leaving the city continue visually this far
 const MARK_Y: float = 0.012
 const WHITE := Color(0.80, 0.80, 0.78)
 const YELLOW := Color(0.78, 0.52, 0.06)

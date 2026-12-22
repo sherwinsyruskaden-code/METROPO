@@ -217,6 +217,28 @@ func _test_views() -> void:
 	_check(worst_gap < 0.9, "drawn vehicles are where the engine has them (worst %.2f m)" % worst_gap)
 	_check(worst_angle < 0.45, "drawn heading follows the path (worst %.2f rad)" % worst_angle)
 	_check(worst_jump < 0.45, "motion between frames is continuous (worst jump %.2f m)" % worst_jump)
+	var camera := Camera3D.new()
+	root.add_child(camera)
+	camera.position = Vector3(-85, 5, -85)
+	camera.make_current()
+	fleet.draw(1.0, 0.1)
+	var drawn: Vector2i = fleet.drawn_counts()
+	_check(drawn.x > 0 and drawn.y > 0 and drawn.x + drawn.y == r.sim.vehicles.size(), "every vehicle is drawn once, near or far model: %s" % drawn)
+	camera.free()
+	var scenery := CityScenery.new()
+	root.add_child(scenery)
+	scenery.build(r.city, r.sim.config.vehicle_types)
+	var on_road: int = 0
+	var people: int = 0
+	for mi: Node in scenery.find_children("People_*_near", "MultiMeshInstance3D", true, false):
+		var box: AABB = (mi as MultiMeshInstance3D).custom_aabb.grow(-1.5)
+		people += (mi as MultiMeshInstance3D).multimesh.instance_count
+		for at: Vector3 in [box.position, box.end]:
+			for j: CityNetwork.Junction in r.city.junctions:
+				if absf(at.x - j.position.x) < 7.0 or absf(at.z - j.position.y) < 7.0:
+					on_road += 1
+	_check(people > 100 and on_road == 0, "%d people walk on the pavements, none on a road" % people)
+	scenery.free()
 	_check(wrong_lamps == 0, "signal heads show the engine's state at every step")
 	_check(ambers > 0 and bad_amber == 0, "amber appears only while the movement has no green")
 	_check(wrong_brakes == 0, "brake lights follow the engine's deceleration")

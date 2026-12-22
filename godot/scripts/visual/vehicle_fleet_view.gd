@@ -9,6 +9,7 @@ extends Node3D
 
 const FADE_M: float = 9.0            ## vehicles dissolve in/out at the ends of the network
 const INDICATE_FROM_M: float = 42.0
+const DETAIL_M: float = 75.0
 const FLOATS: int = 20               ## MultiMesh buffer: 12 transform + 4 colour + 4 custom
 
 
@@ -30,12 +31,14 @@ class Track:
 class Kind:
 	extends RefCounted
 	var multimesh: MultiMesh
+	var far_multimesh: MultiMesh   # simpler model beyond DETAIL_M
 	var radius: float
 	var base: float
 	var front: float      # front bumper to front axle
 	var length: float
 	var two_wheels: bool
 	var data := PackedFloat32Array()
+	var far_data := PackedFloat32Array()
 
 
 var night: bool = false
@@ -55,20 +58,11 @@ func setup(sim: TrafficSim) -> void:
 		kinds = {"car": {"length_m": sim.config.vehicle_length_m, "width_m": sim.config.vehicle_width_m}}
 	for type: String in kinds:
 		var length: float = kinds[type]["length_m"]
-		var mm := MultiMesh.new()
-		mm.transform_format = MultiMesh.TRANSFORM_3D
-		mm.use_colors = true
-		mm.use_custom_data = true
-		mm.mesh = VehicleMeshes.build(type, length, kinds[type]["width_m"])
-		var mi := MultiMeshInstance3D.new()
-		mi.name = "Fleet_" + type
-		mi.multimesh = mm
-		mi.material_override = VisualMaterials.shader("vehicle")
-		mi.custom_aabb = AABB(Vector3(-2000, -5, -2000), Vector3(4000, 20, 4000))
-		add_child(mi)
+		var full: ArrayMesh = VehicleMeshes.build(type, length, kinds[type]["width_m"])
 		var base: float = VehicleMeshes.wheelbase(type, length)
 		var kind := Kind.new()
-		kind.multimesh = mm
+		kind.multimesh = _add_fleet("Fleet_" + type, full)
+		kind.far_multimesh = _add_fleet("FleetFar_" + type, MeshLod.reduced(full, 0.2))
 		kind.radius = VehicleMeshes.wheel_radius(type)
 		kind.base = base
 		kind.front = (length - base) * 0.48
@@ -77,6 +71,21 @@ func setup(sim: TrafficSim) -> void:
 		_types[type] = kind
 	_build_headlight_pools()
 	_build_marker()
+
+
+func _add_fleet(node_name: String, mesh: ArrayMesh) -> MultiMesh:
+	var mm := MultiMesh.new()
+	mm.transform_format = MultiMesh.TRANSFORM_3D
+	mm.use_colors = true
+	mm.use_custom_data = true
+	mm.mesh = mesh
+	var mi := MultiMeshInstance3D.new()
+	mi.name = node_name
+	mi.multimesh = mm
+	mi.material_override = VisualMaterials.shader("vehicle")
+	mi.custom_aabb = AABB(Vector3(-2000, -5, -2000), Vector3(4000, 20, 4000))
+	add_child(mi)
+	return mm
 
 
 ## Call after every simulation step.
@@ -112,6 +121,9 @@ func clear() -> void:
 func draw(alpha: float, delta: float) -> void:
 	for k: Kind in _types.values():
 		k.data.clear()
+		k.far_data.clear()
+	var camera: Camera3D = get_viewport().get_camera_3d() if is_inside_tree() else null
+	var eye: Vector3 = camera.global_position if camera != null else Vector3(0, INF, 0)
 	var pools := PackedFloat32Array()
 	var blink: bool = fmod(Time.get_ticks_msec() / 1000.0, 0.72) < 0.38
 	var smooth_t: float = 1.0 - exp(-delta * 9.0)
@@ -140,7 +152,7 @@ func draw(alpha: float, delta: float) -> void:
 		var fade: float = clampf(minf(d - kind.length, t.total_m - d) / FADE_M, 0.0, 1.0)
 		var bits: int = lamp_bits(v, blink) | (8 if night else 0)
 		var roll: float = fposmod(-d / kind.radius, TAU)
-		kind.data.append_array([
+		(kind.data if eye.distance_squared_to(t.transform.origin) < DETAIL_M * DETAIL_M else kind.far_data).append_array([
 				basis.x.x, basis.y.x, basis.z.x, mid.x, basis.x.y, basis.y.y, basis.z.y, 0.0, basis.x.z, basis.y.z, basis.z.z, mid.y,
 				t.paint.r, t.paint.g, t.paint.b, t.paint.a, roll, t.steer, float(bits), fade])
 		if night:
@@ -148,6 +160,7 @@ func draw(alpha: float, delta: float) -> void:
 			pools.append_array([basis.x.x, 0.0, basis.z.x, nose.x, 0.0, 1.0, 0.0, 0.03, basis.x.z, 0.0, basis.z.z, nose.y, 1.0, 0.93, 0.80, fade])
 	for k: Kind in _types.values():
 		_write(k.multimesh, k.data, FLOATS)
+		_write(k.far_multimesh, k.far_data, FLOATS)
 	_write(_pools, pools, 16)
 
 
@@ -207,6 +220,14 @@ func pick(origin: Vector3, direction: Vector3) -> int:
 			best = id
 			best_t = along
 	return best
+
+
+## Instances in the detailed and in the simple models (tests).
+func drawn_counts() -> Vector2i:
+	var n := Vector2i.ZERO
+	for k: Kind in _types.values():
+		n += Vector2i(k.multimesh.visible_instance_count, k.far_multimesh.visible_instance_count)
+	return n
 
 
 func has_vehicle(id: int) -> bool:

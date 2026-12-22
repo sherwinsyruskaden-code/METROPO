@@ -18,7 +18,7 @@ var _bars: bool = true
 
 
 ## Builds the city. Returns the problems if the session cannot start (nothing is built).
-func start(session: SessionConfig, camera_settings: Dictionary) -> Array[String]:
+func start(session: SessionConfig, settings: Dictionary) -> Array[String]:
 	config = session
 	var errors: Array[String] = runner.setup(session)
 	if not errors.is_empty():
@@ -34,12 +34,13 @@ func start(session: SessionConfig, camera_settings: Dictionary) -> Array[String]
 		(n[0] as Node).name = n[1]
 		add_child(n[0])
 	roads.build(runner.city, runner.sim.config.stop_line_offset_m)
-	scenery.build(runner.city)
+	scenery.build(runner.city, runner.sim.config.vehicle_types)
 	signals.build(runner.city, runner.sim)
 	fleet.setup(runner.sim)
 	sky.build(330.0)
+	sky.set_quality(int(settings.get("high_quality", 1)) == 1)
 	set_time(session.time_of_day)
-	camera.setup(runner.city, fleet, camera_settings)
+	camera.setup(runner.city, fleet, settings)
 	camera.make_current()
 	hud.build(session, runner.city)
 	runner.stepped.connect(fleet.on_step)
@@ -67,7 +68,8 @@ func _process(delta: float) -> void:
 	if runner.sim == null:
 		return
 	var followed: int = camera.followed_id
-	runner.advance(delta)
+	var steps: int = runner.advance(delta)
+	scenery.advance(steps * runner.dt())
 	signals.update_signals()
 	fleet.draw(runner.alpha(), 0.0 if runner.paused else delta * runner.speed())
 	camera.update(delta)

@@ -9,6 +9,7 @@ const STYLE_WALLS: Array = [
 	[Color(0.16, 0.19, 0.22), Color(0.22, 0.24, 0.25)],
 	[Color(0.58, 0.54, 0.47), Color(0.54, 0.45, 0.36), Color(0.60, 0.59, 0.56), Color(0.42, 0.46, 0.45)]]
 const LAMP_SPACING_M: float = 32.0
+const SHOP_WORDS: Array[String] = ["CAFE", "BOOKS", "BAKERY", "MARKET", "PHARMACY", "FLOWERS", "NOODLES", "BICYCLES", "RECORDS", "HOTEL"]
 const PLAZA_M: float = 14.0
 const DETAIL_RANGE_M: float = 125.0   ## street furniture up to this far along each road
 
@@ -17,15 +18,24 @@ var _rng := RandomNumberGenerator.new()
 var _half: float
 var _lights: Array[Light3D] = []
 var _night: float = 0.0
+var _parked: Dictionary = {}          # "<vehicle type> <car park>" -> Array[Transform3D]
+var _vehicle_types: Dictionary = {}
+var _clock_s: float = 0.0
+var _signs: Dictionary = {}           # word -> Array[Transform3D]
 
 
-func build(city: CityNetwork) -> void:
+func build(city: CityNetwork, vehicle_types: Dictionary = {}) -> void:
 	_city = city
+	_vehicle_types = vehicle_types
 	_half = CityNetwork.LANES_PER_DIRECTION * city.lane_width_m
 	_rng.seed = hash(city.id)
 	_ground()
 	_blocks()
 	_street_furniture()
+	_outskirts()
+	_pedestrians()
+	_shop_signs()
+	_parked_cars()
 
 
 ## 0 = day, 1 = night: switches the street lights.
@@ -147,10 +157,7 @@ func _block(r: Rect2, road: Array[bool], tag: String) -> void:
 				_building(kit, at, w - gap, d, yaw)
 			t += w
 	# trees inside the block
-	var inner: Rect2 = r.grow(-34.0)
-	if inner.size.x > 10.0 and inner.size.y > 10.0:
-		for n: int in mini(26, int(inner.get_area() / 160.0)):
-			trees.append(_tree_at(Vector2(_rng.randf_range(inner.position.x, inner.end.x), _rng.randf_range(inner.position.y, inner.end.y))))
+	_interior(r, road, tag, trees)
 	kit.attach(self, "Buildings_" + tag, VisualMaterials.shader("facade"))
 	_plant(trees, "Trees_" + tag)
 
@@ -211,6 +218,11 @@ func _building(kit: SurfaceKit, at: Vector2, w: float, d: float, yaw: float) -> 
 				kit.box(p + Vector3(0, 1.0, 0) + basis.z * 0.62, Vector3(3.2, 0.06, 0.06), yaw, true, true, true)
 				for k: int in 9:
 					kit.box(p + Vector3(0, 0.16, 0) + basis * Vector3(-1.55 + 0.3875 * k, 0, 0.62), Vector3(0.035, 0.85, 0.035), yaw, false, false, true)
+	if w > 11.0 and _rng.randf() < 0.75:       # sign on the band above the shops
+		var word: String = SHOP_WORDS[_rng.randi_range(0, SHOP_WORDS.size() - 1)]
+		if not _signs.has(word):
+			_signs[word] = []
+		(_signs[word] as Array).append(Transform3D(basis, base + basis * Vector3(_rng.randf_range(-0.22, 0.22) * w, 3.84, d * 0.5 + 0.20)))
 	# awnings over some shop fronts
 	if _rng.randf() < 0.55:
 		kit.color = [Color(0.45, 0.06, 0.05), Color(0.05, 0.20, 0.13), Color(0.06, 0.13, 0.30), Color(0.55, 0.42, 0.18)][_rng.randi_range(0, 3)]
@@ -222,6 +234,9 @@ func _building(kit: SurfaceKit, at: Vector2, w: float, d: float, yaw: float) -> 
 		var front: Vector3 = o + Vector3(0, 2.75, 0) + basis.z * 1.35
 		kit.quad(back - x, back + x, front + x, front - x, plain, plain, plain, plain)
 		kit.quad(front - x, front + x, back + x, back - x, plain, plain, plain, plain)
+	if floors >= 4 and _rng.randf() < 0.55:    # stair head and water tank
+		kit.color = wall * 0.75
+		kit.box(base + basis * Vector3(w * 0.22, top, -d * 0.18), Vector3(3.4, 2.6, 4.2), yaw, true, false, true)
 	# roof equipment
 	for i: int in _rng.randi_range(1, 4):
 		kit.color = Color(0.34, 0.35, 0.36) * _rng.randf_range(0.7, 1.2)
@@ -246,8 +261,19 @@ func _tree_at(p: Vector2, scale_min: float = 0.8) -> Transform3D:
 
 
 static var _tree_mesh: ArrayMesh
+static var _tree_far: ArrayMesh
 
-static func _tree() -> ArrayMesh:
+
+## `far`: fewer, larger leaf cards for trees seen from a distance.
+static func _tree(far: bool = false) -> ArrayMesh:
+	if far:
+		if _tree_far == null:
+			var t := MeshKit.new()
+			t.tube(Vector3.ZERO, Vector3(0.05, 3.6, 0), 0.16, 0.08, 4)
+			_tree_far = t.commit(60.0)
+			_tree_far.surface_set_material(0, VisualMaterials.shader("bark"))
+			_add_crown(_tree_far, 0.42, 1.5)
+		return _tree_far
 	if _tree_mesh == null:
 		var k := MeshKit.new()
 		k.tube(Vector3.ZERO, Vector3(0.05, 2.9, 0), 0.16, 0.10, 7)
@@ -256,12 +282,12 @@ static func _tree() -> ArrayMesh:
 			k.tube(Vector3(0.04, 2.2 + 0.14 * i, 0), Vector3(cos(a) * 1.0, 3.9 + 0.2 * i, sin(a) * 1.0), 0.06, 0.02, 5)
 		_tree_mesh = k.commit(60.0)
 		_tree_mesh.surface_set_material(0, VisualMaterials.shader("bark"))
-		_add_crown(_tree_mesh)
+		_add_crown(_tree_mesh, 1.9, 0.82)
 	return _tree_mesh
 
 
 ## Leaf cards spread through several overlapping balls that together form the crown.
-static func _add_crown(mesh: ArrayMesh) -> void:
+static func _add_crown(mesh: ArrayMesh, amount: float = 1.0, card: float = 1.0) -> void:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 5
 	var centre := Vector3(0, 4.5, 0)
@@ -274,7 +300,7 @@ static func _add_crown(mesh: ArrayMesh) -> void:
 	var uv := PackedVector2Array()
 	var uv2 := PackedVector2Array()
 	for b: Vector4 in balls:
-		for i: int in int(34.0 * b.w * b.w):
+		for i: int in int(34.0 * b.w * b.w * amount):
 			var dir := Vector3(rng.randfn(), rng.randfn() * 0.9, rng.randfn()).normalized()
 			var c: Vector3 = Vector3(b.x, b.y, b.z) + dir * b.w * rng.randf_range(0.72, 1.0)
 			var out: Vector3 = (c - centre) / Vector3(2.3, 2.3, 2.3)
@@ -282,7 +308,7 @@ static func _add_crown(mesh: ArrayMesh) -> void:
 			var facing: Vector3 = (n + Vector3(rng.randfn(), rng.randfn(), rng.randfn()) * 0.45).normalized()
 			var u: Vector3 = facing.cross(Vector3(rng.randfn(), rng.randfn(), rng.randfn())).normalized()
 			var w: Vector3 = facing.cross(u)
-			var size: float = rng.randf_range(0.42, 0.62)
+			var size: float = rng.randf_range(0.42, 0.62) * card
 			var info := Vector2(clampf(out.length() * 1.15, 0.0, 1.0), rng.randf())
 			for q: Array in [[-1, -1], [1, -1], [1, 1], [-1, -1], [1, 1], [-1, 1]]:
 				pos.append(c + (u * q[0] + w * q[1]) * size)
@@ -302,20 +328,41 @@ static func _add_crown(mesh: ArrayMesh) -> void:
 func _plant(spots: Array[Transform3D], node_name: String) -> void:
 	if spots.is_empty():
 		return
-	var colors: Array[Color] = []
+	var cells: Dictionary = {}                 # trees of one area switch detail together
 	for s: Transform3D in spots:
-		colors.append(Color(0.10, 0.17, 0.045).lerp(Color(0.21, 0.23, 0.06), _rng.randf()))
-	_instances(node_name, _tree(), spots, colors)
+		var cell := Vector2i((Vector2(s.origin.x, s.origin.z) / 60.0).floor())
+		if not cells.has(cell):
+			cells[cell] = [[] as Array[Transform3D], [] as Array[Color]]
+		(cells[cell][0] as Array[Transform3D]).append(s)
+		(cells[cell][1] as Array[Color]).append(Color(0.10, 0.17, 0.045).lerp(Color(0.21, 0.23, 0.06), _rng.randf()))
+	for cell: Vector2i in cells:
+		_with_detail("%s_%d_%d" % [node_name, cell.x, cell.y], _tree(), _tree(true), cells[cell][0], cells[cell][1], [], 95.0, 0.0, null)
 
 
-func _instances(node_name: String, mesh: Mesh, spots: Array[Transform3D], colors: Array[Color] = []) -> MultiMeshInstance3D:
+## Two copies of the same instances: detailed up to `switch_m` from the camera, simple
+## beyond it, nothing beyond `end_m` (0 = no limit).
+func _with_detail(node_name: String, near: Mesh, far: Mesh, spots: Array[Transform3D], colors: Array[Color], customs: Array[Color], switch_m: float, end_m: float, material: Material) -> Array[MultiMeshInstance3D]:
+	var out: Array[MultiMeshInstance3D] = []
+	for k: int in 2:
+		var mi: MultiMeshInstance3D = _instances(node_name + ("_near" if k == 0 else "_far"), near if k == 0 else far, spots, colors, null if customs.is_empty() else customs)
+		mi.visibility_range_begin = 0.0 if k == 0 else switch_m
+		mi.visibility_range_end = switch_m if k == 0 else end_m
+		mi.material_override = material
+		out.append(mi)
+	return out
+
+
+func _instances(node_name: String, mesh: Mesh, spots: Array[Transform3D], colors: Array[Color] = [], custom: Variant = null) -> MultiMeshInstance3D:
 	var mm := MultiMesh.new()
 	mm.transform_format = MultiMesh.TRANSFORM_3D
 	mm.use_colors = not colors.is_empty()
+	mm.use_custom_data = custom != null
 	mm.mesh = mesh
 	mm.instance_count = spots.size()
 	for i: int in spots.size():
 		mm.set_instance_transform(i, spots[i])
+		if custom != null:
+			mm.set_instance_custom_data(i, custom[i] if custom is Array else custom)
 		if not colors.is_empty():
 			mm.set_instance_color(i, colors[i])
 	var mi := MultiMeshInstance3D.new()
@@ -362,7 +409,7 @@ func _street_furniture() -> void:
 					hydrants.append(_place(j.position + d * (_city.junction_half_m + 12.5) + across * s * (_half + 0.7), yaw))
 			if side == "N" or side == "S":   # bus stop on the exit side of the road
 				var f: Vector2 = -across
-				stops.append(_place(j.position + d * (_city.junction_half_m + 36.0) + across * (_half + 2.9), atan2(f.x, f.y)))
+				stops.append(_place(j.position + d * (_city.junction_half_m + 36.0) + across * (_half + 3.5), atan2(f.x, f.y)))
 	_instances("StreetLamps", _lamp_mesh(), lamps)
 	_plant(trees, "StreetTrees")
 	_instances("Benches", _bench_mesh(), benches)
@@ -455,3 +502,243 @@ static func _bus_stop_mesh() -> ArrayMesh:
 	k.use(MeshKit.Mat.LAMP, Color(0.55, 0.75, 1.0))
 	k.box(Vector3(2.0, 1.35, 0.0), Vector3(0.10, 1.7, 1.1), 0.02)
 	return _furniture(k)
+
+
+# ------------------------------------------------------- inside and outside the blocks
+
+## Fills the middle of a block: a car park next to the buildings and a small park.
+func _interior(r: Rect2, road: Array[bool], tag: String, trees: Array[Transform3D]) -> void:
+	var p0 := r.position + Vector2(26.0 if road[0] else 45.0, 26.0 if road[2] else 45.0)
+	var p1 := r.end - Vector2(26.0 if road[1] else 45.0, 26.0 if road[3] else 45.0)
+	var inner := Rect2(p0, p1 - p0)
+	if inner.size.x < 34.0 or inner.size.y < 34.0:
+		return
+	var lot_size := Vector2(minf(inner.size.x - 4.0, 46.0), 17.5)
+	var lots: int = 1 if inner.size.y < 60.0 else 2
+	for i: int in lots:
+		var at := Vector2(inner.get_center().x - lot_size.x * 0.5, inner.position.y + 1.0 if i == 0 else inner.end.y - lot_size.y - 1.0)
+		_car_park(Rect2(at, lot_size), "%s_%d" % [tag, i])
+	var top: float = inner.position.y + lot_size.y + 4.0
+	var bottom: float = inner.end.y - (lot_size.y + 4.0 if lots == 2 else 2.0)
+	_park(Rect2(inner.position.x, top, inner.size.x, bottom - top), tag, trees)
+	for side: int in 2:                            # trees beside the car parks
+		for n: int in int(inner.size.y / 9.0):
+			var x: float = inner.position.x + 2.0 if side == 0 else inner.end.x - 2.0
+			if inner.size.x > lot_size.x + 12.0:
+				trees.append(_tree_at(Vector2(x, inner.position.y + 4.0 + 9.0 * n)))
+
+
+func _car_park(r: Rect2, tag: String) -> void:
+	var ground := SurfaceKit.new()
+	ground.style = Vector2(1, 0)
+	ground.ground(PackedVector2Array([r.position, Vector2(r.end.x, r.position.y), r.end, Vector2(r.position.x, r.end.y)]), 0.02)
+	ground.attach(self, "CarPark_" + tag, VisualMaterials.shader("asphalt"), false)
+	var paint := SurfaceKit.new()
+	paint.color = RoadView.WHITE
+	var bays: int = int((r.size.x - 2.0) / 2.6)
+	for row: int in 2:
+		var back: float = r.position.y + 0.6 if row == 0 else r.end.y - 0.6
+		var into: float = 1.0 if row == 0 else -1.0
+		for i: int in bays + 1:
+			var x: float = r.position.x + 1.0 + 2.6 * i
+			paint.ground(PackedVector2Array([Vector2(x - 0.05, back), Vector2(x + 0.05, back), Vector2(x + 0.05, back + into * 5.0), Vector2(x - 0.05, back + into * 5.0)]), 0.035)
+			if i < bays and _rng.randf() < 0.62:
+				var type: String = ["sedan", "hatchback", "suv", "van", "sedan"][_rng.randi_range(0, 4)]
+				if _vehicle_types.has(type):
+					var key: String = type + " " + tag
+					if not _parked.has(key):
+						_parked[key] = []
+					var yaw: float = (0.0 if row == 0 else PI) + (PI if _rng.randf() < 0.3 else 0.0) + _rng.randf_range(-0.025, 0.025)
+					(_parked[key] as Array).append(Transform3D(Basis(Vector3.UP, yaw), Vector3(x + 1.3 + _rng.randf_range(-0.1, 0.1), 0.02, back + into * 2.75)))
+	paint.attach(self, "Bays_" + tag, VisualMaterials.shader("marking"), false)
+
+
+func _park(r: Rect2, tag: String, trees: Array[Transform3D]) -> void:
+	if r.size.x < 20.0 or r.size.y < 14.0:
+		return
+	var c: Vector2 = r.get_center()
+	var radius: float = minf(minf(r.size.x, r.size.y) * 0.30, 13.0)
+	var paths := SurfaceKit.new()
+	paths.color = Color(1.0, 0.93, 0.80)
+	var ring := PackedVector2Array()
+	for i: int in 37:
+		ring.append(c + Vector2.from_angle(TAU * i / 36.0) * (radius + 2.4))
+	for i: int in 36:
+		var a: Vector2 = (ring[i] - c).normalized()
+		var b: Vector2 = (ring[i + 1] - c).normalized()
+		paths.ground(PackedVector2Array([c + a * radius, ring[i], ring[i + 1], c + b * radius]), 0.05)
+	for d: Vector2 in [Vector2.LEFT, Vector2.RIGHT, Vector2.UP, Vector2.DOWN]:
+		var end: float = (r.size.x if d.x != 0.0 else r.size.y) * 0.5 + (0.0 if d.x != 0.0 else 3.0)
+		var n: Vector2 = d.orthogonal() * 1.1
+		if end > radius + 3.0:
+			paths.ground(PackedVector2Array([c + d * (radius + 2.0) - n, c + d * end - n, c + d * end + n, c + d * (radius + 2.0) + n]), 0.045)
+	paths.attach(self, "ParkPaths_" + tag, VisualMaterials.shader("paving"), false)
+	var water := SurfaceKit.new()                  # pond in the middle
+	for i: int in 36:
+		water.ground(PackedVector2Array([c, c + Vector2.from_angle(TAU * i / 36.0) * radius, c + Vector2.from_angle(TAU * (i + 1) / 36.0) * radius]), 0.035)
+	water.attach(self, "Pond_" + tag, VisualMaterials.shader("water"), false)
+	var rim := SurfaceKit.new()
+	rim.style = Vector2(1, 0)
+	for i: int in 36:
+		var a := Vector2.from_angle(TAU * (i + 0.5) / 36.0)
+		rim.box(Vector3(c.x + a.x * radius, 0.0, c.y + a.y * radius), Vector3(TAU * radius / 36.0 + 0.05, 0.28, 0.35), -a.angle() + PI * 0.5)
+	rim.attach(self, "PondRim_" + tag, VisualMaterials.shader("paving"))
+	var benches: Array[Transform3D] = []
+	for i: int in 4:
+		var a := Vector2.from_angle(TAU * i / 4.0 + PI * 0.25)
+		var spot: Vector2 = c + a * (radius + 3.0)
+		benches.append(Transform3D(Basis(Vector3.UP, atan2(-a.x, -a.y)), Vector3(spot.x, 0.0, spot.y)))
+	_instances("ParkBenches_" + tag, _bench_mesh(), benches)
+	for n: int in mini(34, int(r.get_area() / 70.0)):
+		var spot := Vector2(_rng.randf_range(r.position.x + 1.5, r.end.x - 1.5), _rng.randf_range(r.position.y + 1.5, r.end.y - 1.5))
+		if spot.distance_to(c) > radius + 4.5 and absf(spot.x - c.x) > 2.2 and absf(spot.y - c.y) > 2.2:
+			trees.append(_tree_at(spot, 0.85))
+
+
+func _parked_cars() -> void:
+	var meshes: Dictionary = {}
+	for key: String in _parked:
+		var type: String = key.get_slice(" ", 0)
+		var spec: Dictionary = _vehicle_types[type]
+		if not meshes.has(type):
+			var full: ArrayMesh = VehicleMeshes.build(type, spec["length_m"], spec["width_m"])
+			meshes[type] = [full, MeshLod.reduced(full, 0.2)]
+		var spots: Array[Transform3D] = []
+		spots.assign(_parked[key])
+		var colors: Array[Color] = []
+		for i: int in spots.size():
+			var paint: Color = VehicleMeshes.paint_for(type, i * 7 + 3 + hash(key) % 90)
+			paint.a = 0.4
+			colors.append(paint)
+		var customs: Array[Color] = []
+		customs.resize(spots.size())
+		customs.fill(Color(0, 0, 0, 1))
+		_with_detail("Parked_" + key.replace(" ", "_"), meshes[type][0], meshes[type][1], spots, colors, customs, 60.0, 380.0, VisualMaterials.shader("vehicle"))
+
+
+## Simple buildings and trees around the simulated area, fading into the haze.
+func _outskirts() -> void:
+	var kit := SurfaceKit.new()
+	var b: Rect2 = _city.bounds().grow(100.0)
+	var xs: Array[float] = _lines(0)
+	var zs: Array[float] = _lines(1)
+	var trees: Array[Transform3D] = []
+	var step_m: float = 34.0
+	var reach: float = 420.0
+	var x: float = b.position.x - reach
+	while x < b.end.x + reach:
+		var z: float = b.position.y - reach
+		while z < b.end.y + reach:
+			var p := Vector2(x + _rng.randf_range(-5, 5), z + _rng.randf_range(-5, 5))
+			z += step_m
+			var outside: float = maxf(maxf(b.position.x - p.x, p.x - b.end.x), maxf(b.position.y - p.y, p.y - b.end.y))
+			if outside < 14.0:
+				continue
+			if xs.any(func(v: float) -> bool: return absf(v - p.x) < 26.0) or zs.any(func(v: float) -> bool: return absf(v - p.y) < 26.0):
+				continue
+			if _rng.randf() < 0.26:
+				if outside < 260.0:
+					trees.append(_tree_at(p, 1.1))
+				continue
+			var style: int = [0, 0, 3, 3, 1, 2][_rng.randi_range(0, 5)]
+			var h: float = 4.2 + 3.2 * _rng.randi_range(1, 5) * (1.0 if outside < 200.0 else _rng.randf_range(1.0, 2.0))
+			kit.style = Vector2(style, _rng.randi_range(0, 400))
+			var walls: Array = STYLE_WALLS[style]
+			kit.color = (walls[_rng.randi_range(0, walls.size() - 1)] as Color).lightened(_rng.randf() * 0.1)
+			var size := Vector3(_rng.randf_range(14, 25), h, _rng.randf_range(13, 23))
+			kit.box(Vector3(p.x, 0, p.y), size, 0.0)
+			kit.color = kit.color * 0.7
+			kit.box(Vector3(p.x, h, p.y), Vector3(size.x * 0.3, 2.2, size.z * 0.3), 0.0, true, false, true)
+		x += step_m
+	kit.attach(self, "Outskirts", VisualMaterials.shader("facade"), false)
+	_plant(trees, "OutskirtTrees")
+
+
+# ------------------------------------------------------------------- shop signs, people
+
+func _shop_signs() -> void:
+	for word: String in _signs:
+		var text := TextMesh.new()
+		text.text = word
+		text.font = ThemeDB.fallback_font   # built into Godot, so it is the same everywhere
+		text.font_size = 48
+		text.pixel_size = 0.0105
+		text.depth = 0.07
+		text.curve_step = 4.0
+		text.material = VisualMaterials.shader("sign")
+		var spots: Array[Transform3D] = []
+		spots.assign(_signs[word])
+		var colors: Array[Color] = []
+		for i: int in spots.size():
+			colors.append([Color(1.0, 0.86, 0.62), Color(0.95, 0.30, 0.22), Color(0.45, 0.85, 1.0), Color(0.62, 1.0, 0.70)][_rng.randi_range(0, 3)])
+		var mi: MultiMeshInstance3D = _instances("Signs_" + word, text, spots, colors)
+		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		mi.visibility_range_end = 260.0
+
+
+## People strolling along the pavements. Decoration: they are not part of the simulation,
+## so they stay on the pavement and never cross a road. The walk is computed in the shader.
+func _pedestrians() -> void:
+	var full: ArrayMesh = _person_mesh()
+	var simple: ArrayMesh = MeshLod.reduced(full, 0.22)
+	var start: float = _city.junction_half_m + 5.0
+	for j: CityNetwork.Junction in _city.junctions:
+		for side: String in CityNetwork.SIDES:
+			var d: Vector2 = CityNetwork.OUTWARD[side]
+			var across := Vector2(-d.y, d.x)
+			var length: float = DETAIL_RANGE_M - start
+			if j.neighbours.has(side):
+				if int(j.neighbours[side]) < j.index:
+					continue
+				length = j.position.distance_to(_city.junctions[int(j.neighbours[side])].position) - 2.0 * start
+			for s: float in [-1.0, 1.0]:
+				var spots: Array[Transform3D] = []
+				var colors: Array[Color] = []
+				var custom: Array[Color] = []
+				for n: int in int(length / 11.0):
+					var back: bool = _rng.randf() < 0.5
+					var from: Vector2 = j.position + d * (start + (length if back else 0.0)) + across * s * (_half + _rng.randf_range(1.85, 2.15) + (0.6 if back else 0.0))
+					var dir: Vector2 = -d if back else d
+					spots.append(Transform3D(Basis(Vector3.UP, atan2(-dir.x, -dir.y)).scaled(Vector3.ONE * _rng.randf_range(0.92, 1.06)), Vector3(from.x, RoadView.KERB_H, from.y)))
+					colors.append(Color.from_hsv(_rng.randf(), _rng.randf_range(0.1, 0.65), _rng.randf_range(0.12, 0.7), _rng.randf()))
+					custom.append(Color(_rng.randf_range(1.05, 1.55), _rng.randf(), length, _rng.randf()))
+				var a: Vector2 = j.position + d * start + across * s * (_half + 2.4)
+				var area := Rect2(a, Vector2.ZERO).expand(a + d * length).grow(1.5)
+				for mi: MultiMeshInstance3D in _with_detail("People_%s_%s_%d" % [j.id, side, int(s)], full, simple, spots, colors, custom, 72.0, 260.0, VisualMaterials.shader("person")):
+					mi.custom_aabb = AABB(Vector3(area.position.x, 0, area.position.y), Vector3(area.size.x, 2.2, area.size.y))
+	advance(0.0)
+
+
+## Moves the people by `seconds` of simulated time, so they stop when the user pauses.
+func advance(seconds: float) -> void:
+	_clock_s += seconds
+	VisualMaterials.shader("person").set_shader_parameter("clock_s", _clock_s)
+
+
+## 1.75 m figure facing -Z. UV.x: 0 = top (instance colour), 1 = trousers, 2 = skin,
+## 3 = hair, 4 = shoes. CUSTOM0 = joint of a limb and its swing direction.
+static func _person_mesh() -> ArrayMesh:
+	var k := MeshKit.new()
+	k.pivot = Vector4.ZERO
+	k.mat = 0
+	k.ellipsoid(Vector3(0, 1.17, 0), Vector3(0.20, 0.31, 0.125), 6, 9)
+	k.ellipsoid(Vector3(0, 1.36, 0), Vector3(0.215, 0.10, 0.11), 4, 9)
+	k.mat = 1
+	k.ellipsoid(Vector3(0, 0.92, 0), Vector3(0.165, 0.13, 0.125), 4, 9)
+	k.mat = 2
+	k.tube(Vector3(0, 1.42, 0), Vector3(0, 1.54, -0.01), 0.05, 0.05, 6)
+	k.ellipsoid(Vector3(0, 1.625, -0.02), Vector3(0.078, 0.105, 0.092), 6, 9)
+	k.mat = 3
+	k.ellipsoid(Vector3(0, 1.665, 0.012), Vector3(0.087, 0.088, 0.095), 5, 9)
+	for s: float in [-1.0, 1.0]:
+		k.pivot = Vector4(s * 0.085, 0.92, 0.0, s * 0.42)
+		k.mat = 1
+		k.tube(Vector3(s * 0.085, 0.93, 0), Vector3(s * 0.085, 0.08, 0.01), 0.082, 0.052, 7)
+		k.mat = 4
+		k.box(Vector3(s * 0.085, 0.045, -0.035), Vector3(0.085, 0.09, 0.25), 0.02)
+		k.pivot = Vector4(s * 0.225, 1.38, 0.0, -s * 0.38)
+		k.mat = 0
+		k.tube(Vector3(s * 0.225, 1.39, 0), Vector3(s * 0.265, 0.98, -0.02), 0.055, 0.042, 6)
+		k.mat = 2
+		k.ellipsoid(Vector3(s * 0.27, 0.90, -0.03), Vector3(0.038, 0.075, 0.045), 4, 6)
+	return k.commit()

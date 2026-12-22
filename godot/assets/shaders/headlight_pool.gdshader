@@ -1,5 +1,5 @@
 shader_type spatial;
-render_mode unshaded, blend_add, depth_draw_never, shadows_disabled;
+render_mode unshaded, blend_add, depth_draw_never, shadows_disabled, fog_disabled;
 void fragment() {
 	vec2 p = vec2((UV.x - 0.5) * 2.0, clamp(1.0 - UV.y, 0.0, 1.0));   // y = 0 at the bumper
 	float spread = mix(0.45, 1.0, p.y);

@@ -4,7 +4,7 @@ extends SceneTree
 ## [--network=grid2x2] [--density=heavy] [--time=0] [--speed=1]. Records numbers, no pass/fail.
 
 const WARM_S: float = 300.0
-const FRAMES: int = 500
+const FRAMES: int = 300
 
 
 func _initialize() -> void:
@@ -14,9 +14,12 @@ func _initialize() -> void:
 func _run() -> void:
 	var out: String = "user://perf_city.json"
 	var speed_steps: int = 0
+	var high: int = 1
 	for a: String in OS.get_cmdline_user_args():
 		if a.begins_with("--out="):
 			out = a.substr(6)
+		elif a.begins_with("--quality="):
+			high = int(a.substr(10))
 		elif a.begins_with("--speed="):
 			speed_steps = CityRunner.SPEEDS.find(float(a.substr(8))) - 1
 	DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED)
@@ -26,14 +29,16 @@ func _run() -> void:
 	var session := CitySession.new()
 	root.add_child(session)
 	var t0: int = Time.get_ticks_msec()
-	errors.append_array(session.start(config, config.app.camera))
+	var settings: Dictionary = config.app.camera.duplicate()
+	settings["high_quality"] = high
+	errors.append_array(session.start(config, settings))
 	if not errors.is_empty():
 		print(errors)
 		quit(1)
 		return
 	var result: Dictionary = {"load_ms": Time.get_ticks_msec() - t0, "adapter": RenderingServer.get_video_adapter_name(),
 			"renderer": RenderingServer.get_current_rendering_method(), "network": config.network_id, "controller": config.controller,
-			"density": config.density, "time_of_day": SkyView.NAMES[session.sky.index], "views": {}}
+			"density": config.density, "quality": ["balanced", "high"][high], "time_of_day": SkyView.NAMES[session.sky.index], "views": {}}
 	t0 = Time.get_ticks_usec()
 	for i: int in int(WARM_S / session.runner.dt()):
 		session.runner.step()
@@ -45,8 +50,7 @@ func _run() -> void:
 	RenderingServer.viewport_set_measure_render_time(rid, true)
 	for mode: int in [CityCamera.Mode.OVERVIEW, CityCamera.Mode.INTERSECTION, CityCamera.Mode.STREET, CityCamera.Mode.TOP, CityCamera.Mode.FOLLOW]:
 		session.choose_view(mode)
-		for i: int in 150:
-			await process_frame
+		await create_timer(1.3).timeout
 		var frame := PackedFloat64Array()
 		var gpu: float = 0.0
 		var cpu: float = 0.0

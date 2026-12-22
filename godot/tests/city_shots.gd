@@ -30,7 +30,7 @@ func _run() -> void:
 	var t1: int = Time.get_ticks_msec()
 	var scenery := CityScenery.new()
 	root.add_child(scenery)
-	scenery.build(city)
+	scenery.build(city, cfg.vehicle_types)
 	var t2: int = Time.get_ticks_msec()
 	var signals := SignalView.new()
 	root.add_child(signals)
@@ -41,6 +41,7 @@ func _run() -> void:
 	var sky := SkyView.new()
 	root.add_child(sky)
 	sky.build(330.0)
+	sky.set_quality(_arg("quality", "1") == "1")
 	var night: float = sky.set_time(int(_arg("time", "0")))
 	scenery.set_night(night)
 	fleet.night = night > 0.0
@@ -67,6 +68,9 @@ func _run() -> void:
 		"junction": [j + Vector3(12, 11, 34), j + Vector3(-2, 1, -2)],
 		"street": [j + Vector3(-4.5, 1.8, 42), j + Vector3(-2, 3.0, 0)],
 		"kerb": [j + Vector3(9.5, 1.9, 30), j + Vector3(0, 1.6, 4)],
+		"park": [m + Vector3(38, 22, 44), m],
+		"shops": [j + Vector3(-4.0, 1.7, 34), j + Vector3(-17, 3.2, 21)],
+		"people": [j + Vector3(8.6, 1.7, 26), j + Vector3(9.0, 1.4, 40)],
 		"top": [j + Vector3(0, 55, 0.1), j],
 	}
 	var only: PackedStringArray = _arg("only", "").split(",", false)

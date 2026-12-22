@@ -7,6 +7,7 @@ const NAMES: Array[String] = ["Day", "Sunset", "Night"]
 var index: int = 0
 var environment: Environment
 
+var _high: bool = false
 var _sun: DirectionalLight3D
 var _sky: ShaderMaterial
 
@@ -58,6 +59,27 @@ func build(shadow_distance_m: float) -> void:
 	set_time(0)
 
 
+## High adds bounced light (SSIL), light shafts in thin haze and finer edges; Balanced is
+## for weaker graphics chips. Changes the picture only.
+func set_quality(high: bool) -> void:
+	_high = high
+	environment.ssil_enabled = high
+	environment.ssil_radius = 5.0
+	environment.ssil_intensity = 0.9
+	RenderingServer.directional_shadow_atlas_set_size(8192 if high else 4096, true)
+	get_viewport().msaa_3d = Viewport.MSAA_4X if high else Viewport.MSAA_2X
+	_update_haze()
+
+
+func _update_haze() -> void:
+	environment.volumetric_fog_enabled = _high and index > 0
+	environment.volumetric_fog_density = 0.0012 if index == 1 else 0.0045
+	environment.volumetric_fog_albedo = Color(0.9, 0.92, 1.0)
+	environment.volumetric_fog_length = 140.0
+	environment.volumetric_fog_ambient_inject = 0.1
+	environment.volumetric_fog_sky_affect = 0.0
+
+
 ## 0 = day, 1 = sunset, 2 = night. Returns how dark it is (0..1).
 func set_time(i: int) -> float:
 	index = posmod(i, NAMES.size())
@@ -83,4 +105,5 @@ func set_time(i: int) -> float:
 		_sky.set_shader_parameter(u[0], p[u[1]])
 	_sky.set_shader_parameter("ground", (p["hor"] as Color) * 0.32)
 	RenderingServer.global_shader_parameter_set(&"night_amount", p["night"])
+	_update_haze()
 	return p["night"]

@@ -134,11 +134,17 @@ func _right_part() -> Control:
 		time_box.add_item(n)
 	time_box.select(_session.time_of_day)
 	time_box.item_selected.connect(func(i: int) -> void: _session.time_of_day = i)
+	var quality := OptionButton.new()
+	quality.add_item("Balanced")
+	quality.add_item("High")
+	quality.select(int(_settings.get("high_quality", 1)))
+	quality.item_selected.connect(func(i: int) -> void: _settings["high_quality"] = i)
+	quality.tooltip_text = "High adds bounced light, evening haze and smoother edges"
 	var grid := GridContainer.new()
 	grid.columns = 2
 	grid.add_theme_constant_override("h_separation", 18)
 	grid.add_theme_constant_override("v_separation", 8)
-	for row: Array in [["Random seed", seed_box], ["Time of day", time_box],
+	for row: Array in [["Random seed", seed_box], ["Time of day", time_box], ["Graphics", quality],
 			["Mouse sensitivity", _setting("mouse_sensitivity", 0.04, 0.6, 0.02)], ["Flying speed", _setting("fly_speed_mps", 5.0, 100.0, 5.0)]]:
 		grid.add_child(UiKit.label(row[0], 15, UiKit.MUTED))
 		(row[1] as Control).custom_minimum_size.x = 190
