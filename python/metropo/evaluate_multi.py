@@ -137,6 +137,14 @@ def seed_variance(
     return out
 
 
+def load_known(paths: list[Path]) -> dict[tuple[str, str, int], dict[str, Any]]:
+    """Recorded episodes by (scenario, controller, seed)."""
+    return {
+        (r["scenario"], r["controller"], r["seed"]): r
+        for path in paths for r in json.loads(path.read_text())
+    }
+
+
 def main() -> None:
     p = argparse.ArgumentParser()
     p.add_argument("--env-config", default="corridor3")
@@ -147,6 +155,8 @@ def main() -> None:
     p.add_argument("--scenarios", nargs="*", default=[*SCENARIOS, *CORRIDOR_SCENARIOS])
     p.add_argument("--out", type=Path, required=True)
     p.add_argument("--godot", type=str, default=None)
+    p.add_argument("--reuse", nargs="*", type=Path, default=[],
+                   help="episodes.json files whose matching episodes are not run again")
     a = p.parse_args()
     import torch
 
@@ -169,15 +179,28 @@ def main() -> None:
                 i: policy(load_checkpoint(Path(path) / f"last_{i}.pt")) for i in ids
             }
         seeds = list(range(a.seed_start, a.seed_start + a.seeds))
-        rows = []
+        known = load_known(a.reuse)
+        a.out.mkdir(parents=True, exist_ok=True)
+        rows: list[dict[str, Any]] = []
+        checked = False
         for scenario in a.scenarios:
             for name, pol in controllers.items():
                 for seed in seeds:
                     base = name if pol is None else None
-                    rows.append({"scenario": scenario, "controller": name, "seed": seed,
-                                 **run_episode(env, scenario, seed, base, pol)})
+                    old = known.get((scenario, name, seed))
+                    if old is not None and checked:
+                        rows.append(old)
+                        continue
+                    new = {"scenario": scenario, "controller": name, "seed": seed,
+                           **run_episode(env, scenario, seed, base, pol)}
+                    if old is not None:  # re-run one reused episode as a guard
+                        if new != old:
+                            raise RuntimeError(f"reused episode does not reproduce: {old} {new}")
+                        checked = True
+                    rows.append(new)
+                # saved as we go: an interrupted run continues with --reuse <out>/episodes.json
+                (a.out / "episodes.json").write_text(json.dumps(rows, indent=1))
                 print(f"done {scenario} {name}", flush=True)
-    a.out.mkdir(parents=True, exist_ok=True)
     summary = summarise(rows)
     (a.out / "episodes.json").write_text(json.dumps(rows, indent=1))
     (a.out / "summary.json").write_text(json.dumps(summary, indent=1))
