@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "id": "custom",
+  "title": "Custom network (3 x 2 example)",
+  "description": "Edit this file to build your own network: list junctions with positions in metres and the links between them (see docs/architecture/CITY_NETWORK.md).",
+  "lane_width_m": 3.5,
+  "junction_half_m": 12.0,
+  "arm_length_m": 90.0,
+  "junctions": [
+    {
+      "id": "I0",
+      "position": [
+        -170,
+        -85
+      ]
+    },
+    {
+      "id": "I1",
+      "position": [
+        0,
+        -85
+      ]
+    },
+    {
+      "id": "I2",
+      "position": [
+        170,
+        -85
+      ]
+    },
+    {
+      "id": "I3",
+      "position": [
+        -170,
+        85
+      ]
+    },
+    {
+      "id": "I4",
+      "position": [
+        0,
+        85
+      ]
+    },
+    {
+      "id": "I5",
+      "position": [
+        170,
+        85
+      ]
+    }
+  ],
+  "links": [
+    {
+      "from": "I0",
+      "side": "E",
+      "to": "I1"
+    },
+    {
+      "from": "I1",
+      "side": "E",
+      "to": "I2"
+    },
+    {
+      "from": "I3",
+      "side": "E",
+      "to": "I4"
+    },
+    {
+      "from": "I4",
+      "side": "E",
+      "to": "I5"
+    },
+    {
+      "from": "I0",
+      "side": "S",
+      "to": "I3"
+    },
+    {
+      "from": "I1",
+      "side": "S",
+      "to": "I4"
+    },
+    {
+      "from": "I2",
+      "side": "S",
+      "to": "I5"
+    }
+  ]
+}

@@ -13,6 +13,13 @@ var length_m: float = 0.0
 var speed_limit_mps: float = 13.9
 ## For connections only: the NetConnection this segment represents.
 var connection: NetConnection = null
+## Junction this segment belongs to (connections) or leads to (approach lanes); -1 for exits.
+var junction_index: int = -1
+## Lanes: road space promised to vehicles that are crossing the junction towards it.
+var reserved_m: float = 0.0
+## Connections: lane they lead to, and the signal that controls them.
+var to_segment: SimSegment = null
+var signals: SignalState = null
 ## Vehicles on this segment sorted by `s` ascending (rear-most first).
 var vehicles: Array[SimVehicle] = []
 

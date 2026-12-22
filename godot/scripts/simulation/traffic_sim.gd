@@ -5,7 +5,8 @@ extends RefCounted
 ## network, config, seed and phase commands give identical results.
 ##
 ## Model summary (details and limits: docs/architecture/TRAFFIC_ENGINE.md)
-##  - Fixed time step. Vehicles follow lanes; a route is [in lane, connection, out lane].
+##  - Fixed time step. Vehicles follow lanes; a route alternates lanes and connections and
+##    may cross several junctions (ADR-0016). One junction is the original special case.
 ##  - Car following: Intelligent Driver Model (IDM) with the nearest leader found along
 ##    the route, plus anticipation of lower speed limits in turns.
 ##  - Signals + junction: a vehicle must hold a "claim" on its connection before the
@@ -13,20 +14,31 @@ extends RefCounted
 ##    (crossing or merging, from NetConflicts). Without a claim the stop line acts as
 ##    a stationary obstacle, so vehicles brake and queue.
 ##  - Demand: seeded Poisson arrivals per approach (thinning for a time-varying rate).
+##  - City mode (several junctions or a CityNetwork): a claim also needs storage space on
+##    the road beyond the junction, so queues spill back without blocking the box.
 ##  - Safety nets: gap and footprint overlap checks count collisions (never ignored).
 
 const SEARCH_AHEAD_M: float = 150.0
 ## Spill-back mode only: connections that start on the same lane share road space for this
 ## many metres, so a vehicle standing on one blocks followers entering a sibling.
 const SIBLING_ZONE_M: float = 8.0
+const CITY_SIBLING_ZONE_M: float = 10.0
+## City mode: road length one stored vehicle needs in addition to its own length.
+const STORAGE_GAP_M: float = 3.0
 const STOPPED_SPEED_MPS: float = 0.1
 const MOVING_SPEED_MPS: float = 0.5
 
 var network: RoadNetwork
 var config: SimConfig
-var signals: SignalState = SignalState.new()
+## Signals of the first junction (the only one in a one-junction simulation).
+var signals: SignalState
+## One signal state per junction.
+var junction_signals: Array[SignalState] = []
 var time_s: float = 0.0
 var vehicles: Array[SimVehicle] = []
+
+## Live demand multiplier (density control of the app). 1 = as configured.
+var demand_scale: float = 1.0
 
 # Metrics (cumulative since reset)
 var spawned: int = 0
@@ -40,7 +52,7 @@ var total_stopped_time_s: float = 0.0
 var total_stops: int = 0
 
 ## Vehicles that left the network since the consumer last cleared this list:
-## {"approach": id of the approach they exited through, "time_s": float}. Used to link
+## {"approach": id of the approach they exited through, "time_s": float, "travel_s": float}. Used to link
 ## several intersections (see CorridorEnvironment); a single sim may ignore it.
 var exit_events: Array[Dictionary] = []
 
@@ -50,8 +62,17 @@ var exit_events: Array[Dictionary] = []
 ## grows back into the junction (spill-back). Cleared by reset().
 var blocked_exits: Dictionary = {}
 
-var _external: Array[Dictionary] = []        # arrivals injected from outside: {approach, conn}
+## Vehicles that completely crossed each junction since reset.
+var crossed: PackedInt64Array = PackedInt64Array()
+
+var _external: Array[Dictionary] = []        # arrivals injected from outside: {approach, arrival}
 var _rng := RandomNumberGenerator.new()
+var _fleet_rng := RandomNumberGenerator.new() # vehicle types and later turns (never the demand)
+var _junction_networks: Array[RoadNetwork] = []
+var _junction_of: Dictionary = {}            # connection / approach-lane id -> junction index
+var _city: bool = false
+var _connections_from: Dictionary = {}       # lane id -> Array[NetConnection]
+var _share_total: float = 0.0
 var _segments: Dictionary = {}               # id -> SimSegment
 var _lane_segments_in: Dictionary = {}       # approach id -> Array[SimSegment]
 var _conflicts: Dictionary = {}              # connection id -> Array[String]
@@ -64,18 +85,52 @@ var _lead_v: float = 0.0
 var _lead_id: int = -1
 
 
-func _init(net: RoadNetwork, cfg: SimConfig) -> void:
+## A vehicle waiting to enter: its route and vehicle type are fixed when it arrives.
+class Arrival:
+	extends RefCounted
+	var route: Array[SimSegment] = []
+	var movement: String = ""
+	var type: String = "car"
+	var length_m: float = 4.5
+
+
+## `city` = null: the one-junction simulation of Phases 3-10 on `net`. Otherwise `net` must
+## be `city.full` and every junction of the city gets its own signals.
+func _init(net: RoadNetwork, cfg: SimConfig, city: CityNetwork = null) -> void:
 	network = net
 	config = cfg
+	_city = city != null
+	if _city:
+		_junction_networks = city.junction_networks()
+		_junction_of = city.junction_of
+	else:
+		_junction_networks = [net]
+	for jnet: RoadNetwork in _junction_networks:
+		junction_signals.append(SignalState.new())
+	signals = junction_signals[0]
+	for t: String in cfg.vehicle_types:
+		_share_total += float(cfg.vehicle_types[t]["share"])
 	_build_segments()
 	_build_conflicts()
-	signals.setup(net)
 	reset(cfg.seed_value)
+
+
+static func for_city(city: CityNetwork, cfg: SimConfig) -> TrafficSim:
+	return TrafficSim.new(city.full, cfg, city)
+
+
+func is_city() -> bool:
+	return _city
+
+
+func junction_count() -> int:
+	return _junction_networks.size()
 
 
 ## Clear all vehicles and metrics and restart demand with `seed_value`.
 func reset(seed_value: int) -> void:
 	_rng.seed = seed_value
+	_fleet_rng.seed = hash([seed_value, "fleet"])
 	time_s = 0.0
 	vehicles.clear()
 	exit_events.clear()
@@ -83,6 +138,7 @@ func reset(seed_value: int) -> void:
 	_external.clear()
 	for seg: SimSegment in _segments.values():
 		seg.vehicles.clear()
+		seg.reserved_m = 0.0
 	_claims.clear()
 	_collided_pairs.clear()
 	_next_vehicle_id = 0
@@ -94,7 +150,10 @@ func reset(seed_value: int) -> void:
 	total_travel_time_s = 0.0
 	total_stopped_time_s = 0.0
 	total_stops = 0
-	signals.setup(network)
+	crossed.resize(_junction_networks.size())
+	crossed.fill(0)
+	for k: int in junction_signals.size():
+		junction_signals[k].setup(_junction_networks[k])
 	_build_sources()
 
 
@@ -117,12 +176,13 @@ func step() -> void:
 		_release_claim_if_clear(v)
 		_update_vehicle_stats(v, dt)
 	_detect_collisions()
-	signals.advance(dt)
+	for sig: SignalState in junction_signals:
+		sig.advance(dt)
 	time_s += dt
 
 
-func set_phase(phase_id: String) -> bool:
-	return signals.set_phase(phase_id)
+func set_phase(phase_id: String, junction_index: int = 0) -> bool:
+	return junction_signals[junction_index].set_phase(phase_id)
 
 
 ## Place a vehicle at the start of `connection_id`'s in-lane (tests, scenarios).
@@ -131,7 +191,7 @@ func spawn_vehicle(connection_id: String, s_front: float, speed_mps: float) -> S
 	var conn: NetConnection = network.get_connection(connection_id)
 	if conn == null:
 		return null
-	return _create_vehicle(conn, s_front, speed_mps, config.desired_speed_mps, false)
+	return _create_vehicle(_make_arrival(conn, {}), s_front, speed_mps, config.desired_speed_mps, false)
 
 
 ## Number of vehicles waiting (speed < 0.5 m/s) on the in lanes of an approach.
@@ -176,7 +236,7 @@ func pending_arrivals_of(approach_id: String) -> int:
 func inject_arrival(approach_id: String, entry: Dictionary) -> void:
 	var conn: NetConnection = _choose_route(approach_id, entry)
 	if conn != null:
-		_external.append({"approach": approach_id, "conn": conn})
+		_external.append({"approach": approach_id, "arrival": _make_arrival(conn, entry)})
 
 
 func mean_speed_mps() -> float:
@@ -236,10 +296,13 @@ func state_hash() -> int:
 func _build_segments() -> void:
 	_segments.clear()
 	_lane_segments_in.clear()
+	_connections_from.clear()
 	for lane: NetLane in network.lanes:
+		_connections_from[lane.id] = network.connections_from(lane.id)
 		var seg := SimSegment.new()
 		seg.setup(lane.id, SimSegment.KIND_LANE, lane.points, config.limit_lane_mps)
 		_segments[lane.id] = seg
+		seg.junction_index = int(_junction_of.get(lane.id, -1))
 		if lane.direction == NetLane.DIR_IN:
 			if not _lane_segments_in.has(lane.approach_id):
 				_lane_segments_in[lane.approach_id] = [] as Array[SimSegment]
@@ -253,6 +316,9 @@ func _build_segments() -> void:
 		var seg := SimSegment.new()
 		seg.setup(c.id, SimSegment.KIND_CONNECTION, c.path, limit)
 		seg.connection = c
+		seg.junction_index = int(_junction_of.get(c.id, 0))
+		seg.to_segment = _segments[c.to_lane_id]
+		seg.signals = junction_signals[seg.junction_index]
 		_segments[c.id] = seg
 
 
@@ -260,8 +326,9 @@ func _build_conflicts() -> void:
 	_conflicts.clear()
 	for a: NetConnection in network.connections:
 		var list: Array[String] = []
+		var junction: int = int(_junction_of.get(a.id, 0))
 		for b: NetConnection in network.connections:
-			if NetConflicts.reason(a, b) != "":
+			if int(_junction_of.get(b.id, 0)) == junction and NetConflicts.reason(a, b) != "":
 				list.append(b.id)
 		_conflicts[a.id] = list
 
@@ -276,7 +343,7 @@ func _build_sources() -> void:
 		var rate_max_per_s: float = float(entry["rate_vph"]) * peak / 3600.0
 		var src: Dictionary = {
 			"approach": a.id, "rate_max_per_s": rate_max_per_s, "next_s": INF,
-			"entry": entry, "pending": [] as Array[NetConnection],
+			"entry": entry, "pending": [] as Array[Arrival],
 		}
 		if rate_max_per_s > 0.0:
 			src["next_s"] = _exp_interval(rate_max_per_s)
@@ -291,27 +358,27 @@ func _exp_interval(rate_per_s: float) -> float:
 
 func _spawn_from_demand() -> void:
 	for src: Dictionary in _sources:
-		var rate_max: float = src["rate_max_per_s"]
+		var rate_max: float = float(src["rate_max_per_s"]) * demand_scale
 		if rate_max <= 0.0:
 			continue
 		var entry: Dictionary = src["entry"]
-		var pending: Array[NetConnection] = src["pending"]
+		var pending: Array[Arrival] = src["pending"]
 		while float(src["next_s"]) <= time_s:
 			var t: float = src["next_s"]
-			var accept: float = float(entry["rate_vph"]) * config.demand_multiplier(t) / 3600.0 / rate_max
+			var accept: float = float(entry["rate_vph"]) * config.demand_multiplier(t) * demand_scale / 3600.0 / rate_max
 			if _rng.randf() < accept:
 				var conn: NetConnection = _choose_route(src["approach"], entry)
 				if conn != null:
-					pending.append(conn)
+					pending.append(_make_arrival(conn, entry))
 			src["next_s"] = t + _exp_interval(rate_max)
-		var still_waiting: Array[NetConnection] = []
-		for conn: NetConnection in pending:
-			if not _try_spawn(conn):
-				still_waiting.append(conn)
+		var still_waiting: Array[Arrival] = []
+		for arrival: Arrival in pending:
+			if not _try_spawn(arrival):
+				still_waiting.append(arrival)
 		src["pending"] = still_waiting
 	var keep: Array[Dictionary] = []
 	for e: Dictionary in _external:
-		if not _try_spawn(e["conn"] as NetConnection):
+		if not _try_spawn(e["arrival"] as Arrival):
 			keep.append(e)
 	_external = keep
 
@@ -333,9 +400,64 @@ func _choose_route(approach_id: String, entry: Dictionary) -> NetConnection:
 	return candidates[_rng.randi_range(0, candidates.size() - 1)]
 
 
-func _try_spawn(conn: NetConnection) -> bool:
-	var lane_seg: SimSegment = _segments[conn.from_lane_id]
-	var spawn_s: float = config.vehicle_length_m
+## Vehicle type and complete route of an arriving vehicle. Uses the fleet stream only, so
+## arrival times and first turns do not depend on vehicle types or network size.
+func _make_arrival(conn: NetConnection, entry: Dictionary) -> Arrival:
+	var arrival := Arrival.new()
+	arrival.movement = conn.movement
+	arrival.length_m = config.vehicle_length_m
+	arrival.route = [_segments[conn.from_lane_id], _segments[conn.id], _segments[conn.to_lane_id]]
+	if _share_total > 0.0:
+		var r: float = _fleet_rng.randf() * _share_total
+		for t: String in config.vehicle_types:
+			arrival.type = t
+			r -= float(config.vehicle_types[t]["share"])
+			if r < 0.0:
+				break
+		arrival.length_m = float(config.vehicle_types[arrival.type]["length_m"])
+	if _city:
+		_extend_route(arrival.route, entry)
+	return arrival
+
+
+## Continue a route until it leaves the city: at each junction one of the movements the
+## vehicle's lane allows, weighted by the turn split, avoiding junctions already visited.
+func _extend_route(route: Array[SimSegment], entry: Dictionary) -> void:
+	var visited: Dictionary = {route[0].junction_index: true}
+	while route.back().junction_index >= 0:
+		var lane: SimSegment = route.back()
+		visited[lane.junction_index] = true
+		var options: Array[SimSegment] = []
+		var weights: Array[float] = []
+		var fallback: Array[SimSegment] = []
+		var total: float = 0.0
+		for c: NetConnection in _connections_from[lane.id]:
+			var seg: SimSegment = _segments[c.id]
+			fallback.append(seg)
+			if visited.has(seg.to_segment.junction_index):
+				continue
+			var w: float = float(entry.get(c.movement, 1.0)) + 0.001
+			options.append(seg)
+			weights.append(w)
+			total += w
+		var chosen: SimSegment
+		if options.is_empty():
+			chosen = fallback[_fleet_rng.randi_range(0, fallback.size() - 1)]
+		else:
+			var r: float = _fleet_rng.randf() * total
+			chosen = options.back()
+			for i: int in options.size():
+				r -= weights[i]
+				if r < 0.0:
+					chosen = options[i]
+					break
+		route.append(chosen)
+		route.append(chosen.to_segment)
+
+
+func _try_spawn(arrival: Arrival) -> bool:
+	var lane_seg: SimSegment = arrival.route[0]
+	var spawn_s: float = arrival.length_m
 	var speed: float = config.desired_speed_mps * 0.8
 	if not lane_seg.vehicles.is_empty():
 		var last: SimVehicle = lane_seg.vehicles[0]
@@ -343,25 +465,34 @@ func _try_spawn(conn: NetConnection) -> bool:
 			return false
 		speed = minf(speed, last.v + 1.0)
 	var variation: float = 1.0 + config.desired_speed_variation * (_rng.randf() * 2.0 - 1.0)
-	return _create_vehicle(conn, spawn_s, speed, config.desired_speed_mps * variation, true) != null
+	return _create_vehicle(arrival, spawn_s, speed, config.desired_speed_mps * variation, true) != null
 
 
-func _create_vehicle(conn: NetConnection, s_front: float, speed: float, desired: float, counted: bool) -> SimVehicle:
-	var in_seg: SimSegment = _segments[conn.from_lane_id]
+func _create_vehicle(arrival: Arrival, s_front: float, speed: float, desired: float, counted: bool) -> SimVehicle:
+	var in_seg: SimSegment = arrival.route[0]
 	for other: SimVehicle in in_seg.vehicles:
-		if absf(other.s - s_front) < config.vehicle_length_m + 0.5:
+		if absf(other.s - s_front) < (other.length_m if other.s > s_front else arrival.length_m) + 0.5:
 			return null
 	var v := SimVehicle.new()
 	v.id = _next_vehicle_id
 	_next_vehicle_id += 1
-	v.route = [in_seg, _segments[conn.id], _segments[conn.to_lane_id]]
+	v.route = arrival.route
+	v.type = arrival.type
 	v.s = s_front
 	v.v = speed
-	v.length_m = config.vehicle_length_m
+	v.length_m = arrival.length_m
 	v.width_m = config.vehicle_width_m
 	v.desired_speed_mps = desired
-	v.approach_id = network.get_lane(conn.from_lane_id).approach_id
-	v.movement = conn.movement
+	v.max_accel_mps2 = config.max_accel_mps2
+	v.comfort_decel_mps2 = config.comfort_decel_mps2
+	if config.vehicle_types.has(arrival.type):
+		var t: Dictionary = config.vehicle_types[arrival.type]
+		v.width_m = t["width_m"]
+		v.desired_speed_mps = desired * float(t["speed_factor"])
+		v.max_accel_mps2 = t["max_accel_mps2"]
+		v.comfort_decel_mps2 = t["comfort_decel_mps2"]
+	v.approach_id = network.get_lane(in_seg.id).approach_id
+	v.movement = arrival.movement
 	v.spawn_time_s = time_s
 	in_seg.insert_vehicle(v)
 	vehicles.append(v)
@@ -373,51 +504,67 @@ func _create_vehicle(conn: NetConnection, s_front: float, speed: float, desired:
 # ------------------------------------------------------- claims (junction entry)
 
 func _update_claim(v: SimVehicle) -> void:
-	if v.route_index != 0 or v.has_claim:
+	if v.has_claim or v.route_index % 2 == 1 or v.route_index + 1 >= v.route.size():
 		return
-	var seg: SimSegment = v.route[0]
+	var seg: SimSegment = v.route[v.route_index]
 	if seg.vehicles.back() != v:
 		return   # only the front vehicle of a lane may claim; followers wait behind it
 	var stop_s: float = seg.length_m - config.stop_line_offset_m
 	var d: float = stop_s - v.s
-	var decide_dist: float = v.v * v.v / (2.0 * config.comfort_decel_mps2) + 2.0 * v.v * config.time_step_s + 2.0
+	var decide_dist: float = v.v * v.v / (2.0 * v.comfort_decel_mps2) + 2.0 * v.v * config.time_step_s + 2.0
 	var overrun: bool = v.s > stop_s + 0.5
 	if d > decide_dist and not overrun:
 		return
-	var conn_id: String = v.route[1].id
-	if _can_claim(conn_id):
-		_grant_claim(v, conn_id)
+	var conn: SimSegment = v.route[v.route_index + 1]
+	if _can_claim(conn, v.length_m):
+		_grant_claim(v, conn)
 	elif overrun:
 		stop_line_overruns += 1
-		_grant_claim(v, conn_id)
+		_grant_claim(v, conn)
 
 
-func _can_claim(conn_id: String) -> bool:
-	if not signals.is_green(conn_id):
+func _can_claim(conn: SimSegment, length_m: float) -> bool:
+	var conn_id: String = conn.id
+	if not conn.signals.is_green(conn_id):
 		return false
-	if not blocked_exits.is_empty() and _exit_blocked(_segments[network.get_connection(conn_id).to_lane_id]):
+	if not blocked_exits.is_empty() and _exit_blocked(conn.to_segment):
 		return false   # never enter the junction if the exit lane is blocked (no box-blocking)
 	for other: String in _conflicts[conn_id]:
 		if int(_claims.get(other, 0)) > 0:
 			return false
+	if _city and conn.to_segment.junction_index >= 0:
+		return _free_storage_m(conn.to_segment) >= length_m + STORAGE_GAP_M
 	return true
 
 
-func _grant_claim(v: SimVehicle, conn_id: String) -> void:
+## Road length left on a lane once every vehicle on it, and every vehicle already crossing
+## the junction towards it, stands in the queue.
+func _free_storage_m(lane: SimSegment) -> float:
+	var free: float = lane.length_m - config.stop_line_offset_m - lane.reserved_m
+	for v: SimVehicle in lane.vehicles:
+		free -= v.length_m + STORAGE_GAP_M
+	return free
+
+
+func _grant_claim(v: SimVehicle, conn: SimSegment) -> void:
 	v.has_claim = true
-	_claims[conn_id] = int(_claims.get(conn_id, 0)) + 1
+	v.claim_index = v.route_index + 1
+	_claims[conn.id] = int(_claims.get(conn.id, 0)) + 1
+	conn.to_segment.reserved_m += v.length_m + STORAGE_GAP_M
 
 
 func _release_claim_if_clear(v: SimVehicle) -> void:
-	if v.has_claim and v.route_index >= 2 and v.s - v.length_m >= 0.5:
+	if v.has_claim and v.route_index > v.claim_index and v.s - v.length_m >= 0.5:
+		crossed[v.route[v.claim_index].junction_index] += 1
 		_drop_claim(v)
 
 
 func _drop_claim(v: SimVehicle) -> void:
 	if v.has_claim:
-		var conn_id: String = v.route[1].id
+		var conn_id: String = v.route[v.claim_index].id
 		_claims[conn_id] = int(_claims.get(conn_id, 0)) - 1
 		v.has_claim = false
+		v.claim_index = -1
 
 
 # ------------------------------------------------------------------- dynamics
@@ -428,9 +575,10 @@ func _compute_accel(v: SimVehicle) -> float:
 	# Slow down in time for lower speed limits ahead (turns).
 	var dist: float = seg.length_m - v.s
 	var i: int = v.route_index + 1
-	while i < v.route.size() and dist < SEARCH_AHEAD_M:
+	# Beyond v0^2 / (2 b) a lower limit cannot matter yet.
+	while i < v.route.size() and dist < SEARCH_AHEAD_M and 2.0 * v.comfort_decel_mps2 * dist < v0 * v0:
 		var lim: float = v.route[i].speed_limit_mps
-		v0 = minf(v0, sqrt(lim * lim + 2.0 * config.comfort_decel_mps2 * maxf(dist, 0.0)))
+		v0 = minf(v0, sqrt(lim * lim + 2.0 * v.comfort_decel_mps2 * maxf(dist, 0.0)))
 		dist += v.route[i].length_m
 		i += 1
 	v0 = maxf(v0, 0.5)
@@ -438,18 +586,19 @@ func _compute_accel(v: SimVehicle) -> float:
 	var interaction: float = 0.0
 	_find_leader(v)
 	if _lead_gap < INF:
-		interaction = _interaction_term(v.v, _lead_gap, v.v - _lead_v)
-	if v.route_index == 0 and not v.has_claim:
+		interaction = _interaction_term(v, _lead_gap, v.v - _lead_v)
+	if v.route_index % 2 == 0 and v.route_index + 1 < v.route.size() and v.claim_index != v.route_index + 1:
 		var stop_gap: float = (seg.length_m - config.stop_line_offset_m - v.s) + config.min_gap_m - 0.5
-		interaction = maxf(interaction, _interaction_term(v.v, stop_gap, v.v))
-	var accel: float = config.max_accel_mps2 * (1.0 - pow(v.v / v0, 4.0) - interaction)
-	return clampf(accel, -config.max_decel_mps2, config.max_accel_mps2)
+		interaction = maxf(interaction, _interaction_term(v, stop_gap, v.v))
+	var accel: float = v.max_accel_mps2 * (1.0 - pow(v.v / v0, 4.0) - interaction)
+	return clampf(accel, -config.max_decel_mps2, v.max_accel_mps2)
 
 
 ## IDM interaction term (s* / gap)^2.
-func _interaction_term(speed: float, gap: float, closing_speed: float) -> float:
+func _interaction_term(v: SimVehicle, gap: float, closing_speed: float) -> float:
+	var speed: float = v.v
 	var s_star: float = config.min_gap_m + maxf(0.0,
-			speed * config.time_headway_s + speed * closing_speed / (2.0 * sqrt(config.max_accel_mps2 * config.comfort_decel_mps2)))
+			speed * config.time_headway_s + speed * closing_speed / (2.0 * sqrt(v.max_accel_mps2 * v.comfort_decel_mps2)))
 	var g: float = maxf(gap, 0.1)
 	return (s_star / g) * (s_star / g)
 
@@ -457,16 +606,21 @@ func _interaction_term(speed: float, gap: float, closing_speed: float) -> float:
 ## Nearest vehicle ahead along the route; results in _lead_gap / _lead_v / _lead_id.
 func _find_leader(v: SimVehicle) -> void:
 	_find_route_leader(v)
-	if not blocked_exits.is_empty() and v.route_index <= 1:
+	if (_city or not blocked_exits.is_empty()) and (v.route_index | 1) < v.route.size():
 		_consider_siblings(v)
 
 
 ## Spill-back mode: vehicles standing at the start of a sibling connection (same in-lane,
 ## other movement) are leaders for vehicles still on the lane or at the start of theirs.
 func _consider_siblings(v: SimVehicle) -> void:
-	var in_seg: SimSegment = v.route[0]
-	var own_id: String = v.route[1].id
-	for conn: NetConnection in network.connections_from(in_seg.id):
+	var lane_index: int = v.route_index & ~1
+	var on_lane: bool = v.route_index == lane_index
+	var zone: float = CITY_SIBLING_ZONE_M if _city else SIBLING_ZONE_M
+	if on_lane and v.route[lane_index].length_m - v.s > SEARCH_AHEAD_M:
+		return
+	var in_seg: SimSegment = v.route[lane_index]
+	var own_id: String = v.route[lane_index + 1].id
+	for conn: NetConnection in _connections_from[in_seg.id]:
 		if conn.id == own_id:
 			continue
 		var other: SimSegment = _segments[conn.id]
@@ -474,10 +628,10 @@ func _consider_siblings(v: SimVehicle) -> void:
 			continue
 		var r: SimVehicle = other.vehicles[0]
 		var rear: float = r.s - r.length_m
-		if rear > SIBLING_ZONE_M:
+		if rear > zone:
 			continue
 		var gap: float
-		if v.route_index == 0:
+		if on_lane:
 			gap = (in_seg.length_m - v.s) + rear
 		elif r.s > v.s:
 			gap = rear - v.s
@@ -545,6 +699,8 @@ func _advance_segments(v: SimVehicle) -> bool:
 		if v.route_index + 1 >= v.route.size():
 			return false
 		seg.vehicles.erase(v)
+		if v.has_claim and v.route_index == v.claim_index:
+			v.route[v.route_index + 1].reserved_m -= v.length_m + STORAGE_GAP_M
 		v.s -= seg.length_m
 		v.route_index += 1
 		v.route[v.route_index].insert_vehicle(v)
@@ -555,7 +711,8 @@ func _remove_vehicle(v: SimVehicle) -> void:
 	_drop_claim(v)
 	v.route[v.route_index].vehicles.erase(v)
 	vehicles.erase(v)
-	exit_events.append({"approach": network.get_lane(v.route[2].id).approach_id, "time_s": time_s})
+	exit_events.append({"approach": network.get_lane(v.route.back().id).approach_id,
+			"time_s": time_s, "travel_s": time_s - v.spawn_time_s})
 	exited += 1
 	total_travel_time_s += time_s - v.spawn_time_s
 	total_stopped_time_s += v.stopped_time_s
@@ -576,32 +733,67 @@ func _update_vehicle_stats(v: SimVehicle, dt: float) -> void:
 
 func _detect_collisions() -> void:
 	for v: SimVehicle in vehicles:
+		if _city and v.route_index % 2 == 0 and v.segment().vehicles.back() != v:
+			continue   # has a leader on its own lane: checked pairwise below
 		_find_leader(v)
 		if _lead_gap < 0.0:
 			_record_collision(v.id, _lead_id, "gap %.2f m on %s" % [_lead_gap, v.segment().id])
+	if _city:
+		_detect_lane_collisions()
 	var in_junction: Array[SimVehicle] = []
 	for v: SimVehicle in vehicles:
-		if v.route_index == 1 or (v.route_index == 2 and v.s < v.length_m + 0.5):
+		if v.route_index % 2 == 1 or (v.route_index > 0 and v.s < v.length_m + 0.5):
 			in_junction.append(v)
 	for i: int in in_junction.size():
 		for j: int in range(i + 1, in_junction.size()):
 			var a: SimVehicle = in_junction[i]
 			var b: SimVehicle = in_junction[j]
-			if a.route[1] == b.route[1]:
+			var conn_a: SimSegment = _crossing(a)
+			var conn_b: SimSegment = _crossing(b)
+			if conn_a == conn_b or conn_a.junction_index != conn_b.junction_index:
 				continue   # same connection: covered by the gap check
 			if _footprints_overlap(a, b):
 				_record_collision(a.id, b.id, "footprints overlap: %s s=%.1f v=%.1f claim=%s vs %s s=%.1f v=%.1f claim=%s" % [
-						a.route[1].id, a.s, a.v, a.has_claim, b.route[1].id, b.s, b.v, b.has_claim])
+						conn_a.id, a.s, a.v, a.has_claim, conn_b.id, b.s, b.v, b.has_claim])
+
+
+## Every pair of neighbours on every lane.
+func _detect_lane_collisions() -> void:
+	for seg: SimSegment in _segments.values():
+		if seg.kind != SimSegment.KIND_LANE:
+			continue
+		for i: int in seg.vehicles.size() - 1:
+			var lead: SimVehicle = seg.vehicles[i + 1]
+			var gap: float = lead.s - lead.length_m - seg.vehicles[i].s
+			if gap < 0.0:
+				_record_collision(seg.vehicles[i].id, lead.id, "gap %.2f m on %s" % [gap, seg.id])
+
+
+## The connection a vehicle inside a junction is on, or has just left with its rear.
+func _crossing(v: SimVehicle) -> SimSegment:
+	return v.route[v.route_index if v.route_index % 2 == 1 else v.route_index - 1]
 
 
 func _footprints_overlap(a: SimVehicle, b: SimVehicle) -> bool:
 	var limit: float = (a.width_m + b.width_m) * 0.5
-	for back_a: float in [0.25, 0.75]:
+	for back_a: float in _footprint_samples(a):
 		var pa: Vector2 = _position_behind(a, back_a * a.length_m)
-		for back_b: float in [0.25, 0.75]:
+		for back_b: float in _footprint_samples(b):
 			if pa.distance_to(_position_behind(b, back_b * b.length_m)) < limit:
 				return true
 	return false
+
+
+## Fractions of the length where the footprint is sampled with a circle of the vehicle's
+## width: two for cars, more for long vehicles so that no gap opens between circles.
+func _footprint_samples(v: SimVehicle) -> Array[float]:
+	if v.length_m <= 6.0:
+		return [0.25, 0.75]
+	var out: Array[float] = []
+	var n: int = ceili(v.length_m / v.width_m)
+	for i: int in n:
+		out.append((i + 0.5) / n)
+	return out
 
 
 func _position_behind(v: SimVehicle, back_m: float) -> Vector2:

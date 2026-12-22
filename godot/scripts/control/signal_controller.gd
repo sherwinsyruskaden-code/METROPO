@@ -12,6 +12,8 @@ extends RefCounted
 
 var errors: Array[String] = []
 var intergreen_s: float = 3.0
+## Junction whose signals this controller sets (0 in a one-junction simulation).
+var junction_index: int = 0
 var current_phase_id: String = ""
 var green_elapsed_s: float = 0.0
 var switches: int = 0
@@ -58,7 +60,7 @@ func update(sim: TrafficSim) -> void:
 			_clearing = true
 			_clearing_elapsed_s = 0.0
 			_target_phase_id = next_phase
-			sim.set_phase("")
+			sim.set_phase("", junction_index)
 
 
 func is_clearing() -> bool:
@@ -89,7 +91,7 @@ func _on_enter(_sim: TrafficSim, _phase_id: String) -> void:
 
 
 func _enter(sim: TrafficSim, phase_id: String) -> void:
-	sim.set_phase(phase_id)
+	sim.set_phase(phase_id, junction_index)
 	current_phase_id = phase_id
 	green_elapsed_s = 0.0
 	_clearing = false

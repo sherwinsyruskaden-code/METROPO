@@ -17,6 +17,7 @@ var gap_s: float = 3.0
 var detector_range_m: float = 35.0
 
 var _since_detection_s: float = 0.0
+var _in_lane_ids: Array[String] = []
 var _greens: Dictionary = {}   # phase id -> {connection id: true}
 
 
@@ -39,6 +40,9 @@ static func from_dict(net: RoadNetwork, d: Dictionary, intergreen: float) -> Act
 		c.errors.append("E_CTRL: need 0 < min_green_s <= max_green_s, gap_s > 0, detector_range_m > 0")
 	if intergreen < 0.0:
 		c.errors.append("E_CTRL: intergreen_s must be >= 0")
+	for lane: NetLane in net.lanes:
+		if lane.direction == NetLane.DIR_IN:
+			c._in_lane_ids.append(lane.id)
 	for phase: NetSignalPhase in net.signal_phases:
 		var conns: Dictionary = {}
 		for gid: String in phase.green_group_ids:
@@ -59,16 +63,14 @@ func controller_name() -> String:
 func demand_count(sim: TrafficSim, phase_id: String) -> int:
 	var served: Dictionary = _greens.get(phase_id, {})
 	var n: int = 0
-	for lane: NetLane in sim.network.lanes:
-		if lane.direction != NetLane.DIR_IN:
-			continue
-		var seg: SimSegment = sim.lane_segment(lane.id)
+	for lane_id: String in _in_lane_ids:
+		var seg: SimSegment = sim.lane_segment(lane_id)
 		var limit_s: float = seg.length_m - detector_range_m
 		for i: int in range(seg.vehicles.size() - 1, -1, -1):   # front vehicle first
 			var v: SimVehicle = seg.vehicles[i]
 			if v.s < limit_s:
 				break
-			if v.route_index == 0 and served.has(v.connection_id()):
+			if served.has(v.connection_id()):
 				n += 1
 	return n
 

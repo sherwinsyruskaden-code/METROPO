@@ -25,6 +25,10 @@ var limit_right_mps: float = 5.0
 var stop_line_offset_m: float = 5.0
 var spawn_gap_m: float = 6.0
 
+## Optional vehicle types: name -> {share, length_m, width_m, max_accel_mps2,
+## comfort_decel_mps2, speed_factor}. Empty = every vehicle uses the values above.
+var vehicle_types: Dictionary = {}
+
 ## approach id -> {"rate_vph": float, "straight": float, "left": float, "right": float}
 var demand: Dictionary = {}
 ## Piecewise-constant demand multiplier: Array of Vector2(time_s, multiplier), sorted by time.
@@ -68,6 +72,8 @@ static func from_dict(d: Dictionary) -> SimConfig:
 	c.stop_line_offset_m = c._num(d, "stop_line_offset_m", c.stop_line_offset_m)
 	c.spawn_gap_m = c._num(d, "spawn_gap_m", c.spawn_gap_m)
 
+	c._read_vehicle_types(c._dict(d, "vehicle_types"))
+
 	var dem: Dictionary = c._dict(d, "demand")
 	var approaches: Dictionary = c._dict(dem, "approaches")
 	for ap_id: Variant in approaches:
@@ -94,6 +100,22 @@ static func from_dict(d: Dictionary) -> SimConfig:
 		c.profile.append(Vector2(0.0, 1.0))
 	c._validate_ranges()
 	return c
+
+
+func _read_vehicle_types(raw: Dictionary) -> void:
+	for type_name: Variant in raw:
+		var o: Dictionary = _dict(raw, str(type_name))
+		var t: Dictionary = {
+			"share": _num(o, "share", 1.0), "length_m": _num(o, "length_m", vehicle_length_m),
+			"width_m": _num(o, "width_m", vehicle_width_m),
+			"max_accel_mps2": _num(o, "max_accel_mps2", max_accel_mps2),
+			"comfort_decel_mps2": _num(o, "comfort_decel_mps2", comfort_decel_mps2),
+			"speed_factor": _num(o, "speed_factor", 1.0),
+		}
+		for key: String in t:
+			if float(t[key]) <= 0.0:
+				errors.append("E_SIMCFG: vehicle type '%s': %s must be > 0" % [type_name, key])
+		vehicle_types[str(type_name)] = t
 
 
 ## Demand multiplier at simulation time `t_s` (piecewise constant).

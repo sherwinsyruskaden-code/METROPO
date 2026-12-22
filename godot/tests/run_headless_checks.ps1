@@ -1,45 +1,87 @@
 <#
  Headless validation for the METROPO Godot project (no window, no GPU rendering).
- Usage:  powershell -File godot/tests/run_headless_checks.ps1 [-Godot <path-to-godot-console-exe>]
+ Usage:  powershell -File godot/tests/run_headless_checks.ps1 [-Godot <path-to-godot-console-exe>] [-Jobs 4]
  Godot is located via -Godot, then $env:METROPO_GODOT, then the default install path below.
+ Steps after the import are independent and run side by side, at most -Jobs at a time.
  Exit code 0 = every step passed. This does NOT prove the scene renders correctly;
- use tests/perf_baseline.gd (graphical) for that.
+ use tests/perf_city.gd (graphical) for that.
 #>
-param([string]$Godot = $(if ($env:METROPO_GODOT) { $env:METROPO_GODOT } else { "C:\Users\HP\Tools\Godot\4.8\Godot_v4.8-stable_win64_console.exe" }))
+param([string]$Godot = $(if ($env:METROPO_GODOT) { $env:METROPO_GODOT } else { "C:\Users\HP\Tools\Godot\4.8\Godot_v4.8-stable_win64_console.exe" }),
+      [int]$Jobs = 4,
+      [int]$TimeoutS = 240)
 
 $ErrorActionPreference = "Continue"
-$project = Resolve-Path (Join-Path $PSScriptRoot "..")
+$project = (Resolve-Path (Join-Path $PSScriptRoot "..")).Path
 if (-not (Test-Path $Godot)) { Write-Host "Godot not found at $Godot"; exit 2 }
-$failed = 0
+$logs = Join-Path ([IO.Path]::GetTempPath()) ("metropo_checks_" + $PID)
+New-Item -ItemType Directory -Force $logs | Out-Null
+$script:failed = 0
+$script:count = 0
 
-function Step($name, [scriptblock]$body) {
-    Write-Host "`n--- $name"
-    $out = & $body 2>&1 | Out-String
-    $code = $LASTEXITCODE
-    $bad = [regex]::Matches($out, "(?m)^.*(SCRIPT ERROR|ERROR:|Parse Error).*$")
-    if ($code -ne 0 -or $bad.Count -gt 0) {
+function Start-Step($name, [string]$arguments) {
+    $script:count++
+    $out = Join-Path $logs "$($script:count).out"
+    $p = Start-Process -FilePath $Godot -ArgumentList "--headless --path `"$project`" $arguments" -PassThru -NoNewWindow -RedirectStandardOutput $out -RedirectStandardError "$out.err"
+    $null = $p.Handle   # keeps ExitCode readable after the process ends
+    return [pscustomobject]@{ Name = $name; Process = $p; Out = $out; Started = (Get-Date) }
+}
+
+function Complete-Step($s) {
+    if (-not $s.Process.WaitForExit([math]::Max(1, $TimeoutS - ((Get-Date) - $s.Started).TotalSeconds) * 1000)) {   # a hung step must not stall the suite
+        & taskkill /T /F /PID $s.Process.Id | Out-Null
         $script:failed++
-        Write-Host "FAILED (exit $code)"; Write-Host $out
+        Write-Host "`n--- $($s.Name)`nFAILED (no exit after $TimeoutS s)"
+        return
+    }
+    $text = (Get-Content $s.Out, "$($s.Out).err" -ErrorAction SilentlyContinue | Out-String)
+    $bad = [regex]::Matches($text, "(?m)^.*(SCRIPT ERROR|ERROR:|Parse Error).*$")
+    if ($s.Process.ExitCode -ne 0 -or $bad.Count -gt 0) {
+        $script:failed++
+        Write-Host "`n--- $($s.Name)`nFAILED (exit $($s.Process.ExitCode))"; Write-Host $text
+    } elseif ($s.Name -like "parse*") {
+        Write-Host "ok  $($s.Name)"
     } else {
-        Write-Host "ok"
-        if ($name -like "validate*" -or $name -like "test_*") { Write-Host $out }
+        $summary = [regex]::Match($text, "(?m)^== \d+ checks.*$").Value
+        Write-Host "ok  $($s.Name)  $summary"
     }
 }
 
-Step "import project (rebuild class cache, load all resources)" { & $Godot --headless --path $project --import }
-Get-ChildItem -Path (Join-Path $project "scripts"), (Join-Path $project "tests") -Filter *.gd -Recurse | ForEach-Object {
-    $res = "res://" + $_.FullName.Substring($project.Path.Length + 1).Replace("\", "/")
-    Step "parse $res" { & $Godot --headless --path $project --check-only --script $res }
+function Invoke-Steps($steps) {
+    $running = @()
+    foreach ($s in $steps) {
+        while ($running.Count -ge $Jobs) {
+            $done = @($running | Where-Object { $_.Process.HasExited -or ((Get-Date) - $_.Started).TotalSeconds -gt $TimeoutS })
+            foreach ($d in $done) { Complete-Step $d }
+            $running = @($running | Where-Object { $done -notcontains $_ })
+            if ($done.Count -eq 0) { Start-Sleep -Milliseconds 50 }
+        }
+        $running += Start-Step $s.Name $s.Args
+    }
+    foreach ($r in $running) { Complete-Step $r }
 }
-Step "test_network_model.gd (Phase 2: model, loader, validator, conflicts)" { & $Godot --headless --path $project --script res://tests/test_network_model.gd }
-Step "test_network_scene.gd (Phase 2: scene consumes network)" { & $Godot --headless --path $project --script res://tests/test_network_scene.gd }
-Step "test_sim_core.gd (Phase 3: traffic simulation engine)" { & $Godot --headless --path $project --script res://tests/test_sim_core.gd }
-Step "test_controllers.gd (Phase 4: controllers, scenarios, reproducibility)" { & $Godot --headless --path $project --script res://tests/test_controllers.gd }
-Step "test_policy.gd (Phase 7: policy inference parity)" { & $Godot --headless --path $project --script res://tests/test_policy.gd }
-Step "test_corridor.gd (Phase 8: linked intersections)" { & $Godot --headless --path $project --script res://tests/test_corridor.gd }
-Step "test_visual_modes.gd (C-key controller cycling, automated)" { & $Godot --headless --path $project --script res://tests/test_visual_modes.gd }
-Step "validate_project.gd (structure + camera checks)" { & $Godot --headless --path $project --script res://tests/validate_project.gd }
-Step "run main scene headless for 120 frames" { & $Godot --headless --path $project --quit-after 120 }
 
-Write-Host "`n== headless checks: $failed failed step(s) =="
-exit ([int]($failed -gt 0))
+function New-Step($name, $arguments) { [pscustomobject]@{ Name = $name; Args = $arguments } }
+$test = { param($file, $label, $extra) New-Step "$file $extra ($label)" "--script res://tests/$file $(if ($extra) { "-- $extra" })" }
+Invoke-Steps @(New-Step "import project (rebuild class cache, load all resources)" "--import")
+$steps = @()
+$steps += & $test "test_controllers.gd" "Phase 4: controllers, scenarios, reproducibility"
+foreach ($part in "legacy", "heavy", "medium", "spillback", "networks") {
+    $steps += & $test "test_city.gd" "Phase 14: connected city networks" "--part=$part"
+}
+$steps += & $test "test_sim_core.gd" "Phase 3: traffic simulation engine"
+$steps += & $test "test_corridor.gd" "Phase 8: linked intersections"
+$steps += & $test "test_visual_modes.gd" "C-key controller cycling, automated"
+$steps += & $test "test_policy.gd" "Phase 7: policy inference parity"
+$steps += & $test "test_network_model.gd" "Phase 2: model, loader, validator, conflicts"
+$steps += & $test "test_network_scene.gd" "Phase 2: scene consumes network"
+$steps += & $test "validate_project.gd" "structure + camera checks"
+$steps += New-Step "run main scene headless for 120 frames" "--quit-after 120"
+Get-ChildItem -Path (Join-Path $project "scripts"), (Join-Path $project "tests"), (Join-Path $project "tools") -Filter *.gd -Recurse | ForEach-Object {
+    $res = "res://" + $_.FullName.Substring($project.Length + 1).Replace("\", "/")
+    $steps += New-Step "parse $res" "--check-only --script $res"
+}
+Invoke-Steps $steps
+Remove-Item -Recurse -Force $logs
+
+Write-Host "`n== headless checks: $($script:failed) failed step(s) of $($script:count) =="
+exit ([int]($script:failed -gt 0))
