@@ -60,6 +60,8 @@ def main() -> None:
     p.add_argument("--env-config", default="grid2x2")
     p.add_argument("--agents", nargs="*", default=[], help="name=run_dir, name = group_s<k>")
     p.add_argument("--zero-shot", type=Path)
+    p.add_argument("--shared", nargs="*", default=[],
+                   help="name=checkpoint: one policy reused at every junction")
     p.add_argument("--seeds", type=int, default=6)
     p.add_argument("--seed-start", type=int, default=1000)
     p.add_argument("--scenarios", nargs="*", default=[*TRAIN_SCENARIOS, *HELDOUT_SCENARIOS])
@@ -78,6 +80,9 @@ def main() -> None:
         actors: dict[str, list[NumpyActor] | None] = {"fixed_time": None, "actuated": None}
         if a.zero_shot:
             actors["zero_shot"] = [NumpyActor(load_checkpoint(a.zero_shot))] * len(pool.agent_ids)
+        for spec in a.shared:
+            name, path = spec.split("=", 1)
+            actors[name] = [NumpyActor(load_checkpoint(Path(path)))] * len(pool.agent_ids)
         for spec in a.agents:
             name, path = spec.split("=", 1)
             actors[name] = [NumpyActor(load_checkpoint(Path(path) / f"last_{i}.pt"))
@@ -117,7 +122,7 @@ def main() -> None:
     paired = []
     learned = [g for g in groups if g not in ("fixed_time", "actuated")]
     for group in learned:
-        refs = ["fixed_time", "actuated"] + (["zero_shot"] if a.zero_shot else [])
+        refs = ["fixed_time", "actuated"] + (["zero_shot"] if "zero_shot" in groups else [])
         refs += [g for g in learned if g < group]
         for ref in dict.fromkeys(r for r in refs if r != group):
             for metric, higher in PAIRED:
