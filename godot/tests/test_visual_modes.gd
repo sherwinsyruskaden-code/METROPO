@@ -53,7 +53,7 @@ func _run() -> void:
 		_press_c()
 		await process_frame
 		await process_frame
-		seen.append(runner.controller.get_class() if runner.controller == null else str(runner.controller.get_script().get_global_name()))
+		seen.append("none" if runner.controller == null else str(runner.controller.get_script().get_global_name()))
 		if runner.controller != null:
 			var before: int = runner.sim.exited
 			_drive(runner, 240.0)
