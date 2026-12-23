@@ -17,7 +17,7 @@ Open `godot/` in Godot 4.8 and press F5 (or run the non-console exe with `--path
 ```powershell
 & $env:METROPO_GODOT --path godot -- --network=grid2x2 --controller=actuated --density=heavy --seed=1
 ```
-`--controller`: `manual`, `fixed_time`, `actuated`, `ippo`, `mappo`; `--density`: `light`, `medium`, `heavy`, `rush_hour`, or `--rates=N,E,S,W` (vehicles per hour); `--time`: 0 day, 1 sunset, 2 night. The learned controllers need exported policies; the startup screen shows the exact command when they are missing.
+`--controller`: `manual`, `fixed_time`, `actuated`, `shared_ppo`, `ippo`, `mappo`; `--density`: `light`, `medium`, `heavy`, `rush_hour`, or `--rates=N,E,S,W` (vehicles per hour); `--time`: 0 day, 1 sunset, 2 night. The learned controllers need exported policies; the startup screen shows the exact command when they are missing.
 
 The Phase 1-10 scene is still there: `& $env:METROPO_GODOT --path godot res://scenes/main/main.tscn` (keys `1 2 3`, `Tab`, `O`, `C`, `P`, `Space`, `[`, `]`).
 
@@ -40,6 +40,7 @@ cd python
 | Corridor: independent PPO and its evaluation (about 40 + 40 min) | see `docs/architecture/MULTI_INTERSECTION.md` | `experiments/phase8-corridor` |
 | Spill-back corridor: 3 independent + 3 MAPPO runs and evaluation (about 6 h + 1.8 h) | `docs/architecture/MAPPO.md` | `experiments/phase9-mappo` |
 | Phase 10: gentler MAPPO and unseen demand (about 3 h + 2.5 h) | see `docs/architecture/PHASE10_EXTENSIONS.md` | `experiments/phase10-extensions` |
+| Four agents on the 2 x 2 grid (about 4 h + 50 min) | see `docs/architecture/FOUR_AGENTS.md` | `experiments/phase15-four-agents` |
 | Policy in the app | `python -m metropo.export_policy --checkpoint <last.pt> --out ..\experiments\policies\ppo_policy.json`, then key `C` in the app | |
 
 Determinism: the simulation, environment and evaluation are seeded. Re-running a recorded baseline or PPO episode reproduces its numbers exactly on the same machine and software versions (tested). One interrupted MAPPO run was restarted with the same seed and its repeated updates matched exactly on this machine; a full training rerun was not compared bit-for-bit (PyTorch CPU kernels can differ across versions and thread counts).

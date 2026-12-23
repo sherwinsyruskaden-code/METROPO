@@ -14,23 +14,28 @@
     "manual": {"title": "Manual", "text": "You switch the lights. P changes the phase of the junction nearest to the camera."},
     "fixed_time": {"title": "Fixed-time", "text": "Every junction repeats the same timed plan, whatever the traffic."},
     "actuated": {"title": "Actuated", "text": "Detectors extend a green while vehicles keep arriving and skip empty phases."},
+    "shared_ppo": {"title": "Shared PPO", "text": "The same trained network runs every junction on local observations. The best learned controller on the grid (Phase 15).", "learned": true},
     "ippo": {"title": "Independent PPO", "text": "Each junction runs its own trained neural network on local observations.", "learned": true},
     "mappo": {"title": "MAPPO", "text": "One network per junction, trained together with a shared critic. Acts on local observations.", "learned": true}
   },
   "policies": {
+    "shared_ppo": {
+      "*": {"shared_file": "experiments/policies/ppo_policy.json", "note": "Phase 6 PPO agent, copied to every junction without further training.",
+        "create": "python -m metropo.export_policy --checkpoint experiments/phase6-ppo/run4/last.pt --out experiments/policies/ppo_policy.json"}
+    },
     "ippo": {
       "single": {"files": ["experiments/policies/ppo_policy.json"], "note": "Phase 6 PPO agent, trained on one junction.",
         "create": "python -m metropo.export_policy --checkpoint experiments/phase6-ppo/run4/last.pt --out experiments/policies/ppo_policy.json"},
       "corridor3": {"dir": "experiments/policies/corridor3_ippo", "note": "Trained in Phase 9 on the earlier linked corridor, transferred to this road network without retraining.",
         "create": "python -m metropo.export_policy --run experiments/phase9-mappo/indep_s1 --out-dir experiments/policies/corridor3_ippo"},
       "grid2x2": {"dir": "experiments/policies/grid2x2_ippo", "note": "Four agents trained on this grid (Phase 15).",
-        "create": "python -m metropo.export_policy --run experiments/phase15-four-agents/ippo_s1 --out-dir experiments/policies/grid2x2_ippo"}
+        "create": "python -m metropo.export_policy --run experiments/phase15-four-agents/ippo_s3 --out-dir experiments/policies/grid2x2_ippo"}
     },
     "mappo": {
       "corridor3": {"dir": "experiments/policies/corridor3_mappo", "note": "Trained in Phase 10 on the earlier linked corridor, transferred to this road network without retraining.",
         "create": "python -m metropo.export_policy --run experiments/phase10-extensions/mappo_lowlr_s1 --out-dir experiments/policies/corridor3_mappo"},
       "grid2x2": {"dir": "experiments/policies/grid2x2_mappo", "note": "Four agents trained on this grid (Phase 15).",
-        "create": "python -m metropo.export_policy --run experiments/phase15-four-agents/mappo_s1 --out-dir experiments/policies/grid2x2_mappo"}
+        "create": "python -m metropo.export_policy --run experiments/phase15-four-agents/mappo_s3 --out-dir experiments/policies/grid2x2_mappo"}
     }
   },
   "camera": {"mouse_sensitivity": 0.18, "fly_speed_mps": 25.0, "high_quality": 1, "min_height_m": 1.0, "max_height_m": 420.0, "margin_m": 220.0}

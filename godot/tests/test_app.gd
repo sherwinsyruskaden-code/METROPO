@@ -90,6 +90,11 @@ func _test_session() -> void:
 	var s: SessionConfig = SessionConfig.create(missing)
 	s.controller = "ippo"
 	_check(s.problems().size() == 1 and s.problems()[0].contains("COMMAND"), "missing policy files name the command that creates them")
+	var shared: AppConfig = AppConfig.load_file()
+	for id: String in ["single", "grid2x2", "custom"]:
+		var net: CityNetwork = CityNetwork.load_id(id)
+		var used: Array[String] = shared.policy_files("shared_ppo", net)
+		_check(used.size() == net.junctions.size() and used.count(used[0]) == used.size(), "shared PPO uses one policy at every junction of %s" % id)
 	# Four different policy files must give four agents that act on their own weights.
 	var fixture: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://tests/fixtures/policy_tiny.json"))
 	var files: Array[String] = []

@@ -41,9 +41,11 @@ func is_learned(controller: String) -> bool:
 	return bool((controllers.get(controller, {}) as Dictionary).get("learned", false))
 
 
-## Policy entry for a controller on a network, or {} when none has been trained.
+## Policy entry for a controller on a network, or {} when none has been trained. The entry
+## "*" applies to every network without its own.
 func policy_entry(controller: String, network_id: String) -> Dictionary:
-	return (policies.get(controller, {}) as Dictionary).get(network_id, {})
+	var entries: Dictionary = policies.get(controller, {})
+	return entries.get(network_id, entries.get("*", {}))
 
 
 ## One policy file per junction, in junction order.
@@ -53,6 +55,9 @@ func policy_files(controller: String, city: CityNetwork) -> Array[String]:
 	if entry.has("files"):
 		for f: Variant in entry["files"]:
 			out.append("res://../" + str(f))
+	elif entry.has("shared_file"):
+		for j: CityNetwork.Junction in city.junctions:
+			out.append("res://../" + str(entry["shared_file"]))
 	elif entry.has("dir"):
 		for j: CityNetwork.Junction in city.junctions:
 			out.append("res://../%s/%s.json" % [entry["dir"], j.id])
