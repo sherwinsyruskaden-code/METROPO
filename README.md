@@ -1,10 +1,10 @@
 # METROPO
 
-> **Status: all planned phases (0-10) are complete.** Three linked intersections run in a custom Godot traffic engine, controlled by fixed-time, actuated, PPO, independent multi-agent PPO or MAPPO controllers.
+> **Status: Phases 0-15 are complete.** A connected 3D city (single junction, three-junction corridor, 2 x 2 grid or a custom network) runs in a custom Godot traffic engine. Its signals are controlled by hand, by fixed-time or actuated control, or by trained PPO and MAPPO agents.
 >
-> **Main result:** one PPO policy trained on a single intersection and reused unchanged at all three beats actuated control on episode return in 8 of 10 demand scenarios (paired 95% intervals exclude 0; the other two are not distinguishable), including 3 of 4 it never trained on. Multi-agent fine-tuning, including MAPPO, has not shown an overall gain over it. Details: [Phase 10](docs/architecture/PHASE10_EXTENSIONS.md), [MAPPO](docs/architecture/MAPPO.md), [independent PPO](docs/architecture/MULTI_INTERSECTION.md), [single-agent evaluation](docs/architecture/EVALUATION.md).
+> **Main result:** one PPO policy trained on a single intersection and reused unchanged is the best learned controller, on the earlier corridor and on the 2 x 2 grid. On the grid it has a better return than actuated control in 6 of 11 demand scenarios and a worse one in 3, with less waiting but slightly fewer vehicles served. Four agents trained together did not beat it; among those, MAPPO beat independent PPO in 9 of 11 scenarios. Details: [four agents](docs/architecture/FOUR_AGENTS.md), [Phase 10](docs/architecture/PHASE10_EXTENSIONS.md), [MAPPO on the corridor](docs/architecture/MAPPO.md), [single-agent evaluation](docs/architecture/EVALUATION.md).
 >
-> How to run everything: [REPRODUCE.md](docs/REPRODUCE.md). All results are from simulation. The windowed app has not yet been checked by hand by the project owner.
+> How to run everything: [REPRODUCE.md](docs/REPRODUCE.md). The city and its graphics: [VISUALS.md](docs/architecture/VISUALS.md). All results are from simulation.
 
 METROPO is a custom 3D urban traffic simulation and intelligent traffic-management platform. Its long-term aim is a visually convincing simulated city in which reinforcement-learning (RL) agents learn to control traffic signals, and eventually coordinate across multiple intersections.
 
@@ -20,7 +20,7 @@ METROPO is a custom 3D urban traffic simulation and intelligent traffic-manageme
 
 | Concern | Choice |
 |---|---|
-| Simulation + visualisation | Godot 4.8 (standard build, Mobile renderer), GDScript |
+| Simulation + visualisation | Godot 4.8 (standard build, Forward+ renderer), GDScript |
 | AI backend / RL environment | Python 3.11+, NumPy |
 | Neural networks | PyTorch (CPU only) |
 | Algorithms | PPO, independent PPO, MAPPO (all implemented in this repository) |
@@ -51,6 +51,11 @@ A modular monolith: one repository, clear module boundaries, no microservices. T
 8. Multiple independent PPO agents
 9. MAPPO and multi-agent coordination
 10. Extensions: gentler MAPPO fine-tuning and an unseen-demand test (GNNs, forecasting and emergency vehicles were not built, see ADR-0015)
+11. Audit and design of the upgrade
+12. City and vehicle visuals
+13. Cameras, live metrics and controls
+14. Connected city networks and the startup screen
+15. Four trained agents on the 2 x 2 grid
 
 Full detail: [DEVELOPMENT_ROADMAP.md](docs/roadmap/DEVELOPMENT_ROADMAP.md).
 

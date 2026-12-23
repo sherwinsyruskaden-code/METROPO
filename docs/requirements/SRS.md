@@ -24,7 +24,7 @@ Traffic-signal timing strongly affects congestion, yet fixed-time and simple act
 - FR-SIM-6 (M): Collision avoidance; collisions are detected and reported as errors, not silently ignored.
 - FR-SIM-7 (M): Configurable, seedable, time-varying demand.
 - FR-SIM-8 (M): Deterministic: same config + seed → same trajectory.
-- FR-SIM-9 (S): Connected networks in which one vehicle drives from entry to exit across several junctions (single, three-junction corridor, 2 x 2 grid, custom; `docs/architecture/CITY_NETWORK.md`). *Phase 11.*
+- FR-SIM-9 (S): Connected networks in which one vehicle drives from entry to exit across several junctions (single, three-junction corridor, 2 x 2 grid, custom; `docs/architecture/CITY_NETWORK.md`). *Phase 14.*
 
 ### 3.2 Visualisation
 - FR-VIS-1 (M): 3D roads, intersections, markings, signals, vehicles, simple buildings.
@@ -32,8 +32,8 @@ Traffic-signal timing strongly affects congestion, yet fixed-time and simple act
 - FR-VIS-3 (S): Live overlay of agent decisions (current phase, chosen action, queue lengths, reward).
 - FR-VIS-4 (M): Rendering is optional and cannot change simulation results.
 - FR-VIS-5 (S): Detailed city, vehicles, day/sunset/night and rain (`docs/architecture/VISUALS.md`). *Phase 12.*
-- FR-VIS-6 (S): Startup screen for network, controller, demand, seed and visuals; every option takes effect. *Phase 13.*
-- FR-VIS-7 (S): Live metrics, agent decisions, map with the camera position, and controls for speed, pause and demand. *Phase 14.*
+- FR-VIS-6 (S): Startup screen for network, controller, demand, seed and visuals; every option takes effect. *Phase 14.*
+- FR-VIS-7 (S): Live metrics, agent decisions, map with the camera position, and controls for speed, pause and demand. *Phase 13.*
 
 ### 3.3 AI
 - FR-AI-1 (M): Gym-style environment (`reset`, `step`, observation/action/reward spaces) over the simulator.

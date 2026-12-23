@@ -85,3 +85,10 @@ Common to all phases: update README status and docs; small reviewable commits; r
 - **Acceptance**: each extension compared to the prior best method; negative results recorded.
 - **Testing**: per-extension unit tests; resource budget check.
 - **Result**: two extensions chosen from the Phase 9 findings (ADR-0015): gentler MAPPO fine-tuning and an unseen-demand test. GNNs, forecasting and emergency vehicles were considered and not built. Results: [PHASE10_EXTENSIONS.md](../architecture/PHASE10_EXTENSIONS.md).
+
+## Phases 11-15 — Connected city, visuals and four agents (complete)
+- **Phase 11, audit and design**: [UPGRADE_PLAN.md](../architecture/UPGRADE_PLAN.md), ADRs 0016-0019.
+- **Phase 12, visuals**: procedural city and vehicles, day/sunset/night, High and Balanced graphics ([VISUALS.md](../architecture/VISUALS.md), ADR-0017).
+- **Phase 13, cameras and HUD**: free flight, follow mode, live metrics, map, speed/pause/density controls (ADR-0018).
+- **Phase 14, connected networks and startup screen**: one simulation with real roads between junctions; single, corridor, 2 x 2 grid and custom networks ([CITY_NETWORK.md](../architecture/CITY_NETWORK.md), ADR-0016).
+- **Phase 15, four agents**: 3 runs each of independent PPO and MAPPO, 594 evaluation episodes. MAPPO beat independent PPO in 9 of 11 scenarios; neither beat the reused single-junction policy ([FOUR_AGENTS.md](../architecture/FOUR_AGENTS.md), ADR-0019).

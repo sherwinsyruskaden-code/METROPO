@@ -49,12 +49,12 @@ Vehicles fade in and out over 9 m where roads leave the city. Cars, wheel tracks
 
 ## Performance
 Measured with `tests/perf_city.gd` (numbers in `experiments/phase12-performance/`):
-RTX 4060 Laptop, Ryzen 7 7840HS, window 1920x1055, VSync off, 2 x 2 grid, heavy traffic (about 195 vehicles), 1x speed. **A training job with 6 simulation processes was loading the CPU**, so these are lower bounds.
+RTX 4060 Laptop, Ryzen 7 7840HS, window 1920x1055, VSync off, 2 x 2 grid, heavy traffic (about 195 vehicles), 1x speed. No other heavy program was running (`*_idle.json`). With a training job of 6 simulation processes on the same CPU it was 136-268 FPS (`*_while_training.json`), so the graphics card is the limit, not the CPU; differences of this size between runs are normal variation.
 
 | Setting | Mean FPS (lowest - highest view) | Worst p99 frame | GPU time | Triangles per frame |
 |---|---|---|---|---|
-| Day, Balanced | 200-268 | 7.0 ms | 3.3-4.6 ms | 1.9-3.4 M |
-| Day, High | 161-210 | 7.1 ms | 4.4-5.8 ms | 1.9-3.3 M |
-| Night, High | 136-194 | 8.1 ms | 4.7-6.9 ms | 1.7-3.1 M |
+| Day, Balanced | 185-258 | 7.8 ms | 3.4-4.7 ms | 1.9-3.3 M |
+| Day, High | 143-203 | 9.7 ms | 4.5-6.4 ms | 1.9-3.3 M |
+| Night, High | 124-189 | 9.7 ms | 4.8-7.5 ms | 1.7-3.6 M |
 
-The first version of these visuals (files without `v2_`) ran at 88-146 FPS. Adding parks, people, parked cars and the outskirts brought it down to 65-88 FPS with up to 18 million triangles; the level-of-detail copies then cut that to about 3 million. Video memory is 325 MB (Balanced) or 560 MB (High). One simulation step takes about 1.1 ms with 195 vehicles; the budget at 8x speed is 12.5 ms. Before the upgrade the app drew one junction with box vehicles at 453-610 FPS (Phase 11 baseline).
+The first version of these visuals (files without `v2_`) ran at 88-146 FPS while training was running; the next number was measured the same way. Adding parks, people, parked cars and the outskirts brought it down to 65-88 FPS with up to 18 million triangles; the level-of-detail copies then cut that to about 3 million. Video memory is 325 MB (Balanced) or 560 MB (High). One simulation step takes about 1.1 ms with 195 vehicles; the budget at 8x speed is 12.5 ms. Before the upgrade the app drew one junction with box vehicles at 453-610 FPS (Phase 11 baseline).

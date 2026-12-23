@@ -1,0 +1,67 @@
+{
+  "adapter": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "controller": "actuated",
+  "density": "heavy",
+  "load_ms": 739,
+  "network": "grid2x2",
+  "quality": "high",
+  "renderer": "forward_plus",
+  "simulation_step_ms": 0.926,
+  "speed": 1.0,
+  "static_memory_mb": 112.6,
+  "time_of_day": "Day",
+  "video_memory_mb": 548.8,
+  "views": {
+    "City overview": {
+      "draw_calls": 581,
+      "gpu_ms": 4.49,
+      "mean_fps": 203.4,
+      "p50_ms": 4.97,
+      "p99_ms": 5.73,
+      "render_cpu_ms": 0.76,
+      "triangles": 2052861,
+      "vehicles": 190
+    },
+    "Following": {
+      "draw_calls": 408,
+      "gpu_ms": 5.9,
+      "mean_fps": 157.3,
+      "p50_ms": 6.37,
+      "p99_ms": 7.84,
+      "render_cpu_ms": 0.68,
+      "triangles": 2930403,
+      "vehicles": 196
+    },
+    "Intersection": {
+      "draw_calls": 562,
+      "gpu_ms": 6.4,
+      "mean_fps": 143.0,
+      "p50_ms": 6.87,
+      "p99_ms": 9.69,
+      "render_cpu_ms": 0.81,
+      "triangles": 3300677,
+      "vehicles": 193
+    },
+    "Street level": {
+      "draw_calls": 439,
+      "gpu_ms": 5.27,
+      "mean_fps": 174.8,
+      "p50_ms": 5.78,
+      "p99_ms": 6.57,
+      "render_cpu_ms": 0.7,
+      "triangles": 2931671,
+      "vehicles": 192
+    },
+    "Top-down": {
+      "draw_calls": 495,
+      "gpu_ms": 4.7,
+      "mean_fps": 191.7,
+      "p50_ms": 5.17,
+      "p99_ms": 6.59,
+      "render_cpu_ms": 0.71,
+      "triangles": 1873973,
+      "vehicles": 195
+    }
+  },
+  "window": "1920x1055"
+}
