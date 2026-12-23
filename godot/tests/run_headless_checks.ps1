@@ -68,7 +68,7 @@ $steps += & $test "test_controllers.gd" "Phase 4: controllers, scenarios, reprod
 foreach ($part in "legacy", "heavy", "medium", "spillback", "networks") {
     $steps += & $test "test_city.gd" "Phase 14: connected city networks" "--part=$part"
 }
-foreach ($part in "views", "session", "runner", "camera", "shell") {
+foreach ($part in "views", "session", "runner", "camera", "shell", "launch") {
     $steps += & $test "test_app.gd" "Phases 12-14: session, views, camera, HUD" "--part=$part"
 }
 $steps += & $test "test_sim_core.gd" "Phase 3: traffic simulation engine"

@@ -25,7 +25,7 @@ func _run() -> void:
 	print("== METROPO test_app ==")
 	_app = AppConfig.load_file()
 	_check(_app.errors.is_empty(), "app.json loads %s" % [_app.errors])
-	var parts: Dictionary = {"session": _test_session, "runner": _test_runner, "views": _test_views, "camera": _test_camera, "shell": _test_shell}
+	var parts: Dictionary = {"session": _test_session, "runner": _test_runner, "views": _test_views, "camera": _test_camera, "shell": _test_shell, "launch": _test_every_launch}
 	var only: String = ""
 	for arg: String in OS.get_cmdline_user_args():
 		if arg.begins_with("--part="):
@@ -291,6 +291,14 @@ func _test_camera() -> void:
 	session.choose_view(CityCamera.Mode.FOLLOW)
 	var id: int = cam.followed_id
 	_check(id >= 0 and cam.mode == CityCamera.Mode.FOLLOW, "follow picks a vehicle")
+	var lowest: float = INF
+	for each: SimVehicle in session.runner.sim.vehicles:
+		cam.follow(each.id)
+		for i: int in 80:
+			cam.move(Vector3.ZERO, false, 0.016)
+		lowest = minf(lowest, cam.position.y)
+	_check(lowest > 4.2, "the follow camera starts above any vehicle queued behind (lowest %.1f m)" % lowest)
+	cam.follow(id)
 	cam.follow_neighbour(1)
 	_check(cam.followed_id != id and session.fleet.has_vehicle(cam.followed_id), "switch to another vehicle")
 	id = cam.followed_id
@@ -367,3 +375,35 @@ func _test_shell() -> void:
 	await process_frame
 	_check(app.running == null and app.screen != null and app.session.network_id == "corridor3", "Menu returns to the startup screen and keeps the choices")
 	app.free()
+
+
+## Every choice the startup screen offers must either run with moving traffic and without a
+## collision, or be refused with an explanation. (Trained agents are not in the repository, so
+## on a fresh clone the learned controllers are refused.)
+func _test_every_launch() -> void:
+	var ran: int = 0
+	for network: String in CityNetwork.list_ids():
+		for controller: String in _app.controllers:
+			_launch(_session(network, controller, "medium"))
+			ran += 1
+	for density: String in _app.density:
+		_launch(_session("grid2x2", "actuated", density))
+	_check(ran == CityNetwork.list_ids().size() * _app.controllers.size(), "all %d network and controller pairs were tried" % ran)
+
+
+func _launch(s: SessionConfig) -> void:
+	var name: String = "%s / %s / %s" % [s.network_id, s.controller, s.density]
+	var problems: Array[String] = s.problems()
+	if not problems.is_empty():
+		_check(_app.is_learned(s.controller) and problems[0].length() > 40, "%s is refused: %s" % [name, problems[0].get_slice("\n", 0)])
+		return
+	var r := CityRunner.new()
+	var errors: Array[String] = r.setup(s)
+	if not errors.is_empty():
+		_check(false, "%s starts %s" % [name, errors])
+		return
+	for i: int in 1200:
+		r.step()
+	_check(r.sim.spawned > 5 and r.sim.mean_speed_mps() >= 0.0 and r.sim.collisions == 0 \
+			and (r.sim.exited > 0 or s.controller == "manual" or s.density == "light"),
+			"%s runs 120 s: %d entered, %d left, 0 collisions" % [name, r.sim.spawned, r.sim.exited])

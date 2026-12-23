@@ -9,6 +9,8 @@ extends Camera3D
 signal mode_changed(mode: int)
 
 enum Mode { FREE, OVERVIEW, INTERSECTION, STREET, TOP, FOLLOW }
+## Steep enough to look over a truck or bus standing behind the followed vehicle.
+const FOLLOW_PITCH_DEG: float = -24.0
 const TITLES: Array[String] = ["Free camera", "City overview", "Intersection", "Street level", "Top-down", "Following"]
 const TRANSITION_S: float = 0.9
 const FAST: float = 3.0
@@ -33,7 +35,7 @@ var _from: Transform3D
 var _to: Transform3D
 var _blend: float = 1.0
 var _orbit_yaw: float = 0.0
-var _orbit_pitch: float = -14.0
+var _orbit_pitch: float = FOLLOW_PITCH_DEG
 var _distance: float = 11.0
 var _chase_yaw: float = 0.0
 
@@ -85,7 +87,7 @@ func follow(id: int) -> bool:
 	_blend = 0.0
 	if fresh:
 		_orbit_yaw = 0.0
-		_orbit_pitch = -14.0
+		_orbit_pitch = FOLLOW_PITCH_DEG
 	_distance = clampf(_fleet.vehicle(id).length_m * 1.1 + 5.5, 7.0, 22.0)
 	_chase_yaw = _fleet.transform_of(id).basis.get_euler().y
 	mode_changed.emit(mode)
