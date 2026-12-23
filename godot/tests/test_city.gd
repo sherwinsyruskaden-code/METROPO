@@ -38,6 +38,7 @@ func _run() -> void:
 		"networks": func() -> void:
 			_test_networks()
 			_test_invalid_networks()
+			_test_long_vehicle_tail()
 			_test_reproducible(),
 		"legacy": _test_legacy_equivalence,
 		"medium": _test_grid_traffic.bind("actuated", "medium_balanced", 900.0),
@@ -190,3 +191,37 @@ func _test_reproducible() -> void:
 		hashes.append(sim.state_hash())
 	_check(hashes[0] == hashes[1], "same seed, same result")
 	_check(hashes[0] != hashes[2], "another seed, another result")
+
+
+## A bus is longer than the right-turn connection: with its front already on the next road
+## its tail still covers the start of the turn. A follower going straight must wait for it.
+## (Regression: found as 1 collision in the 594 Phase 15 evaluation episodes.)
+func _test_long_vehicle_tail() -> void:
+	var made: Array = _make("grid2x2", "light_balanced", 1)
+	var sim: TrafficSim = made[1]
+	sim._sources.clear()   # no other traffic
+	var turn: SimSegment = sim.segment("I0_CN_W_in1_right")
+	var through: SimSegment = sim.segment("I0_CN_W_in1_straight")
+	var bus: SimVehicle = _place(sim, turn, "bus", 85.0)
+	var car: SimVehicle = _place(sim, through, "suv", 70.0)
+	sim.set_phase("PH_EW_THROUGH", 0)
+	var tail_seen: bool = false
+	var car_entered: bool = false
+	for i: int in 300:
+		if bus.segment() == turn.to_segment:
+			bus.s = minf(bus.s, 5.0)   # stuck in a queue with the tail on the connection
+			bus.v = 0.0
+			tail_seen = true
+		sim.step()
+		car_entered = car_entered or car.route_index > 0
+	_check(tail_seen and bus.s < bus.length_m, "a stopped bus leaves its tail on the right turn")
+	_check(not car_entered and car.v < 0.1, "the follower going straight waits behind the tail")
+	_check(sim.collisions == 0, "no collision with the tail of a turning bus %s" % [sim.collision_log])
+
+
+func _place(sim: TrafficSim, conn: SimSegment, type: String, s_front: float) -> SimVehicle:
+	var arrival := TrafficSim.Arrival.new()
+	arrival.type = type
+	arrival.length_m = float(sim.config.vehicle_types[type]["length_m"])
+	arrival.route = [sim.segment(conn.connection.from_lane_id), conn, conn.to_segment]
+	return sim._create_vehicle(arrival, s_front, 0.0, sim.config.desired_speed_mps, false)

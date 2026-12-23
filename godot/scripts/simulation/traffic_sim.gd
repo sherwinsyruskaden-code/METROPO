@@ -633,16 +633,23 @@ func _consider_siblings(v: SimVehicle) -> void:
 		if conn.id == own_id:
 			continue
 		var other: SimSegment = _segments[conn.id]
-		if other.vehicles.is_empty():
-			continue
-		var r: SimVehicle = other.vehicles[0]
-		var rear: float = r.s - r.length_m
+		var r: SimVehicle
+		var front: float
+		if not other.vehicles.is_empty():
+			r = other.vehicles[0]
+			front = r.s
+		else:
+			r = _tail_on(other) if _city else null
+			if r == null:
+				continue
+			front = other.length_m + r.s
+		var rear: float = front - r.length_m
 		if rear > zone:
 			continue
 		var gap: float
 		if on_lane:
 			gap = (in_seg.length_m - v.s) + rear
-		elif r.s > v.s:
+		elif front > v.s:
 			gap = rear - v.s
 		else:
 			continue
@@ -650,6 +657,17 @@ func _consider_siblings(v: SimVehicle) -> void:
 			_lead_gap = maxf(gap, 0.0)
 			_lead_v = r.v
 			_lead_id = r.id
+
+
+## The vehicle whose front has already left connection `conn` while its tail is still on it
+## (a bus is longer than a right turn), or null.
+func _tail_on(conn: SimSegment) -> SimVehicle:
+	if conn.to_segment.vehicles.is_empty():
+		return null
+	var r: SimVehicle = conn.to_segment.vehicles[0]
+	if r.s < r.length_m and r.route_index > 0 and r.route[r.route_index - 1] == conn:
+		return r
+	return null
 
 
 func _find_route_leader(v: SimVehicle) -> void:
