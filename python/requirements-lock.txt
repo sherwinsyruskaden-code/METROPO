@@ -1,0 +1,6 @@
+# Exact versions used for all Phase 16 results (Python 3.11.9, Windows 11, CPU only).
+#   python -m pip install -r python/requirements-lock.txt --extra-index-url https://download.pytorch.org/whl/cpu
+numpy==2.4.6
+torch==2.16.0+cpu
+pytest==9.2.0
+ruff==0.17.8
