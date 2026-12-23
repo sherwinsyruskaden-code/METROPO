@@ -1,0 +1,16 @@
+{
+  "changed_by_more_than_1_mps2_steps": 3,
+  "changed_by_truck_or_bus_steps": 0,
+  "changed_steps": 402,
+  "collisions": 0,
+  "controller": "experiments/policies/grid2x2_mappo",
+  "overlap_steps": 0,
+  "return": -2279.89999999996,
+  "rule": "old",
+  "scenario": "rush_profile",
+  "seed": 1000,
+  "tail_is_leader_steps": 807,
+  "vehicle_steps": 1750682,
+  "vehicles": 1035,
+  "vehicles_affected": 60
+}

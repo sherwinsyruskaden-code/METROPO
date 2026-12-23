@@ -2,9 +2,15 @@
 
 from __future__ import annotations
 
+import csv
+import json
+from pathlib import Path
+
 import numpy as np
+import pytest
 import torch
 
+from metropo import train_city
 from metropo.city_rollout import Episode, EpisodeJob, NumpyActor
 from metropo.mappo import CentralCritic
 from metropo.ppo import ActorCritic, PPOConfig, ppo_update
@@ -79,3 +85,94 @@ def test_jobs_are_reproducible_and_cover_the_scenarios() -> None:
     one = make_jobs(np.random.default_rng(3), names, 6)
     assert one == make_jobs(np.random.default_rng(3), names, 6)
     assert {j.scenario for j in one[:4]} == set(names)
+
+
+class _FakePool:
+    """Stands in for the Godot workers: episodes depend only on the job and the actors."""
+
+    agent_ids, obs_size, n_actions = ["I0", "I1", "I2", "I3"], 5, 3
+    fail_at: int | None = None
+    calls = 0
+
+    def __init__(self, *_: object) -> None:
+        pass
+
+    def __enter__(self) -> _FakePool:
+        return self
+
+    def __exit__(self, *_: object) -> None:
+        pass
+
+    def play(self, actors: list[NumpyActor], jobs: list[EpisodeJob]) -> list[Episode]:
+        _FakePool.calls += 1
+        if _FakePool.fail_at == _FakePool.calls:
+            raise KeyboardInterrupt
+        out = []
+        for j in jobs:
+            obs = np.random.default_rng(j.seed).random((21, 4, 5))
+            rng = np.random.default_rng(j.sampling_seed)
+            picks = [[actors[k].sample(o[k], rng) for k in range(4)] for o in obs[:-1]]
+            act = np.array([[p[0] for p in row] for row in picks])
+            metrics = dict.fromkeys(["mean_travel_time_s", "throughput_vph",
+                                     "vehicles_unserved", "collisions"], 0)
+            logp = np.array([[p[1] for p in row] for row in picks])
+            out.append(Episode(j, obs, act, logp, -np.abs(act - 1.0) - obs[:-1, :, 0], metrics, {}))
+        return out
+
+
+def _config(algorithm: str) -> dict:
+    return {**CFG, "algorithm": algorithm, "seed": 1, "env_config": "x", "hidden_sizes": [8],
+            "critic_hidden": [8], "train_scenarios": ["a", "b"], "updates": 4,
+            "episodes_per_update": 2, "learning_rate": 1e-2, "critic_learning_rate": 1e-2,
+            "clip_ratio": 0.2, "entropy_coef": 0.01, "value_coef": 0.5, "max_grad_norm": 0.5,
+            "epochs": 2, "minibatch_size": 16, "critic_warmup_updates": 1}
+
+
+def _result(run: Path) -> tuple[list[list[str]], list[torch.Tensor]]:
+    with open(run / "progress.csv", newline="") as f:
+        rows = [r[:1] + r[2:] for r in csv.reader(f)]   # without the wall-clock column
+    state = torch.load(run / "state.pt", weights_only=True)
+    return rows, [t for net in state["nets"] for t in net.values()]
+
+
+@pytest.mark.parametrize("algorithm", ["ippo", "mappo"])
+def test_interrupted_run_continues_to_the_same_result(
+    algorithm: str, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr(train_city, "WorkerPool", _FakePool)
+    cfg = _config(algorithm)
+    _FakePool.fail_at, _FakePool.calls = None, 0
+    train_city.train(cfg, tmp_path / "whole", 1)
+    _FakePool.fail_at, _FakePool.calls = 3, 0
+    with pytest.raises(KeyboardInterrupt):
+        train_city.train(cfg, tmp_path / "cut", 1)
+    # a crash between the progress row and the state file leaves one row too many
+    with open(tmp_path / "cut" / "progress.csv", "a") as f:
+        f.write("3,0,0\n")
+    _FakePool.fail_at = None
+    train_city.train(cfg, tmp_path / "cut", 1)
+    rows, weights = _result(tmp_path / "whole")
+    rows_cut, weights_cut = _result(tmp_path / "cut")
+    assert len(rows) == 5 and rows == rows_cut
+    assert all(torch.equal(a, b) for a, b in zip(weights, weights_cut, strict=True))
+    calls = _FakePool.calls
+    train_city.train(cfg, tmp_path / "cut", 1)       # finished: nothing happens
+    assert _FakePool.calls == calls
+
+
+def test_a_run_cannot_be_continued_with_other_settings_or_engine(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr(train_city, "WorkerPool", _FakePool)
+    _FakePool.fail_at = None
+    cfg, run = _config("ippo"), tmp_path / "run"
+    train_city.train(cfg, run, 1)
+    with pytest.raises(ValueError, match="another config"):
+        train_city.train({**cfg, "learning_rate": 1.0}, run, 1)
+    known = json.loads((run / "provenance.json").read_text())
+    (run / "provenance.json").write_text(json.dumps({**known, "engine_sha256": "x"}))
+    with pytest.raises(ValueError, match="engine changed"):
+        train_city.train(cfg, run, 1)
+    (run / "state.pt").unlink()
+    with pytest.raises(FileExistsError):             # never overwrite an older run
+        train_city.train(cfg, run, 1)

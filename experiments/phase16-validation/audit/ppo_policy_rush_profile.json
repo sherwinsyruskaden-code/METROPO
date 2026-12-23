@@ -1,0 +1,16 @@
+{
+  "changed_by_more_than_1_mps2_steps": 4,
+  "changed_by_truck_or_bus_steps": 88,
+  "changed_steps": 564,
+  "collisions": 0,
+  "controller": "experiments/policies/ppo_policy.json",
+  "overlap_steps": 0,
+  "return": -2072.45599999997,
+  "rule": "old",
+  "scenario": "rush_profile",
+  "seed": 1000,
+  "tail_is_leader_steps": 1064,
+  "vehicle_steps": 1609593,
+  "vehicles": 1071,
+  "vehicles_affected": 83
+}

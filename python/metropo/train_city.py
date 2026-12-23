@@ -8,13 +8,22 @@
   observation during training only, and rewards are mixed with the team mean (ADR-0014).
 Everything else (scenarios, budget, warm start, episode seeds) is identical, so the
 comparison isolates the centralised critic and the shared reward.
+
+Resumable: after every update `state.pt` holds everything the next update depends on
+(networks, optimisers, random generators). Running the same command again continues after the
+last finished update and gives the same result as an uninterrupted run; a finished run is left
+alone. `provenance.json` records which code and engine produced the run.
 """
 
 from __future__ import annotations
 
 import argparse
 import csv
+import hashlib
 import json
+import os
+import platform
+import subprocess
 import time
 from pathlib import Path
 from typing import Any
@@ -97,12 +106,68 @@ def make_jobs(rng: np.random.Generator, scenarios: list[str], n: int) -> list[Ep
     ]
 
 
+ROOT = Path(__file__).resolve().parents[2]
+ENGINE_DIRS = ("simulation", "rl", "control", "city", "network")
+
+
+def provenance(cfg: dict[str, Any]) -> dict[str, Any]:
+    """What is needed to tell later exactly which engine and starting point a run used."""
+    def git(*args: str) -> str:
+        r = subprocess.run(["git", *args], cwd=ROOT, capture_output=True, text=True, check=False)
+        return r.stdout.strip()
+
+    engine = hashlib.sha256()
+    for d in ENGINE_DIRS:
+        for f in sorted((ROOT / "godot" / "scripts" / d).glob("*.gd")):
+            engine.update(f.name.encode() + f.read_bytes().replace(b"\r\n", b"\n"))
+    warm = cfg.get("init_checkpoint")
+    return {
+        "git_commit": git("rev-parse", "HEAD"),
+        "uncommitted_code_changes": bool(git("status", "--porcelain", "--", "godot/scripts",
+                                             "python", "configs")),
+        "engine_sha256": engine.hexdigest(),
+        "init_checkpoint_sha256":
+            hashlib.sha256(Path(warm).read_bytes()).hexdigest() if warm else None,
+        "python": platform.python_version(), "torch": torch.__version__,
+        "numpy": np.__version__,
+    }
+
+
+def _save_state(path: Path, state: dict[str, Any]) -> None:
+    """Write next to the target, then swap: an interruption cannot leave half a file."""
+    tmp = path.with_suffix(".tmp")
+    torch.save(state, tmp)
+    os.replace(tmp, path)
+
+
+def _keep_rows(path: Path, updates: int) -> list[list[str]]:
+    with open(path, newline="") as f:
+        rows = list(csv.reader(f))
+    return rows[: updates + 1]
+
+
 def train(cfg: dict[str, Any], out: Path, workers: int, godot: str | None = None) -> None:
     algorithm = cfg["algorithm"]
     if algorithm not in ("ippo", "mappo"):
         raise ValueError(f"unknown algorithm {algorithm!r}")
     out.mkdir(parents=True, exist_ok=True)
-    (out / "config.json").write_text(json.dumps(cfg, indent=2))
+    state_path = out / "state.pt"
+    state = torch.load(state_path, weights_only=True) if state_path.exists() else None
+    if state is None and (out / "progress.csv").exists():
+        raise FileExistsError(f"{out} holds a run without state.pt; choose another folder")
+    origin = provenance(cfg)
+    if state is not None:
+        known = json.loads((out / "provenance.json").read_text())
+        if json.loads((out / "config.json").read_text()) != cfg:
+            raise ValueError(f"{out} was started with another config; choose another folder")
+        if known["engine_sha256"] != origin["engine_sha256"]:
+            raise ValueError(f"the traffic engine changed since {out} was started")
+        if state["update"] >= int(cfg["updates"]):
+            print(f"{out}: already complete")
+            return
+    else:
+        (out / "config.json").write_text(json.dumps(cfg, indent=2))
+        (out / "provenance.json").write_text(json.dumps(origin, indent=2))
     torch.set_num_threads(int(cfg.get("torch_threads", 2)))
     torch.manual_seed(int(cfg["seed"]))
     job_rng = np.random.default_rng([int(cfg["seed"]), 1])
@@ -133,13 +198,29 @@ def train(cfg: dict[str, Any], out: Path, workers: int, godot: str | None = None
                 [p for n in nets for p in n.actor.parameters()], lr=cfg["learning_rate"], eps=1e-5)
             critic_opt = torch.optim.Adam(
                 critic.parameters(), lr=cfg["critic_learning_rate"], eps=1e-5)
-        t0 = time.perf_counter()
+            opts = [actor_opt, critic_opt]
+        first, t0, rows = 1, time.perf_counter(), []
+        if state is not None:
+            first = state["update"] + 1
+            t0 -= state["wall_s"]
+            rows = _keep_rows(out / "progress.csv", state["update"])
+            for net, s in zip(nets, state["nets"], strict=True):
+                net.load_state_dict(s)
+            for opt, s in zip(opts, state["optimisers"], strict=True):
+                opt.load_state_dict(s)
+            if algorithm == "mappo":
+                critic.load_state_dict(state["critic"])
+            job_rng.bit_generator.state = json.loads(state["job_rng"])
+            update_rng.bit_generator.state = json.loads(state["update_rng"])
+            torch.set_rng_state(state["torch_rng"])
+            print(f"resuming after update {state['update']}", flush=True)
         with open(out / "progress.csv", "w", newline="") as f:
             w = csv.writer(f)
-            w.writerow(["update", "wall_s", "mean_return", *[f"return_{i}" for i in ids],
+            w.writerows(rows or [["update", "wall_s", "mean_return", *[f"return_{i}" for i in ids],
                         "mean_travel_time_s", "throughput_vph", "unserved", "collisions",
-                        "value_loss", "entropy", "approx_kl"])
-            for u in range(1, int(cfg["updates"]) + 1):
+                        "value_loss", "entropy", "approx_kl"]])
+            f.flush()
+            for u in range(first, int(cfg["updates"]) + 1):
                 jobs = make_jobs(job_rng, cfg["train_scenarios"], int(cfg["episodes_per_update"]))
                 eps = pool.play([NumpyActor(n) for n in nets], jobs)
                 if algorithm == "ippo":
@@ -173,6 +254,15 @@ def train(cfg: dict[str, Any], out: Path, workers: int, godot: str | None = None
                       flush=True)
                 for k, i in enumerate(ids):
                     save_checkpoint(nets[k], out / f"last_{i}.pt")
+                _save_state(state_path, {
+                    "update": u, "wall_s": time.perf_counter() - t0,
+                    "nets": [n.state_dict() for n in nets],
+                    "optimisers": [o.state_dict() for o in opts],
+                    "critic": critic.state_dict() if algorithm == "mappo" else None,
+                    "job_rng": json.dumps(job_rng.bit_generator.state),
+                    "update_rng": json.dumps(update_rng.bit_generator.state),
+                    "torch_rng": torch.get_rng_state(),
+                })
 
 
 def main() -> None:
