@@ -78,7 +78,7 @@ def x_axis(s: Svg, lo: float, hi: float, step: float, x0: float, x1: float, top:
         return x0 + (v - lo) / (hi - lo) * (x1 - x0)
     for v in np.arange(np.ceil(lo / step - 1e-9) * step, hi + 1e-9, step):
         s.line(at(v), top, at(v), bottom)
-        s.text(at(v), bottom + 17, format(v + 0.0, fmt).replace("+0.0", "0"), 11.5, MUTED,
+        s.text(at(v), bottom + 17, format(round(v, 6) + 0.0, fmt).replace("+0.0", "0"), 11.5, MUTED,
                "middle")
     s.text((x0 + x1) / 2, bottom + 38, title, 12, MUTED, "middle")
     return at
@@ -120,7 +120,7 @@ def fig_runs(r: dict, out: Path) -> None:
             s.line(m, y - 12, m, y + 12, INK, 2)
         for v in runs:
             s.dot(at(v), y, color, 6 if not hollow else 5, hollow)
-        s.text(812, y + 4, f"{np.mean(runs) + 0.0:.2f}", 12.5, INK)
+        s.text(812, y + 4, f"{round(np.mean(runs), 2) + 0.0:.2f}", 12.5, INK)
     s.save(out / "score_per_run.svg")
 
 

@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 470" width="860" height="470" font-family="Segoe UI, Helvetica, Arial, sans-serif" role="img" aria-label="Traffic measures">
+<rect width="860" height="470" fill="#ffffff"/>
+<text x="24.0" y="32.0" font-size="17" fill="#191919" text-anchor="start" font-weight="600">Traffic measures</text>
+<text x="24.0" y="53.0" font-size="12.5" fill="#666666" text-anchor="start" font-weight="400">Means over 11 scenarios, 10 traffic seeds and all training runs of a controller. Bars start at zero.</text>
+<text x="24.0" y="88.0" font-size="13" fill="#191919" text-anchor="start" font-weight="600">Average travel time (s)</text>
+<text x="24.0" y="104.0" font-size="11.5" fill="#666666" text-anchor="start" font-weight="400">lower is better</text>
+<text x="126.0" y="129.0" font-size="11.5" fill="#191919" text-anchor="end" font-weight="400">Fixed-time</text>
+<path d="M132.0,116.0h101.0q4.0,0 4.0,4.0v10.0q0,4.0 -4.0,4.0h-101.0z" fill="#b4b4b4"/>
+<text x="243.0" y="129.0" font-size="11.5" fill="#191919" text-anchor="start" font-weight="400">155</text>
+<text x="126.0" y="154.0" font-size="11.5" fill="#191919" text-anchor="end" font-weight="400">Actuated</text>
+<path d="M132.0,141.0h94.9q4.0,0 4.0,4.0v10.0q0,4.0 -4.0,4.0h-94.9z" fill="#6e6e6e"/>
+<text x="236.9" y="154.0" font-size="11.5" fill="#191919" text-anchor="start" font-weight="400">146</text>
+<text x="126.0" y="179.0" font-size="11.5" fill="#191919" text-anchor="end" font-weight="400">Shared PPO</text>
+<path d="M132.0,166.0h87.4q4.0,0 4.0,4.0v10.0q0,4.0 -4.0,4.0h-87.4z" fill="#257de0"/>
+<text x="229.4" y="179.0" font-size="11.5" fill="#191919" text-anchor="start" font-weight="400">135</text>
+<text x="126.0" y="204.0" font-size="11.5" fill="#191919" text-anchor="end" font-weight="400">Independent PPO</text>
+<path d="M132.0,191.0h95.5q4.0,0 4.0,4.0v10.0q0,4.0 -4.0,4.0h-95.5z" fill="#f47230"/>
+<text x="237.5" y="204.0" font-size="11.5" fill="#191919" text-anchor="start" font-weight="400">146</text>
+<text x="126.0" y="229.0" font-size="11.5" fill="#191919" text-anchor="end" font-weight="400">MAPPO</text>
+<path d="M132.0,216.0h96.1q4.0,0 4.0,4.0v10.0q0,4.0 -4.0,4.0h-96.1z" fill="#00b894"/>
+<text x="238.1" y="229.0" font-size="11.5" fill="#191919" text-anchor="start" font-weight="400">147</text>
+<text x="304.0" y="88.0" font-size="13" fill="#191919" text-anchor="start" font-weight="600">Average waiting time (s)</text>
+<text x="304.0" y="104.0" font-size="11.5" fill="#666666" text-anchor="start" font-weight="400">lower is better</text>
+<text x="406.0" y="129.0" font-size="11.5" fill="#191919" text-anchor="end" font-weight="400">Fixed-time</text>
+<path d="M412.0,116.0h101.0q4.0,0 4.0,4.0v10.0q0,4.0 -4.0,4.0h-101.0z" fill="#b4b4b4"/>
+<text x="523.0" y="129.0" font-size="11.5" fill="#191919" text-anchor="start" font-weight="400">90</text>
+<text x="406.0" y="154.0" font-size="11.5" fill="#191919" text-anchor="end" font-weight="400">Actuated</text>
+<path d="M412.0,141.0h95.4q4.0,0 4.0,4.0v10.0q0,4.0 -4.0,4.0h-95.4z" fill="#6e6e6e"/>
+<text x="517.4" y="154.0" font-size="11.5" fill="#191919" text-anchor="start" font-weight="400">85</text>
+<text x="406.0" y="179.0" font-size="11.5" fill="#191919" text-anchor="end" font-weight="400">Shared PPO</text>
+<path d="M412.0,166.0h68.7q4.0,0 4.0,4.0v10.0q0,4.0 -4.0,4.0h-68.7z" fill="#257de0"/>
+<text x="490.7" y="179.0" font-size="11.5" fill="#191919" text-anchor="start" font-weight="400">62</text>
+<text x="406.0" y="204.0" font-size="11.5" fill="#191919" text-anchor="end" font-weight="400">Independent PPO</text>
+<path d="M412.0,191.0h82.5q4.0,0 4.0,4.0v10.0q0,4.0 -4.0,4.0h-82.5z" fill="#f47230"/>
+<text x="504.5" y="204.0" font-size="11.5" fill="#191919" text-anchor="start" font-weight="400">74</text>
+<text x="406.0" y="229.0" font-size="11.5" fill="#191919" text-anchor="end" font-weight="400">MAPPO</text>
+<path d="M412.0,216.0h83.8q4.0,0 4.0,4.0v10.0q0,4.0 -4.0,4.0h-83.8z" fill="#00b894"/>
+<text x="505.8" y="229.0" font-size="11.5" fill="#191919" text-anchor="start" font-weight="400">75</text>
+<text x="584.0" y="88.0" font-size="13" fill="#191919" text-anchor="start" font-weight="600">Throughput (vehicles/h)</text>
+<text x="584.0" y="104.0" font-size="11.5" fill="#666666" text-anchor="start" font-weight="400">higher is better</text>
+<text x="686.0" y="129.0" font-size="11.5" fill="#191919" text-anchor="end" font-weight="400">Fixed-time</text>
+<path d="M692.0,116.0h93.8q4.0,0 4.0,4.0v10.0q0,4.0 -4.0,4.0h-93.8z" fill="#b4b4b4"/>
+<text x="795.8" y="129.0" font-size="11.5" fill="#191919" text-anchor="start" font-weight="400">1975</text>
+<text x="686.0" y="154.0" font-size="11.5" fill="#191919" text-anchor="end" font-weight="400">Actuated</text>
+<path d="M692.0,141.0h101.0q4.0,0 4.0,4.0v10.0q0,4.0 -4.0,4.0h-101.0z" fill="#6e6e6e"/>
+<text x="803.0" y="154.0" font-size="11.5" fill="#191919" text-anchor="start" font-weight="400">2119</text>
+<text x="686.0" y="179.0" font-size="11.5" fill="#191919" text-anchor="end" font-weight="400">Shared PPO</text>
+<path d="M692.0,166.0h97.6q4.0,0 4.0,4.0v10.0q0,4.0 -4.0,4.0h-97.6z" fill="#257de0"/>
+<text x="799.6" y="179.0" font-size="11.5" fill="#191919" text-anchor="start" font-weight="400">2051</text>
+<text x="686.0" y="204.0" font-size="11.5" fill="#191919" text-anchor="end" font-weight="400">Independent PPO</text>
+<path d="M692.0,191.0h95.9q4.0,0 4.0,4.0v10.0q0,4.0 -4.0,4.0h-95.9z" fill="#f47230"/>
+<text x="797.9" y="204.0" font-size="11.5" fill="#191919" text-anchor="start" font-weight="400">2017</text>
+<text x="686.0" y="229.0" font-size="11.5" fill="#191919" text-anchor="end" font-weight="400">MAPPO</text>
+<path d="M692.0,216.0h94.3q4.0,0 4.0,4.0v10.0q0,4.0 -4.0,4.0h-94.3z" fill="#00b894"/>
+<text x="796.3" y="229.0" font-size="11.5" fill="#191919" text-anchor="start" font-weight="400">1984</text>
+<text x="24.0" y="278.0" font-size="13" fill="#191919" text-anchor="start" font-weight="600">Average queue (vehicles)</text>
+<text x="24.0" y="294.0" font-size="11.5" fill="#666666" text-anchor="start" font-weight="400">lower is better</text>
+<text x="126.0" y="319.0" font-size="11.5" fill="#191919" text-anchor="end" font-weight="400">Fixed-time</text>
+<path d="M132.0,306.0h87.8q4.0,0 4.0,4.0v10.0q0,4.0 -4.0,4.0h-87.8z" fill="#b4b4b4"/>
+<text x="229.8" y="319.0" font-size="11.5" fill="#191919" text-anchor="start" font-weight="400">62</text>
+<text x="126.0" y="344.0" font-size="11.5" fill="#191919" text-anchor="end" font-weight="400">Actuated</text>
+<path d="M132.0,331.0h87.3q4.0,0 4.0,4.0v10.0q0,4.0 -4.0,4.0h-87.3z" fill="#6e6e6e"/>
+<text x="229.3" y="344.0" font-size="11.5" fill="#191919" text-anchor="start" font-weight="400">61</text>
+<text x="126.0" y="369.0" font-size="11.5" fill="#191919" text-anchor="end" font-weight="400">Shared PPO</text>
+<path d="M132.0,356.0h73.7q4.0,0 4.0,4.0v10.0q0,4.0 -4.0,4.0h-73.7z" fill="#257de0"/>
+<text x="215.7" y="369.0" font-size="11.5" fill="#191919" text-anchor="start" font-weight="400">52</text>
+<text x="126.0" y="394.0" font-size="11.5" fill="#191919" text-anchor="end" font-weight="400">Independent PPO</text>
+<path d="M132.0,381.0h97.6q4.0,0 4.0,4.0v10.0q0,4.0 -4.0,4.0h-97.6z" fill="#f47230"/>
+<text x="239.6" y="394.0" font-size="11.5" fill="#191919" text-anchor="start" font-weight="400">68</text>
+<text x="126.0" y="419.0" font-size="11.5" fill="#191919" text-anchor="end" font-weight="400">MAPPO</text>
+<path d="M132.0,406.0h101.0q4.0,0 4.0,4.0v10.0q0,4.0 -4.0,4.0h-101.0z" fill="#00b894"/>
+<text x="243.0" y="419.0" font-size="11.5" fill="#191919" text-anchor="start" font-weight="400">70</text>
+<text x="304.0" y="278.0" font-size="13" fill="#191919" text-anchor="start" font-weight="600">Unserved vehicles</text>
+<text x="304.0" y="294.0" font-size="11.5" fill="#666666" text-anchor="start" font-weight="400">lower is better</text>
+<text x="406.0" y="319.0" font-size="11.5" fill="#191919" text-anchor="end" font-weight="400">Fixed-time</text>
+<path d="M412.0,306.0h101.0q4.0,0 4.0,4.0v10.0q0,4.0 -4.0,4.0h-101.0z" fill="#b4b4b4"/>
+<text x="523.0" y="319.0" font-size="11.5" fill="#191919" text-anchor="start" font-weight="400">222</text>
+<text x="406.0" y="344.0" font-size="11.5" fill="#191919" text-anchor="end" font-weight="400">Actuated</text>
+<path d="M412.0,331.0h65.6q4.0,0 4.0,4.0v10.0q0,4.0 -4.0,4.0h-65.6z" fill="#6e6e6e"/>
+<text x="487.6" y="344.0" font-size="11.5" fill="#191919" text-anchor="start" font-weight="400">147</text>
+<text x="406.0" y="369.0" font-size="11.5" fill="#191919" text-anchor="end" font-weight="400">Shared PPO</text>
+<path d="M412.0,356.0h82.1q4.0,0 4.0,4.0v10.0q0,4.0 -4.0,4.0h-82.1z" fill="#257de0"/>
+<text x="504.1" y="369.0" font-size="11.5" fill="#191919" text-anchor="start" font-weight="400">182</text>
+<text x="406.0" y="394.0" font-size="11.5" fill="#191919" text-anchor="end" font-weight="400">Independent PPO</text>
+<path d="M412.0,381.0h89.9q4.0,0 4.0,4.0v10.0q0,4.0 -4.0,4.0h-89.9z" fill="#f47230"/>
+<text x="511.9" y="394.0" font-size="11.5" fill="#191919" text-anchor="start" font-weight="400">199</text>
+<text x="406.0" y="419.0" font-size="11.5" fill="#191919" text-anchor="end" font-weight="400">MAPPO</text>
+<path d="M412.0,406.0h97.0q4.0,0 4.0,4.0v10.0q0,4.0 -4.0,4.0h-97.0z" fill="#00b894"/>
+<text x="519.0" y="419.0" font-size="11.5" fill="#191919" text-anchor="start" font-weight="400">214</text>
+</svg>
