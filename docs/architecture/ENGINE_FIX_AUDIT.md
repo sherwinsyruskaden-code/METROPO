@@ -62,3 +62,6 @@ For no controller group does the return change detectably, and the conclusions a
 Restarting its training with the recorded configuration on today's engine reproduces the first two updates of all three seeds to the last recorded digit (`progress.csv`). Two points matter for the comparison:
 - It was trained on one isolated junction with cars only. On the grid it meets buses, trucks and traffic shaped by neighbours for the first time.
 - Phase 15 used **training seed 1 only**, both as the "zero-shot" reference and as the starting point of all four-agent runs, although Phase 7 had shown large differences between the seeds. The validation evaluates all three seeds.
+
+## Outcome of the retraining
+Six new runs on the corrected engine (seeds 4-6) gave no evidence that the bug shaped the earlier results: independent PPO changed by +0.013 in score (p = 0.70), MAPPO by -0.144 (p = 0.30), the latter mostly through one weak run. See the [research report](../report/RESEARCH_REPORT.md), section 7.6.

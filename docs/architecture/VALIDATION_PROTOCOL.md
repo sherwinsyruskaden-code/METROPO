@@ -35,4 +35,7 @@ Average travel time, average waiting time (stopped seconds per vehicle that left
 - A claim is called "supported" only if the new runs alone agree in direction, the interval excludes 0 and the pooled permutation test gives p < 0.05. Otherwise it is "not established".
 
 ## Deviations
-None so far.
+1. **H2, permutation test.** The rule for a "supported" claim asks for a pooled permutation test. For H2 there is only one starting policy, so no such test exists (an oversight in the rule). H2 is reported with the two conditions that can be checked.
+2. **Extra analysis.** After the results were known, part of the evaluation was repeated with sampled instead of greedy actions (`sampled_actions.py`), to examine one weak training run. It is marked as exploratory in the report (section 7.7). It changes no verdict, but it qualifies H2: most of the loss against the starting policy appears only with greedy actions.
+
+The evaluation was paused once after 1560 episodes and continued; finished episodes were not run again. Nothing else changed: no run was dropped or repeated, and hypotheses, measures and test traffic are as fixed above.

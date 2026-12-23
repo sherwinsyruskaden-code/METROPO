@@ -1,5 +1,7 @@
 # Four agents on the connected 2 x 2 grid (Phase 15)
 
+> **Updated by Phase 16.** This page is kept as the record of the first experiment. Its finding 2 (MAPPO beats independent PPO) did **not** repeat with new training seeds and is withdrawn; finding 1 holds only for training seed 1 of the reused policy. Current results: [research report](../report/RESEARCH_REPORT.md).
+
 Decision record: [ADR-0019](../decisions/0019-four-agent-training.md). Network model: [CITY_NETWORK.md](CITY_NETWORK.md).
 
 ## Question

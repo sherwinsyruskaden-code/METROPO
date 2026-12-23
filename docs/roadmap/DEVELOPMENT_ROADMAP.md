@@ -91,4 +91,11 @@ Common to all phases: update README status and docs; small reviewable commits; r
 - **Phase 12, visuals**: procedural city and vehicles, day/sunset/night, High and Balanced graphics ([VISUALS.md](../architecture/VISUALS.md), ADR-0017).
 - **Phase 13, cameras and HUD**: free flight, follow mode, live metrics, map, speed/pause/density controls (ADR-0018).
 - **Phase 14, connected networks and startup screen**: one simulation with real roads between junctions; single, corridor, 2 x 2 grid and custom networks ([CITY_NETWORK.md](../architecture/CITY_NETWORK.md), ADR-0016).
-- **Phase 15, four agents**: 3 runs each of independent PPO and MAPPO, 594 evaluation episodes. MAPPO beat independent PPO in 9 of 11 scenarios; neither beat the reused single-junction policy ([FOUR_AGENTS.md](../architecture/FOUR_AGENTS.md), ADR-0019).
+- **Phase 15, four agents**: 3 runs each of independent PPO and MAPPO, 594 evaluation episodes. MAPPO beat independent PPO in 9 of 11 scenarios; neither beat the reused single-junction policy ([FOUR_AGENTS.md](../architecture/FOUR_AGENTS.md), ADR-0019). *The MAPPO advantage did not repeat in Phase 16.*
+
+## Phase 16 — Research validation and finalisation (complete)
+- **Audit** of the engine fix found by the Phase 15 evaluation ([ENGINE_FIX_AUDIT.md](../architecture/ENGINE_FIX_AUDIT.md)).
+- **Replication**: test plan committed first ([VALIDATION_PROTOCOL.md](../architecture/VALIDATION_PROTOCOL.md)); three new training runs per algorithm on the corrected engine; 1870 evaluation episodes, 0 collisions.
+- **Result**: MAPPO is not shown to beat independent PPO; all 12 four-agent runs score below the policy they started from with greedy actions (mostly not with sampled ones); the reused single-junction policy has the same score as actuated control over its three seeds.
+- **Deliverables**: [research report](../report/RESEARCH_REPORT.md), [project summary](../PROJECT_SUMMARY.md), resumable training, launch-combination tests, pinned package versions.
+- No further phase is planned. Ideas are listed in section 11 of the report.

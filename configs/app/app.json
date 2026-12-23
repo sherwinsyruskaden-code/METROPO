@@ -14,7 +14,7 @@
     "manual": {"title": "Manual", "text": "You switch the lights. P changes the phase of the junction nearest to the camera."},
     "fixed_time": {"title": "Fixed-time", "text": "Every junction repeats the same timed plan, whatever the traffic."},
     "actuated": {"title": "Actuated", "text": "Detectors extend a green while vehicles keep arriving and skip empty phases."},
-    "shared_ppo": {"title": "Shared PPO", "text": "The same trained network runs every junction on local observations. The best learned controller on the grid (Phase 15).", "learned": true},
+    "shared_ppo": {"title": "Shared PPO", "text": "The same trained network runs every junction on local observations. The shortest average wait in our tests.", "learned": true},
     "ippo": {"title": "Independent PPO", "text": "Each junction runs its own trained neural network on local observations.", "learned": true},
     "mappo": {"title": "MAPPO", "text": "One network per junction, trained together with a shared critic. Acts on local observations.", "learned": true}
   },

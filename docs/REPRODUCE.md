@@ -45,6 +45,7 @@ cd python
 | **Phase 16, final validation**: six training runs on the corrected engine (about 4 h) | `bash experiments/phase16-validation/train_all.sh` | `experiments/phase16-validation/{ippo,mappo}_s{4,5,6}` |
 | Phase 16: evaluation, 1870 episodes | `bash experiments/phase16-validation/evaluate_all.sh` | `experiments/phase16-validation/eval` |
 | Phase 16: statistics and tables (no training or simulation needed) | `python experiments/phase16-validation/analyse.py` | `experiments/phase16-validation/results` |
+| Phase 16: extra check with sampled actions, 154 episodes | `python experiments/phase16-validation/sampled_actions.py` | `results/sampled_actions.json` |
 | Phase 16: figures | `python experiments/phase16-validation/figures.py` | `docs/report/figures` |
 | README screenshots | `godot --path godot --script res://tests/app_shots.gd -- --out=<folder> --jpg` (opens a window) | see the script header |
 | Policy in the app | `python -m metropo.export_policy --checkpoint <last.pt> --out ..\experiments\policies\ppo_policy.json`, then key `C` in the app | |

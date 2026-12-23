@@ -1,88 +1,123 @@
 # METROPO
 
-> **Status: Phases 0-15 are complete.** A connected 3D city (single junction, three-junction corridor, 2 x 2 grid or a custom network) runs in a custom Godot traffic engine. Its signals are controlled by hand, by fixed-time or actuated control, or by trained PPO and MAPPO agents.
->
-> **Main result:** one PPO policy trained on a single intersection and reused unchanged is the best learned controller, on the earlier corridor and on the 2 x 2 grid. On the grid it has a better return than actuated control in 6 of 11 demand scenarios and a worse one in 3, with less waiting but slightly fewer vehicles served. Four agents trained together did not beat it; among those, MAPPO beat independent PPO in 9 of 11 scenarios. Details: [four agents](docs/architecture/FOUR_AGENTS.md), [Phase 10](docs/architecture/PHASE10_EXTENSIONS.md), [MAPPO on the corridor](docs/architecture/MAPPO.md), [single-agent evaluation](docs/architecture/EVALUATION.md).
->
-> How to run everything: [REPRODUCE.md](docs/REPRODUCE.md). The city and its graphics: [VISUALS.md](docs/architecture/VISUALS.md). All results are from simulation.
+**A 3D city traffic simulator built from scratch, with reinforcement-learning agents that control its traffic lights.**
 
-METROPO is a custom 3D urban traffic simulation and intelligent traffic-management platform. Its long-term aim is a visually convincing simulated city in which reinforcement-learning (RL) agents learn to control traffic signals, and eventually coordinate across multiple intersections.
+![METROPO: a connected 2 x 2 grid of signalised junctions by day](docs/images/day_overview.jpg)
 
-## Objectives
+METROPO has two halves. A custom traffic engine and 3D city in **Godot 4** simulates every vehicle individually, from car following to queues that spill back into the previous junction. A **Python / PyTorch** backend trains signal controllers with PPO, independent PPO and MAPPO, all implemented in this repository, and compares them with standard fixed-time and actuated control.
 
-1. Build a custom 3D traffic simulator (not SUMO) with realistic vehicle behaviour.
-2. Provide a reproducible RL environment on top of it.
-3. Establish classical signal-control baselines, then train a single PPO agent and compare it fairly against them.
-4. Extend to multiple independent PPO agents, then MAPPO coordination.
-5. Keep everything runnable on a 16 GB laptop alongside other applications.
+The question behind it: **do four traffic lights that learn together control traffic better than one trained policy copied to all four?**
 
-## Technology stack
+**The answer so far: no.** In 1870 test episodes on a 2 x 2 grid, training four agents together did not beat reusing one policy, and MAPPO was not shown to be better than independent PPO.
 
-| Concern | Choice |
+![Score of every training run](docs/report/figures/score_per_run.svg)
+
+- All 12 four-agent training runs scored *below* the policy they started from when tested with the most likely action, as planned. With actions drawn at random, as during training, most of that gap disappeared in a small extra check, but there was still no gain.
+- An earlier experiment here had suggested that MAPPO wins. It did not repeat with new training seeds, so that conclusion is withdrawn.
+- One copied PPO policy waits least (62 s on average, actuated control 85 s, fixed-time 90 s); actuated control serves the most vehicles. Their combined scores are level.
+- Runs of the same algorithm differ more than the algorithms do, which is why this project compares training runs, not single results.
+
+Method, statistics, negative results and limitations: **[research report](docs/report/RESEARCH_REPORT.md)**. Short version: **[project summary](docs/PROJECT_SUMMARY.md)**.
+
+Everything here is simulation; nothing was tested on real roads.
+
+## Features
+- **Traffic engine**: Intelligent Driver Model car following, nine vehicle types from scooter to bus, junctions that vehicles must claim before entering, spill-back between junctions, an independent collision check. Fixed 0.1 s steps; the same seed gives the same result.
+- **Connected networks**: a single junction, a three-junction corridor, a 2 x 2 grid, or a custom grid.
+- **Six signal controllers**: manual, fixed-time, actuated, one shared PPO policy, independent PPO and MAPPO.
+- **3D application**: day, sunset and night, six camera modes including following any vehicle, live metrics and minimap.
+- **Headless training**: the engine runs without a window, several simulations side by side, on a laptop CPU. Training can be interrupted and continues with bit-identical results.
+- **Careful evaluation**: test plan committed before the experiment, unseen traffic, repeated training runs, confidence intervals and significance tests.
+
+| | |
 |---|---|
-| Simulation + visualisation | Godot 4.8 (standard build, Forward+ renderer), GDScript |
-| AI backend / RL environment | Python 3.11+, NumPy |
-| Neural networks | PyTorch (CPU only) |
-| Algorithms | PPO, independent PPO, MAPPO (all implemented in this repository) |
-| Checks | pytest, ruff, headless Godot suites |
+| ![Junction by day](docs/images/day_intersection.jpg) | ![Junction at sunset](docs/images/sunset_intersection.jpg) |
+| ![Street at night](docs/images/night_street.jpg) | ![Start screen](docs/images/app_start.jpg) |
 
-Rationale for each choice is in [docs/decisions](docs/decisions/README.md).
-
-## High-level architecture
-
+## Architecture
+```mermaid
+flowchart LR
+  subgraph Godot["Godot 4.8 (GDScript)"]
+    N[Road network files] --> E[Traffic engine<br/>0.1 s steps, no graphics code]
+    B[Fixed-time and actuated<br/>controllers] --> E
+    E --> V[3D city, cameras, HUD]
+  end
+  subgraph Python["Python 3.11, PyTorch on CPU"]
+    R[Parallel rollouts<br/>6 headless workers] --> T[PPO, independent PPO, MAPPO]
+    T --> A[Evaluation and statistics]
+  end
+  E <-->|"observations, actions<br/>JSON over local TCP"| R
+  T -->|exported policies| P[policy files] --> V
 ```
-Godot simulation  <->  loopback TCP, JSON lines  <->  Python environment  ->  agents
- (3D view, traffic      (interfaces/README.md)        (reset/step, training,   (PPO,
-  engine, controllers)                                 evaluation)              MAPPO)
+The 3D application and the training use the same engine. The two halves meet only through a written [protocol](interfaces/README.md). More: [system architecture](docs/architecture/SYSTEM_ARCHITECTURE.md) and [design decisions](docs/decisions/README.md).
+
+| Part | Technology |
+|---|---|
+| Simulation and 3D view | Godot 4.8 (standard build, Forward+), GDScript |
+| Learning | Python 3.11, PyTorch (CPU), NumPy; own PPO and MAPPO |
+| Tests | headless Godot suites, pytest, ruff |
+
+## Launch the simulation
+1. Download the **standard** Godot 4.8 build (not .NET) from [godotengine.org](https://godotengine.org/download). It needs no installer.
+2. Import `godot/project.godot` in Godot and press **F5**, or run `Godot_v4.8-stable_win64.exe --path godot`.
+3. Choose network, controller, traffic and seed on the start screen.
+
+The manual, fixed-time and actuated controllers work immediately. The learned controllers need trained policy files, which are not stored in the repository; the start screen shows the command that creates each one.
+
+| Key | Action | Key | Action |
+|---|---|---|---|
+| `1` `2` `3` `4` | overview, junction, street, top view | `K` | pause |
+| `F` | free flight: `W` `A` `S` `D`, `Space` up, `Left Ctrl` down | `[` `]` | simulation speed |
+| click a vehicle | follow it; `,` `.` for its neighbours | `-` `=` | less or more traffic |
+| `Tab` | next junction | `C` | next controller |
+| `T` | time of day | `P` | next phase (manual control) |
+| `H` | hide the display | `R` | restart |
+| `F1` | show all keys | `Esc` | back to the start screen |
+
+## Train and evaluate
+```powershell
+python -m venv .venv
+.venv\Scripts\python -m pip install -r python/requirements-lock.txt --extra-index-url https://download.pytorch.org/whl/cpu
+$env:METROPO_GODOT = "C:\path\to\Godot_v4.8-stable_win64_console.exe"
+$env:PYTHONPATH = "python"
+```
+Train one junction (about an hour), then four agents that start from it (about 40 minutes per run):
+```powershell
+.venv\Scripts\python -m metropo.train --config configs/training/ppo_default.json --seed 1 --out experiments/phase6-ppo/run4
+.venv\Scripts\python -m metropo.train_city --config configs/training/grid_mappo.json --seed 1 --out experiments/my-mappo
+```
+Compare them with the baselines:
+```powershell
+.venv\Scripts\python -m metropo.evaluate_city --shared shared=experiments/phase6-ppo/run4/last.pt --agents mappo_s1=experiments/my-mappo --out experiments/my-eval
 ```
 
-A modular monolith: one repository, clear module boundaries, no microservices. The traffic simulation must be able to run **headless** (no rendering) for training. Details: [SYSTEM_ARCHITECTURE.md](docs/architecture/SYSTEM_ARCHITECTURE.md).
-
-## Phases (all complete)
-
-0. Project initialisation
-1. Godot project setup and 3D environment foundation
-2. Single-intersection simulation: data-driven network
-3. Traffic movement and simulation engine
-4. Traditional signal controllers and baselines
-5. RL environment design
-6. Single-agent PPO implementation and training
-7. Evaluation and reproducibility
-8. Multiple independent PPO agents
-9. MAPPO and multi-agent coordination
-10. Extensions: gentler MAPPO fine-tuning and an unseen-demand test (GNNs, forecasting and emergency vehicles were not built, see ADR-0015)
-11. Audit and design of the upgrade
-12. City and vehicle visuals
-13. Cameras, live metrics and controls
-14. Connected city networks and the startup screen
-15. Four trained agents on the 2 x 2 grid
-
-Full detail: [DEVELOPMENT_ROADMAP.md](docs/roadmap/DEVELOPMENT_ROADMAP.md).
-
-## Requirements
-
-Reference development machine: Windows 11, AMD Ryzen 7 7840HS, RTX 4060 Laptop (8 GB VRAM), 16 GB RAM, VS Code, Git. Software: Godot 4.8-stable, Python 3.11+, NumPy, PyTorch (CPU build).
-
-## Run the Godot project
-1. Install the **standard** Godot 4.8-stable build (not .NET) from https://godotengine.org/download (portable; no installer).
-2. Open Godot, *Import* `godot/project.godot`, press **F5**. Or run `Godot_v4.8-stable_win64.exe --path godot`.
-3. Controls: `1` City Overview, `2` Intersection, `3` Inspection, `Tab` next view, `O` toggle lane/movement overlay, `C` signal controller, `P` next phase, `Space` pause, `[` `]` speed, `Esc` quit.
-4. Headless checks: `powershell -File godot/tests/run_headless_checks.ps1` (set `METROPO_GODOT` to the console exe if not in the default path).
-
-Details and measured performance: [GODOT_FOUNDATION.md](docs/architecture/GODOT_FOUNDATION.md). The road network format and validation rules: [ROAD_NETWORK.md](docs/architecture/ROAD_NETWORK.md).
+## Reproduce the results
+[REPRODUCE.md](docs/REPRODUCE.md) lists the command behind every published number. The committed episode data is enough to regenerate all tables and figures of the report without training:
+```powershell
+.venv\Scripts\python experiments/phase16-validation/analyse.py
+.venv\Scripts\python experiments/phase16-validation/figures.py
+```
+Tests:
+```powershell
+powershell -NoProfile -File godot/tests/run_headless_checks.ps1
+cd python; ..\.venv\Scripts\python -m pytest
+```
 
 ## Repository layout
-
 ```
-godot/         Godot project (project.godot, scenes, scripts, assets, resources, tests)
-python/        Python package `metropo`: environment, agents, training, evaluation
-interfaces/    Simulation <-> AI interface specification
-tests/         simulation, ai, integration
-experiments/   Experiment records (configs + summaries, not heavy artifacts)
-configs/       Shared configuration (road networks in configs/networks/)
-docs/          architecture, requirements, decisions (ADRs), roadmap
+godot/         traffic engine, 3D application, Godot tests and tools
+python/        package `metropo`: environment, PPO and MAPPO, training, evaluation, statistics
+interfaces/    protocol between the two
+configs/       networks, traffic scenarios, controllers, training settings
+experiments/   settings, training curves and results of every experiment
+tests/         Python tests
+docs/          report, architecture, decisions, roadmap
 ```
 
-## Documentation index
+## Documentation
+- [Research report](docs/report/RESEARCH_REPORT.md) and [one-page project summary](docs/PROJECT_SUMMARY.md)
+- Method: [traffic engine](docs/architecture/TRAFFIC_ENGINE.md), [RL environment](docs/architecture/RL_ENVIRONMENT.md), [single-agent training](docs/architecture/TRAINING.md), [four agents](docs/architecture/FOUR_AGENTS.md), [validation protocol](docs/architecture/VALIDATION_PROTOCOL.md), [engine-fix audit](docs/architecture/ENGINE_FIX_AUDIT.md)
+- Application: [city networks](docs/architecture/CITY_NETWORK.md), [visuals](docs/architecture/VISUALS.md)
+- Project: [requirements](docs/requirements/SRS.md), [roadmap](docs/roadmap/DEVELOPMENT_ROADMAP.md), [decisions](docs/decisions/README.md)
 
-- [SRS](docs/requirements/SRS.md) · [System architecture](docs/architecture/SYSTEM_ARCHITECTURE.md) · [Godot foundation](docs/architecture/GODOT_FOUNDATION.md) · [Road network](docs/architecture/ROAD_NETWORK.md) · [Agent strategy](docs/architecture/AGENT_STRATEGY.md) · [ADRs](docs/decisions/README.md) · [Roadmap](docs/roadmap/DEVELOPMENT_ROADMAP.md) · [Interface requirements](interfaces/README.md)
+Developed on Windows 11 with a Ryzen 7 7840HS, an RTX 4060 Laptop GPU and 16 GB of memory.
