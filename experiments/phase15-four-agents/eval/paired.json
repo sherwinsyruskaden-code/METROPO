@@ -1,0 +1,9440 @@
+[
+ {
+  "scenario": "grid2x2/diagonal_cross",
+  "metric": "return",
+  "n": 6,
+  "mean_diff": 1494.67,
+  "ci95": [
+   1294.63,
+   1662.1
+  ],
+  "share_better": 1.0,
+  "group": "zero_shot",
+  "reference": "fixed_time"
+ },
+ {
+  "scenario": "grid2x2/hotspot_nw",
+  "metric": "return",
+  "n": 6,
+  "mean_diff": 332.28,
+  "ci95": [
+   -138.41,
+   792.34
+  ],
+  "share_better": 0.667,
+  "group": "zero_shot",
+  "reference": "fixed_time"
+ },
+ {
+  "scenario": "grid2x2/hotspot_se",
+  "metric": "return",
+  "n": 6,
+  "mean_diff": 1362.47,
+  "ci95": [
+   854.27,
+   1913.67
+  ],
+  "share_better": 1.0,
+  "group": "zero_shot",
+  "reference": "fixed_time"
+ },
+ {
+  "scenario": "grid2x2/tidal_ew",
+  "metric": "return",
+  "n": 6,
+  "mean_diff": 1898.29,
+  "ci95": [
+   1603.17,
+   2195.64
+  ],
+  "share_better": 1.0,
+  "group": "zero_shot",
+  "reference": "fixed_time"
+ },
+ {
+  "scenario": "heavy_balanced",
+  "metric": "return",
+  "n": 6,
+  "mean_diff": 1628.89,
+  "ci95": [
+   970.33,
+   2548.68
+  ],
+  "share_better": 1.0,
+  "group": "zero_shot",
+  "reference": "fixed_time"
+ },
+ {
+  "scenario": "left_turn_heavy",
+  "metric": "return",
+  "n": 6,
+  "mean_diff": 2877.31,
+  "ci95": [
+   2357.71,
+   3272.66
+  ],
+  "share_better": 1.0,
+  "group": "zero_shot",
+  "reference": "fixed_time"
+ },
+ {
+  "scenario": "light_balanced",
+  "metric": "return",
+  "n": 6,
+  "mean_diff": 243.4,
+  "ci95": [
+   214.11,
+   267.5
+  ],
+  "share_better": 1.0,
+  "group": "zero_shot",
+  "reference": "fixed_time"
+ },
+ {
+  "scenario": "medium_balanced",
+  "metric": "return",
+  "n": 6,
+  "mean_diff": 1074.27,
+  "ci95": [
+   864.64,
+   1296.1
+  ],
+  "share_better": 1.0,
+  "group": "zero_shot",
+  "reference": "fixed_time"
+ },
+ {
+  "scenario": "ns_dominant",
+  "metric": "return",
+  "n": 6,
+  "mean_diff": 3037.92,
+  "ci95": [
+   2686.6,
+   3350.04
+  ],
+  "share_better": 1.0,
+  "group": "zero_shot",
+  "reference": "fixed_time"
+ },
+ {
+  "scenario": "pulse_surge",
+  "metric": "return",
+  "n": 6,
+  "mean_diff": 723.21,
+  "ci95": [
+   624.07,
+   827.75
+  ],
+  "share_better": 1.0,
+  "group": "zero_shot",
+  "reference": "fixed_time"
+ },
+ {
+  "scenario": "rush_profile",
+  "metric": "return",
+  "n": 6,
+  "mean_diff": 1040.87,
+  "ci95": [
+   877.44,
+   1148.29
+  ],
+  "share_better": 1.0,
+  "group": "zero_shot",
+  "reference": "fixed_time"
+ },
+ {
+  "scenario": "grid2x2/diagonal_cross",
+  "metric": "mean_travel_time_s",
+  "n": 6,
+  "mean_diff": 4.1,
+  "ci95": [
+   -0.41,
+   7.61
+  ],
+  "share_better": 0.333,
+  "group": "zero_shot",
+  "reference": "fixed_time"
+ },
+ {
+  "scenario": "grid2x2/hotspot_nw",
+  "metric": "mean_travel_time_s",
+  "n": 6,
+  "mean_diff": -24.83,
+  "ci95": [
+   -33.47,
+   -17.97
+  ],
+  "share_better": 1.0,
+  "group": "zero_shot",
+  "reference": "fixed_time"
+ },
+ {
+  "scenario": "grid2x2/hotspot_se",
+  "metric": "mean_travel_time_s",
+  "n": 6,
+  "mean_diff": -18.88,
+  "ci95": [
+   -26.52,
+   -13.48
+  ],
+  "share_better": 1.0,
+  "group": "zero_shot",
+  "reference": "fixed_time"
+ },
+ {
+  "scenario": "grid2x2/tidal_ew",
+  "metric": "mean_travel_time_s",
+  "n": 6,
+  "mean_diff": -8.98,
+  "ci95": [
+   -14.9,
+   -3.06
+  ],
+  "share_better": 0.833,
+  "group": "zero_shot",
+  "reference": "fixed_time"
+ },
+ {
+  "scenario": "heavy_balanced",
+  "metric": "mean_travel_time_s",
+  "n": 6,
+  "mean_diff": 13.31,
+  "ci95": [
+   2.27,
+   26.63
+  ],
+  "share_better": 0.333,
+  "group": "zero_shot",
+  "reference": "fixed_time"
+ },
+ {
+  "scenario": "left_turn_heavy",
+  "metric": "mean_travel_time_s",
+  "n": 6,
+  "mean_diff": -37.69,
+  "ci95": [
+   -47.13,
+   -26.91
+  ],
+  "share_better": 1.0,
+  "group": "zero_shot",
+  "reference": "fixed_time"
+ },
+ {
+  "scenario": "light_balanced",
+  "metric": "mean_travel_time_s",
+  "n": 6,
+  "mean_diff": -21.61,
+  "ci95": [
+   -24.07,
+   -18.71
+  ],
+  "share_better": 1.0,
+  "group": "zero_shot",
+  "reference": "fixed_time"
+ },
+ {
+  "scenario": "medium_balanced",
+  "metric": "mean_travel_time_s",
+  "n": 6,
+  "mean_diff": -38.78,
+  "ci95": [
+   -44.21,
+   -33.71
+  ],
+  "share_better": 1.0,
+  "group": "zero_shot",
+  "reference": "fixed_time"
+ },
+ {
+  "scenario": "ns_dominant",
+  "metric": "mean_travel_time_s",
+  "n": 6,
+  "mean_diff": -37.41,
+  "ci95": [
+   -41.44,
+   -32.68
+  ],
+  "share_better": 1.0,
+  "group": "zero_shot",
+  "reference": "fixed_time"
+ },
+ {
+  "scenario": "pulse_surge",
+  "metric": "mean_travel_time_s",
+  "n": 6,
+  "mean_diff": -35.5,
+  "ci95": [
+   -42.61,
+   -28.68
+  ],
+  "share_better": 1.0,
+  "group": "zero_shot",
+  "reference": "fixed_time"
+ },
+ {
+  "scenario": "rush_profile",
+  "metric": "mean_travel_time_s",
+  "n": 6,
+  "mean_diff": -20.71,
+  "ci95": [
+   -26.26,
+   -13.74
+  ],
+  "share_better": 1.0,
+  "group": "zero_shot",
+  "reference": "fixed_time"
+ },
+ {
+  "scenario": "grid2x2/diagonal_cross",
+  "metric": "mean_stopped_time_per_exited_s",
+  "n": 6,
+  "mean_diff": -11.44,
+  "ci95": [
+   -15.5,
+   -7.93
+  ],
+  "share_better": 1.0,
+  "group": "zero_shot",
+  "reference": "fixed_time"
+ },
+ {
+  "scenario": "grid2x2/hotspot_nw",
+  "metric": "mean_stopped_time_per_exited_s",
+  "n": 6,
+  "mean_diff": -32.71,
+  "ci95": [
+   -38.26,
+   -28.81
+  ],
+  "share_better": 1.0,
+  "group": "zero_shot",
+  "reference": "fixed_time"
+ },
+ {
+  "scenario": "grid2x2/hotspot_se",
+  "metric": "mean_stopped_time_per_exited_s",
+  "n": 6,
+  "mean_diff": -24.73,
+  "ci95": [
+   -29.18,
+   -21.18
+  ],
+  "share_better": 1.0,
+  "group": "zero_shot",
+  "reference": "fixed_time"
+ },
+ {
+  "scenario": "grid2x2/tidal_ew",
+  "metric": "mean_stopped_time_per_exited_s",
+  "n": 6,
+  "mean_diff": -17.41,
+  "ci95": [
+   -22.52,
+   -12.14
+  ],
+  "share_better": 1.0,
+  "group": "zero_shot",
+  "reference": "fixed_time"
+ },
+ {
+  "scenario": "heavy_balanced",
+  "metric": "mean_stopped_time_per_exited_s",
+  "n": 6,
+  "mean_diff": -7.44,
+  "ci95": [
+   -13.5,
+   -0.98
+  ],
+  "share_better": 0.833,
+  "group": "zero_shot",
+  "reference": "fixed_time"
+ },
+ {
+  "scenario": "left_turn_heavy",
+  "metric": "mean_stopped_time_per_exited_s",
+  "n": 6,
+  "mean_diff": -48.4,
+  "ci95": [
+   -55.05,
+   -39.96
+  ],
+  "share_better": 1.0,
+  "group": "zero_shot",
+  "reference": "fixed_time"
+ },
+ {
+  "scenario": "light_balanced",
+  "metric": "mean_stopped_time_per_exited_s",
+  "n": 6,
+  "mean_diff": -20.84,
+  "ci95": [
+   -22.67,
+   -18.58
+  ],
+  "share_better": 1.0,
+  "group": "zero_shot",
+  "reference": "fixed_time"
+ },
+ {
+  "scenario": "medium_balanced",
+  "metric": "mean_stopped_time_per_exited_s",
+  "n": 6,
+  "mean_diff": -36.69,
+  "ci95": [
+   -41.12,
+   -32.26
+  ],
+  "share_better": 1.0,
+  "group": "zero_shot",
+  "reference": "fixed_time"
+ },
+ {
+  "scenario": "ns_dominant",
+  "metric": "mean_stopped_time_per_exited_s",
+  "n": 6,
+  "mean_diff": -40.45,
+  "ci95": [
+   -43.16,
+   -37.29
+  ],
+  "share_better": 1.0,
+  "group": "zero_shot",
+  "reference": "fixed_time"
+ },
+ {
+  "scenario": "pulse_surge",
+  "metric": "mean_stopped_time_per_exited_s",
+  "n": 6,
+  "mean_diff": -35.4,
+  "ci95": [
+   -40.32,
+   -30.36
+  ],
+  "share_better": 1.0,
+  "group": "zero_shot",
+  "reference": "fixed_time"
+ },
+ {
+  "scenario": "rush_profile",
+  "metric": "mean_stopped_time_per_exited_s",
+  "n": 6,
+  "mean_diff": -26.89,
+  "ci95": [
+   -31.69,
+   -21.49
+  ],
+  "share_better": 1.0,
+  "group": "zero_shot",
+  "reference": "fixed_time"
+ },
+ {
+  "scenario": "grid2x2/diagonal_cross",
+  "metric": "throughput_vph",
+  "n": 6,
+  "mean_diff": 189.33,
+  "ci95": [
+   150.67,
+   226.35
+  ],
+  "share_better": 1.0,
+  "group": "zero_shot",
+  "reference": "fixed_time"
+ },
+ {
+  "scenario": "grid2x2/hotspot_nw",
+  "metric": "throughput_vph",
+  "n": 6,
+  "mean_diff": -42.0,
+  "ci95": [
+   -98.67,
+   19.33
+  ],
+  "share_better": 0.5,
+  "group": "zero_shot",
+  "reference": "fixed_time"
+ },
+ {
+  "scenario": "grid2x2/hotspot_se",
+  "metric": "throughput_vph",
+  "n": 6,
+  "mean_diff": 94.0,
+  "ci95": [
+   62.0,
+   130.33
+  ],
+  "share_better": 1.0,
+  "group": "zero_shot",
+  "reference": "fixed_time"
+ },
+ {
+  "scenario": "grid2x2/tidal_ew",
+  "metric": "throughput_vph",
+  "n": 6,
+  "mean_diff": 202.0,
+  "ci95": [
+   169.67,
+   236.33
+  ],
+  "share_better": 1.0,
+  "group": "zero_shot",
+  "reference": "fixed_time"
+ },
+ {
+  "scenario": "heavy_balanced",
+  "metric": "throughput_vph",
+  "n": 6,
+  "mean_diff": 77.67,
+  "ci95": [
+   13.33,
+   125.0
+  ],
+  "share_better": 0.833,
+  "group": "zero_shot",
+  "reference": "fixed_time"
+ },
+ {
+  "scenario": "left_turn_heavy",
+  "metric": "throughput_vph",
+  "n": 6,
+  "mean_diff": 186.0,
+  "ci95": [
+   122.33,
+   260.0
+  ],
+  "share_better": 1.0,
+  "group": "zero_shot",
+  "reference": "fixed_time"
+ },
+ {
+  "scenario": "light_balanced",
+  "metric": "throughput_vph",
+  "n": 6,
+  "mean_diff": 10.67,
+  "ci95": [
+   -2.67,
+   22.33
+  ],
+  "share_better": 0.833,
+  "group": "zero_shot",
+  "reference": "fixed_time"
+ },
+ {
+  "scenario": "medium_balanced",
+  "metric": "throughput_vph",
+  "n": 6,
+  "mean_diff": 128.67,
+  "ci95": [
+   100.0,
+   148.35
+  ],
+  "share_better": 1.0,
+  "group": "zero_shot",
+  "reference": "fixed_time"
+ },
+ {
+  "scenario": "ns_dominant",
+  "metric": "throughput_vph",
+  "n": 6,
+  "mean_diff": 358.33,
+  "ci95": [
+   309.66,
+   405.01
+  ],
+  "share_better": 1.0,
+  "group": "zero_shot",
+  "reference": "fixed_time"
+ },
+ {
+  "scenario": "pulse_surge",
+  "metric": "throughput_vph",
+  "n": 6,
+  "mean_diff": 68.67,
+  "ci95": [
+   21.33,
+   123.33
+  ],
+  "share_better": 0.833,
+  "group": "zero_shot",
+  "reference": "fixed_time"
+ },
+ {
+  "scenario": "rush_profile",
+  "metric": "throughput_vph",
+  "n": 6,
+  "mean_diff": 110.33,
+  "ci95": [
+   79.67,
+   141.01
+  ],
+  "share_better": 1.0,
+  "group": "zero_shot",
+  "reference": "fixed_time"
+ },
+ {
+  "scenario": "grid2x2/diagonal_cross",
+  "metric": "vehicles_unserved",
+  "n": 6,
+  "mean_diff": -67.33,
+  "ci95": [
+   -85.5,
+   -46.33
+  ],
+  "share_better": 1.0,
+  "group": "zero_shot",
+  "reference": "fixed_time"
+ },
+ {
+  "scenario": "grid2x2/hotspot_nw",
+  "metric": "vehicles_unserved",
+  "n": 6,
+  "mean_diff": 24.83,
+  "ci95": [
+   -3.84,
+   55.83
+  ],
+  "share_better": 0.333,
+  "group": "zero_shot",
+  "reference": "fixed_time"
+ },
+ {
+  "scenario": "grid2x2/hotspot_se",
+  "metric": "vehicles_unserved",
+  "n": 6,
+  "mean_diff": -60.67,
+  "ci95": [
+   -81.17,
+   -30.0
+  ],
+  "share_better": 0.833,
+  "group": "zero_shot",
+  "reference": "fixed_time"
+ },
+ {
+  "scenario": "grid2x2/tidal_ew",
+  "metric": "vehicles_unserved",
+  "n": 6,
+  "mean_diff": -95.5,
+  "ci95": [
+   -110.33,
+   -82.0
+  ],
+  "share_better": 1.0,
+  "group": "zero_shot",
+  "reference": "fixed_time"
+ },
+ {
+  "scenario": "heavy_balanced",
+  "metric": "vehicles_unserved",
+  "n": 6,
+  "mean_diff": -42.67,
+  "ci95": [
+   -90.17,
+   -6.5
+  ],
+  "share_better": 0.667,
+  "group": "zero_shot",
+  "reference": "fixed_time"
+ },
+ {
+  "scenario": "left_turn_heavy",
+  "metric": "vehicles_unserved",
+  "n": 6,
+  "mean_diff": -112.17,
+  "ci95": [
+   -139.67,
+   -76.67
+  ],
+  "share_better": 1.0,
+  "group": "zero_shot",
+  "reference": "fixed_time"
+ },
+ {
+  "scenario": "light_balanced",
+  "metric": "vehicles_unserved",
+  "n": 6,
+  "mean_diff": -2.67,
+  "ci95": [
+   -5.67,
+   0.67
+  ],
+  "share_better": 0.667,
+  "group": "zero_shot",
+  "reference": "fixed_time"
+ },
+ {
+  "scenario": "medium_balanced",
+  "metric": "vehicles_unserved",
+  "n": 6,
+  "mean_diff": -54.33,
+  "ci95": [
+   -74.67,
+   -34.0
+  ],
+  "share_better": 1.0,
+  "group": "zero_shot",
+  "reference": "fixed_time"
+ },
+ {
+  "scenario": "ns_dominant",
+  "metric": "vehicles_unserved",
+  "n": 6,
+  "mean_diff": -156.0,
+  "ci95": [
+   -174.17,
+   -135.66
+  ],
+  "share_better": 1.0,
+  "group": "zero_shot",
+  "reference": "fixed_time"
+ },
+ {
+  "scenario": "pulse_surge",
+  "metric": "vehicles_unserved",
+  "n": 6,
+  "mean_diff": -27.5,
+  "ci95": [
+   -30.33,
+   -25.33
+  ],
+  "share_better": 1.0,
+  "group": "zero_shot",
+  "reference": "fixed_time"
+ },
+ {
+  "scenario": "rush_profile",
+  "metric": "vehicles_unserved",
+  "n": 6,
+  "mean_diff": -65.17,
+  "ci95": [
+   -72.5,
+   -57.67
+  ],
+  "share_better": 1.0,
+  "group": "zero_shot",
+  "reference": "fixed_time"
+ },
+ {
+  "scenario": "grid2x2/diagonal_cross",
+  "metric": "mean_total_queue",
+  "n": 6,
+  "mean_diff": 2.68,
+  "ci95": [
+   -0.9,
+   6.45
+  ],
+  "share_better": 0.333,
+  "group": "zero_shot",
+  "reference": "fixed_time"
+ },
+ {
+  "scenario": "grid2x2/hotspot_nw",
+  "metric": "mean_total_queue",
+  "n": 6,
+  "mean_diff": -4.01,
+  "ci95": [
+   -7.28,
+   -1.47
+  ],
+  "share_better": 0.833,
+  "group": "zero_shot",
+  "reference": "fixed_time"
+ },
+ {
+  "scenario": "grid2x2/hotspot_se",
+  "metric": "mean_total_queue",
+  "n": 6,
+  "mean_diff": -14.12,
+  "ci95": [
+   -18.72,
+   -10.24
+  ],
+  "share_better": 1.0,
+  "group": "zero_shot",
+  "reference": "fixed_time"
+ },
+ {
+  "scenario": "grid2x2/tidal_ew",
+  "metric": "mean_total_queue",
+  "n": 6,
+  "mean_diff": -4.23,
+  "ci95": [
+   -9.28,
+   0.82
+  ],
+  "share_better": 0.667,
+  "group": "zero_shot",
+  "reference": "fixed_time"
+ },
+ {
+  "scenario": "heavy_balanced",
+  "metric": "mean_total_queue",
+  "n": 6,
+  "mean_diff": 12.21,
+  "ci95": [
+   4.24,
+   20.26
+  ],
+  "share_better": 0.167,
+  "group": "zero_shot",
+  "reference": "fixed_time"
+ },
+ {
+  "scenario": "left_turn_heavy",
+  "metric": "mean_total_queue",
+  "n": 6,
+  "mean_diff": 1.19,
+  "ci95": [
+   -1.91,
+   4.65
+  ],
+  "share_better": 0.333,
+  "group": "zero_shot",
+  "reference": "fixed_time"
+ },
+ {
+  "scenario": "light_balanced",
+  "metric": "mean_total_queue",
+  "n": 6,
+  "mean_diff": -6.75,
+  "ci95": [
+   -7.42,
+   -5.94
+  ],
+  "share_better": 1.0,
+  "group": "zero_shot",
+  "reference": "fixed_time"
+ },
+ {
+  "scenario": "medium_balanced",
+  "metric": "mean_total_queue",
+  "n": 6,
+  "mean_diff": -24.21,
+  "ci95": [
+   -28.62,
+   -20.21
+  ],
+  "share_better": 1.0,
+  "group": "zero_shot",
+  "reference": "fixed_time"
+ },
+ {
+  "scenario": "ns_dominant",
+  "metric": "mean_total_queue",
+  "n": 6,
+  "mean_diff": -18.72,
+  "ci95": [
+   -21.24,
+   -15.24
+  ],
+  "share_better": 1.0,
+  "group": "zero_shot",
+  "reference": "fixed_time"
+ },
+ {
+  "scenario": "pulse_surge",
+  "metric": "mean_total_queue",
+  "n": 6,
+  "mean_diff": -17.65,
+  "ci95": [
+   -20.57,
+   -14.41
+  ],
+  "share_better": 1.0,
+  "group": "zero_shot",
+  "reference": "fixed_time"
+ },
+ {
+  "scenario": "rush_profile",
+  "metric": "mean_total_queue",
+  "n": 6,
+  "mean_diff": -15.74,
+  "ci95": [
+   -18.47,
+   -12.15
+  ],
+  "share_better": 1.0,
+  "group": "zero_shot",
+  "reference": "fixed_time"
+ },
+ {
+  "scenario": "grid2x2/diagonal_cross",
+  "metric": "return",
+  "n": 6,
+  "mean_diff": 410.79,
+  "ci95": [
+   161.79,
+   652.82
+  ],
+  "share_better": 1.0,
+  "group": "zero_shot",
+  "reference": "actuated"
+ },
+ {
+  "scenario": "grid2x2/hotspot_nw",
+  "metric": "return",
+  "n": 6,
+  "mean_diff": -796.78,
+  "ci95": [
+   -1390.48,
+   -109.78
+  ],
+  "share_better": 0.167,
+  "group": "zero_shot",
+  "reference": "actuated"
+ },
+ {
+  "scenario": "grid2x2/hotspot_se",
+  "metric": "return",
+  "n": 6,
+  "mean_diff": 637.4,
+  "ci95": [
+   244.09,
+   1081.62
+  ],
+  "share_better": 1.0,
+  "group": "zero_shot",
+  "reference": "actuated"
+ },
+ {
+  "scenario": "grid2x2/tidal_ew",
+  "metric": "return",
+  "n": 6,
+  "mean_diff": 322.05,
+  "ci95": [
+   -24.85,
+   736.89
+  ],
+  "share_better": 0.833,
+  "group": "zero_shot",
+  "reference": "actuated"
+ },
+ {
+  "scenario": "heavy_balanced",
+  "metric": "return",
+  "n": 6,
+  "mean_diff": 288.42,
+  "ci95": [
+   -337.82,
+   897.68
+  ],
+  "share_better": 0.667,
+  "group": "zero_shot",
+  "reference": "actuated"
+ },
+ {
+  "scenario": "left_turn_heavy",
+  "metric": "return",
+  "n": 6,
+  "mean_diff": -530.52,
+  "ci95": [
+   -1074.35,
+   -12.67
+  ],
+  "share_better": 0.167,
+  "group": "zero_shot",
+  "reference": "actuated"
+ },
+ {
+  "scenario": "light_balanced",
+  "metric": "return",
+  "n": 6,
+  "mean_diff": -97.64,
+  "ci95": [
+   -134.93,
+   -64.97
+  ],
+  "share_better": 0.0,
+  "group": "zero_shot",
+  "reference": "actuated"
+ },
+ {
+  "scenario": "medium_balanced",
+  "metric": "return",
+  "n": 6,
+  "mean_diff": 673.53,
+  "ci95": [
+   536.24,
+   792.54
+  ],
+  "share_better": 1.0,
+  "group": "zero_shot",
+  "reference": "actuated"
+ },
+ {
+  "scenario": "ns_dominant",
+  "metric": "return",
+  "n": 6,
+  "mean_diff": 890.72,
+  "ci95": [
+   651.66,
+   1054.4
+  ],
+  "share_better": 1.0,
+  "group": "zero_shot",
+  "reference": "actuated"
+ },
+ {
+  "scenario": "pulse_surge",
+  "metric": "return",
+  "n": 6,
+  "mean_diff": 194.48,
+  "ci95": [
+   13.72,
+   357.86
+  ],
+  "share_better": 0.833,
+  "group": "zero_shot",
+  "reference": "actuated"
+ },
+ {
+  "scenario": "rush_profile",
+  "metric": "return",
+  "n": 6,
+  "mean_diff": 384.03,
+  "ci95": [
+   217.03,
+   589.96
+  ],
+  "share_better": 1.0,
+  "group": "zero_shot",
+  "reference": "actuated"
+ },
+ {
+  "scenario": "grid2x2/diagonal_cross",
+  "metric": "mean_travel_time_s",
+  "n": 6,
+  "mean_diff": -1.49,
+  "ci95": [
+   -4.93,
+   2.27
+  ],
+  "share_better": 0.5,
+  "group": "zero_shot",
+  "reference": "actuated"
+ },
+ {
+  "scenario": "grid2x2/hotspot_nw",
+  "metric": "mean_travel_time_s",
+  "n": 6,
+  "mean_diff": -12.05,
+  "ci95": [
+   -18.08,
+   -5.72
+  ],
+  "share_better": 1.0,
+  "group": "zero_shot",
+  "reference": "actuated"
+ },
+ {
+  "scenario": "grid2x2/hotspot_se",
+  "metric": "mean_travel_time_s",
+  "n": 6,
+  "mean_diff": -17.86,
+  "ci95": [
+   -25.28,
+   -11.37
+  ],
+  "share_better": 1.0,
+  "group": "zero_shot",
+  "reference": "actuated"
+ },
+ {
+  "scenario": "grid2x2/tidal_ew",
+  "metric": "mean_travel_time_s",
+  "n": 6,
+  "mean_diff": 6.98,
+  "ci95": [
+   -1.11,
+   14.08
+  ],
+  "share_better": 0.333,
+  "group": "zero_shot",
+  "reference": "actuated"
+ },
+ {
+  "scenario": "heavy_balanced",
+  "metric": "mean_travel_time_s",
+  "n": 6,
+  "mean_diff": -6.82,
+  "ci95": [
+   -15.98,
+   5.04
+  ],
+  "share_better": 0.833,
+  "group": "zero_shot",
+  "reference": "actuated"
+ },
+ {
+  "scenario": "left_turn_heavy",
+  "metric": "mean_travel_time_s",
+  "n": 6,
+  "mean_diff": -17.72,
+  "ci95": [
+   -24.67,
+   -8.95
+  ],
+  "share_better": 0.833,
+  "group": "zero_shot",
+  "reference": "actuated"
+ },
+ {
+  "scenario": "light_balanced",
+  "metric": "mean_travel_time_s",
+  "n": 6,
+  "mean_diff": 9.78,
+  "ci95": [
+   6.96,
+   13.21
+  ],
+  "share_better": 0.0,
+  "group": "zero_shot",
+  "reference": "actuated"
+ },
+ {
+  "scenario": "medium_balanced",
+  "metric": "mean_travel_time_s",
+  "n": 6,
+  "mean_diff": -28.49,
+  "ci95": [
+   -34.19,
+   -22.98
+  ],
+  "share_better": 1.0,
+  "group": "zero_shot",
+  "reference": "actuated"
+ },
+ {
+  "scenario": "ns_dominant",
+  "metric": "mean_travel_time_s",
+  "n": 6,
+  "mean_diff": -23.2,
+  "ci95": [
+   -28.85,
+   -16.73
+  ],
+  "share_better": 1.0,
+  "group": "zero_shot",
+  "reference": "actuated"
+ },
+ {
+  "scenario": "pulse_surge",
+  "metric": "mean_travel_time_s",
+  "n": 6,
+  "mean_diff": -8.09,
+  "ci95": [
+   -17.65,
+   2.37
+  ],
+  "share_better": 0.667,
+  "group": "zero_shot",
+  "reference": "actuated"
+ },
+ {
+  "scenario": "rush_profile",
+  "metric": "mean_travel_time_s",
+  "n": 6,
+  "mean_diff": -12.03,
+  "ci95": [
+   -21.38,
+   -3.51
+  ],
+  "share_better": 0.833,
+  "group": "zero_shot",
+  "reference": "actuated"
+ },
+ {
+  "scenario": "grid2x2/diagonal_cross",
+  "metric": "mean_stopped_time_per_exited_s",
+  "n": 6,
+  "mean_diff": -16.57,
+  "ci95": [
+   -19.58,
+   -12.83
+  ],
+  "share_better": 1.0,
+  "group": "zero_shot",
+  "reference": "actuated"
+ },
+ {
+  "scenario": "grid2x2/hotspot_nw",
+  "metric": "mean_stopped_time_per_exited_s",
+  "n": 6,
+  "mean_diff": -25.4,
+  "ci95": [
+   -29.8,
+   -21.13
+  ],
+  "share_better": 1.0,
+  "group": "zero_shot",
+  "reference": "actuated"
+ },
+ {
+  "scenario": "grid2x2/hotspot_se",
+  "metric": "mean_stopped_time_per_exited_s",
+  "n": 6,
+  "mean_diff": -28.45,
+  "ci95": [
+   -33.65,
+   -23.6
+  ],
+  "share_better": 1.0,
+  "group": "zero_shot",
+  "reference": "actuated"
+ },
+ {
+  "scenario": "grid2x2/tidal_ew",
+  "metric": "mean_stopped_time_per_exited_s",
+  "n": 6,
+  "mean_diff": -8.14,
+  "ci95": [
+   -14.47,
+   -1.96
+  ],
+  "share_better": 0.833,
+  "group": "zero_shot",
+  "reference": "actuated"
+ },
+ {
+  "scenario": "heavy_balanced",
+  "metric": "mean_stopped_time_per_exited_s",
+  "n": 6,
+  "mean_diff": -28.66,
+  "ci95": [
+   -34.11,
+   -22.65
+  ],
+  "share_better": 1.0,
+  "group": "zero_shot",
+  "reference": "actuated"
+ },
+ {
+  "scenario": "left_turn_heavy",
+  "metric": "mean_stopped_time_per_exited_s",
+  "n": 6,
+  "mean_diff": -35.28,
+  "ci95": [
+   -39.88,
+   -28.71
+  ],
+  "share_better": 1.0,
+  "group": "zero_shot",
+  "reference": "actuated"
+ },
+ {
+  "scenario": "light_balanced",
+  "metric": "mean_stopped_time_per_exited_s",
+  "n": 6,
+  "mean_diff": 6.77,
+  "ci95": [
+   4.26,
+   9.73
+  ],
+  "share_better": 0.0,
+  "group": "zero_shot",
+  "reference": "actuated"
+ },
+ {
+  "scenario": "medium_balanced",
+  "metric": "mean_stopped_time_per_exited_s",
+  "n": 6,
+  "mean_diff": -30.49,
+  "ci95": [
+   -34.24,
+   -26.24
+  ],
+  "share_better": 1.0,
+  "group": "zero_shot",
+  "reference": "actuated"
+ },
+ {
+  "scenario": "ns_dominant",
+  "metric": "mean_stopped_time_per_exited_s",
+  "n": 6,
+  "mean_diff": -30.77,
+  "ci95": [
+   -34.77,
+   -26.07
+  ],
+  "share_better": 1.0,
+  "group": "zero_shot",
+  "reference": "actuated"
+ },
+ {
+  "scenario": "pulse_surge",
+  "metric": "mean_stopped_time_per_exited_s",
+  "n": 6,
+  "mean_diff": -14.44,
+  "ci95": [
+   -21.42,
+   -7.11
+  ],
+  "share_better": 1.0,
+  "group": "zero_shot",
+  "reference": "actuated"
+ },
+ {
+  "scenario": "rush_profile",
+  "metric": "mean_stopped_time_per_exited_s",
+  "n": 6,
+  "mean_diff": -22.89,
+  "ci95": [
+   -30.26,
+   -16.43
+  ],
+  "share_better": 1.0,
+  "group": "zero_shot",
+  "reference": "actuated"
+ },
+ {
+  "scenario": "grid2x2/diagonal_cross",
+  "metric": "throughput_vph",
+  "n": 6,
+  "mean_diff": -4.33,
+  "ci95": [
+   -49.33,
+   41.0
+  ],
+  "share_better": 0.333,
+  "group": "zero_shot",
+  "reference": "actuated"
+ },
+ {
+  "scenario": "grid2x2/hotspot_nw",
+  "metric": "throughput_vph",
+  "n": 6,
+  "mean_diff": -179.67,
+  "ci95": [
+   -269.02,
+   -98.98
+  ],
+  "share_better": 0.0,
+  "group": "zero_shot",
+  "reference": "actuated"
+ },
+ {
+  "scenario": "grid2x2/hotspot_se",
+  "metric": "throughput_vph",
+  "n": 6,
+  "mean_diff": -47.33,
+  "ci95": [
+   -64.67,
+   -27.33
+  ],
+  "share_better": 0.0,
+  "group": "zero_shot",
+  "reference": "actuated"
+ },
+ {
+  "scenario": "grid2x2/tidal_ew",
+  "metric": "throughput_vph",
+  "n": 6,
+  "mean_diff": -31.33,
+  "ci95": [
+   -102.0,
+   39.33
+  ],
+  "share_better": 0.5,
+  "group": "zero_shot",
+  "reference": "actuated"
+ },
+ {
+  "scenario": "heavy_balanced",
+  "metric": "throughput_vph",
+  "n": 6,
+  "mean_diff": -119.0,
+  "ci95": [
+   -146.33,
+   -75.0
+  ],
+  "share_better": 0.0,
+  "group": "zero_shot",
+  "reference": "actuated"
+ },
+ {
+  "scenario": "left_turn_heavy",
+  "metric": "throughput_vph",
+  "n": 6,
+  "mean_diff": -122.0,
+  "ci95": [
+   -200.67,
+   -46.67
+  ],
+  "share_better": 0.167,
+  "group": "zero_shot",
+  "reference": "actuated"
+ },
+ {
+  "scenario": "light_balanced",
+  "metric": "throughput_vph",
+  "n": 6,
+  "mean_diff": 0.33,
+  "ci95": [
+   -8.33,
+   9.67
+  ],
+  "share_better": 0.333,
+  "group": "zero_shot",
+  "reference": "actuated"
+ },
+ {
+  "scenario": "medium_balanced",
+  "metric": "throughput_vph",
+  "n": 6,
+  "mean_diff": 75.67,
+  "ci95": [
+   29.0,
+   136.67
+  ],
+  "share_better": 0.833,
+  "group": "zero_shot",
+  "reference": "actuated"
+ },
+ {
+  "scenario": "ns_dominant",
+  "metric": "throughput_vph",
+  "n": 6,
+  "mean_diff": 106.33,
+  "ci95": [
+   68.0,
+   149.35
+  ],
+  "share_better": 1.0,
+  "group": "zero_shot",
+  "reference": "actuated"
+ },
+ {
+  "scenario": "pulse_surge",
+  "metric": "throughput_vph",
+  "n": 6,
+  "mean_diff": 19.0,
+  "ci95": [
+   -20.33,
+   64.67
+  ],
+  "share_better": 0.5,
+  "group": "zero_shot",
+  "reference": "actuated"
+ },
+ {
+  "scenario": "rush_profile",
+  "metric": "throughput_vph",
+  "n": 6,
+  "mean_diff": -1.67,
+  "ci95": [
+   -39.33,
+   28.67
+  ],
+  "share_better": 0.667,
+  "group": "zero_shot",
+  "reference": "actuated"
+ },
+ {
+  "scenario": "grid2x2/diagonal_cross",
+  "metric": "vehicles_unserved",
+  "n": 6,
+  "mean_diff": 11.67,
+  "ci95": [
+   -17.33,
+   41.0
+  ],
+  "share_better": 0.5,
+  "group": "zero_shot",
+  "reference": "actuated"
+ },
+ {
+  "scenario": "grid2x2/hotspot_nw",
+  "metric": "vehicles_unserved",
+  "n": 6,
+  "mean_diff": 85.5,
+  "ci95": [
+   51.33,
+   109.67
+  ],
+  "share_better": 0.0,
+  "group": "zero_shot",
+  "reference": "actuated"
+ },
+ {
+  "scenario": "grid2x2/hotspot_se",
+  "metric": "vehicles_unserved",
+  "n": 6,
+  "mean_diff": -4.33,
+  "ci95": [
+   -32.0,
+   27.17
+  ],
+  "share_better": 0.5,
+  "group": "zero_shot",
+  "reference": "actuated"
+ },
+ {
+  "scenario": "grid2x2/tidal_ew",
+  "metric": "vehicles_unserved",
+  "n": 6,
+  "mean_diff": 11.67,
+  "ci95": [
+   -2.67,
+   26.0
+  ],
+  "share_better": 0.333,
+  "group": "zero_shot",
+  "reference": "actuated"
+ },
+ {
+  "scenario": "heavy_balanced",
+  "metric": "vehicles_unserved",
+  "n": 6,
+  "mean_diff": 52.33,
+  "ci95": [
+   17.67,
+   92.0
+  ],
+  "share_better": 0.167,
+  "group": "zero_shot",
+  "reference": "actuated"
+ },
+ {
+  "scenario": "left_turn_heavy",
+  "metric": "vehicles_unserved",
+  "n": 6,
+  "mean_diff": 86.17,
+  "ci95": [
+   58.33,
+   114.0
+  ],
+  "share_better": 0.0,
+  "group": "zero_shot",
+  "reference": "actuated"
+ },
+ {
+  "scenario": "light_balanced",
+  "metric": "vehicles_unserved",
+  "n": 6,
+  "mean_diff": 4.67,
+  "ci95": [
+   -1.67,
+   10.0
+  ],
+  "share_better": 0.167,
+  "group": "zero_shot",
+  "reference": "actuated"
+ },
+ {
+  "scenario": "medium_balanced",
+  "metric": "vehicles_unserved",
+  "n": 6,
+  "mean_diff": -37.33,
+  "ci95": [
+   -52.5,
+   -21.66
+  ],
+  "share_better": 1.0,
+  "group": "zero_shot",
+  "reference": "actuated"
+ },
+ {
+  "scenario": "ns_dominant",
+  "metric": "vehicles_unserved",
+  "n": 6,
+  "mean_diff": -29.67,
+  "ci95": [
+   -40.83,
+   -17.83
+  ],
+  "share_better": 1.0,
+  "group": "zero_shot",
+  "reference": "actuated"
+ },
+ {
+  "scenario": "pulse_surge",
+  "metric": "vehicles_unserved",
+  "n": 6,
+  "mean_diff": -1.33,
+  "ci95": [
+   -5.67,
+   2.83
+  ],
+  "share_better": 0.5,
+  "group": "zero_shot",
+  "reference": "actuated"
+ },
+ {
+  "scenario": "rush_profile",
+  "metric": "vehicles_unserved",
+  "n": 6,
+  "mean_diff": -3.0,
+  "ci95": [
+   -10.67,
+   5.33
+  ],
+  "share_better": 0.5,
+  "group": "zero_shot",
+  "reference": "actuated"
+ },
+ {
+  "scenario": "grid2x2/diagonal_cross",
+  "metric": "mean_total_queue",
+  "n": 6,
+  "mean_diff": -2.06,
+  "ci95": [
+   -6.04,
+   2.24
+  ],
+  "share_better": 0.667,
+  "group": "zero_shot",
+  "reference": "actuated"
+ },
+ {
+  "scenario": "grid2x2/hotspot_nw",
+  "metric": "mean_total_queue",
+  "n": 6,
+  "mean_diff": 0.36,
+  "ci95": [
+   -4.49,
+   4.79
+  ],
+  "share_better": 0.5,
+  "group": "zero_shot",
+  "reference": "actuated"
+ },
+ {
+  "scenario": "grid2x2/hotspot_se",
+  "metric": "mean_total_queue",
+  "n": 6,
+  "mean_diff": -16.09,
+  "ci95": [
+   -19.85,
+   -12.42
+  ],
+  "share_better": 1.0,
+  "group": "zero_shot",
+  "reference": "actuated"
+ },
+ {
+  "scenario": "grid2x2/tidal_ew",
+  "metric": "mean_total_queue",
+  "n": 6,
+  "mean_diff": 1.19,
+  "ci95": [
+   -4.61,
+   6.98
+  ],
+  "share_better": 0.333,
+  "group": "zero_shot",
+  "reference": "actuated"
+ },
+ {
+  "scenario": "heavy_balanced",
+  "metric": "mean_total_queue",
+  "n": 6,
+  "mean_diff": -12.22,
+  "ci95": [
+   -18.82,
+   -5.23
+  ],
+  "share_better": 0.833,
+  "group": "zero_shot",
+  "reference": "actuated"
+ },
+ {
+  "scenario": "left_turn_heavy",
+  "metric": "mean_total_queue",
+  "n": 6,
+  "mean_diff": -1.68,
+  "ci95": [
+   -4.91,
+   1.31
+  ],
+  "share_better": 0.667,
+  "group": "zero_shot",
+  "reference": "actuated"
+ },
+ {
+  "scenario": "light_balanced",
+  "metric": "mean_total_queue",
+  "n": 6,
+  "mean_diff": 2.82,
+  "ci95": [
+   1.9,
+   3.86
+  ],
+  "share_better": 0.0,
+  "group": "zero_shot",
+  "reference": "actuated"
+ },
+ {
+  "scenario": "medium_balanced",
+  "metric": "mean_total_queue",
+  "n": 6,
+  "mean_diff": -18.39,
+  "ci95": [
+   -21.64,
+   -14.62
+  ],
+  "share_better": 1.0,
+  "group": "zero_shot",
+  "reference": "actuated"
+ },
+ {
+  "scenario": "ns_dominant",
+  "metric": "mean_total_queue",
+  "n": 6,
+  "mean_diff": -16.29,
+  "ci95": [
+   -19.88,
+   -11.78
+  ],
+  "share_better": 1.0,
+  "group": "zero_shot",
+  "reference": "actuated"
+ },
+ {
+  "scenario": "pulse_surge",
+  "metric": "mean_total_queue",
+  "n": 6,
+  "mean_diff": -5.12,
+  "ci95": [
+   -9.38,
+   -0.29
+  ],
+  "share_better": 0.667,
+  "group": "zero_shot",
+  "reference": "actuated"
+ },
+ {
+  "scenario": "rush_profile",
+  "metric": "mean_total_queue",
+  "n": 6,
+  "mean_diff": -9.47,
+  "ci95": [
+   -14.57,
+   -4.89
+  ],
+  "share_better": 1.0,
+  "group": "zero_shot",
+  "reference": "actuated"
+ },
+ {
+  "scenario": "grid2x2/diagonal_cross",
+  "metric": "return",
+  "n": 6,
+  "mean_diff": 596.33,
+  "ci95": [
+   384.07,
+   809.46
+  ],
+  "share_better": 1.0,
+  "group": "zero_shot",
+  "reference": "ippo"
+ },
+ {
+  "scenario": "grid2x2/hotspot_nw",
+  "metric": "return",
+  "n": 6,
+  "mean_diff": -778.06,
+  "ci95": [
+   -1235.25,
+   -345.59
+  ],
+  "share_better": 0.0,
+  "group": "zero_shot",
+  "reference": "ippo"
+ },
+ {
+  "scenario": "grid2x2/hotspot_se",
+  "metric": "return",
+  "n": 6,
+  "mean_diff": 502.55,
+  "ci95": [
+   158.98,
+   834.27
+  ],
+  "share_better": 0.833,
+  "group": "zero_shot",
+  "reference": "ippo"
+ },
+ {
+  "scenario": "grid2x2/tidal_ew",
+  "metric": "return",
+  "n": 6,
+  "mean_diff": 1303.63,
+  "ci95": [
+   877.86,
+   1729.35
+  ],
+  "share_better": 1.0,
+  "group": "zero_shot",
+  "reference": "ippo"
+ },
+ {
+  "scenario": "heavy_balanced",
+  "metric": "return",
+  "n": 6,
+  "mean_diff": 2229.65,
+  "ci95": [
+   1447.04,
+   3439.9
+  ],
+  "share_better": 1.0,
+  "group": "zero_shot",
+  "reference": "ippo"
+ },
+ {
+  "scenario": "left_turn_heavy",
+  "metric": "return",
+  "n": 6,
+  "mean_diff": 771.22,
+  "ci95": [
+   240.84,
+   1292.19
+  ],
+  "share_better": 0.833,
+  "group": "zero_shot",
+  "reference": "ippo"
+ },
+ {
+  "scenario": "light_balanced",
+  "metric": "return",
+  "n": 6,
+  "mean_diff": 40.76,
+  "ci95": [
+   5.58,
+   80.69
+  ],
+  "share_better": 0.833,
+  "group": "zero_shot",
+  "reference": "ippo"
+ },
+ {
+  "scenario": "medium_balanced",
+  "metric": "return",
+  "n": 6,
+  "mean_diff": 327.95,
+  "ci95": [
+   180.04,
+   452.73
+  ],
+  "share_better": 0.833,
+  "group": "zero_shot",
+  "reference": "ippo"
+ },
+ {
+  "scenario": "ns_dominant",
+  "metric": "return",
+  "n": 6,
+  "mean_diff": 789.63,
+  "ci95": [
+   596.36,
+   1009.0
+  ],
+  "share_better": 1.0,
+  "group": "zero_shot",
+  "reference": "ippo"
+ },
+ {
+  "scenario": "pulse_surge",
+  "metric": "return",
+  "n": 6,
+  "mean_diff": 175.22,
+  "ci95": [
+   69.61,
+   276.96
+  ],
+  "share_better": 1.0,
+  "group": "zero_shot",
+  "reference": "ippo"
+ },
+ {
+  "scenario": "rush_profile",
+  "metric": "return",
+  "n": 6,
+  "mean_diff": 524.39,
+  "ci95": [
+   360.39,
+   721.66
+  ],
+  "share_better": 1.0,
+  "group": "zero_shot",
+  "reference": "ippo"
+ },
+ {
+  "scenario": "grid2x2/diagonal_cross",
+  "metric": "mean_travel_time_s",
+  "n": 6,
+  "mean_diff": -16.74,
+  "ci95": [
+   -20.82,
+   -13.33
+  ],
+  "share_better": 1.0,
+  "group": "zero_shot",
+  "reference": "ippo"
+ },
+ {
+  "scenario": "grid2x2/hotspot_nw",
+  "metric": "mean_travel_time_s",
+  "n": 6,
+  "mean_diff": -23.56,
+  "ci95": [
+   -32.65,
+   -14.34
+  ],
+  "share_better": 1.0,
+  "group": "zero_shot",
+  "reference": "ippo"
+ },
+ {
+  "scenario": "grid2x2/hotspot_se",
+  "metric": "mean_travel_time_s",
+  "n": 6,
+  "mean_diff": -23.76,
+  "ci95": [
+   -32.52,
+   -14.99
+  ],
+  "share_better": 1.0,
+  "group": "zero_shot",
+  "reference": "ippo"
+ },
+ {
+  "scenario": "grid2x2/tidal_ew",
+  "metric": "mean_travel_time_s",
+  "n": 6,
+  "mean_diff": -23.68,
+  "ci95": [
+   -32.21,
+   -13.09
+  ],
+  "share_better": 1.0,
+  "group": "zero_shot",
+  "reference": "ippo"
+ },
+ {
+  "scenario": "heavy_balanced",
+  "metric": "mean_travel_time_s",
+  "n": 6,
+  "mean_diff": -12.91,
+  "ci95": [
+   -25.22,
+   -1.48
+  ],
+  "share_better": 0.667,
+  "group": "zero_shot",
+  "reference": "ippo"
+ },
+ {
+  "scenario": "left_turn_heavy",
+  "metric": "mean_travel_time_s",
+  "n": 6,
+  "mean_diff": -19.22,
+  "ci95": [
+   -25.73,
+   -11.8
+  ],
+  "share_better": 1.0,
+  "group": "zero_shot",
+  "reference": "ippo"
+ },
+ {
+  "scenario": "light_balanced",
+  "metric": "mean_travel_time_s",
+  "n": 6,
+  "mean_diff": -3.23,
+  "ci95": [
+   -6.51,
+   -0.18
+  ],
+  "share_better": 0.833,
+  "group": "zero_shot",
+  "reference": "ippo"
+ },
+ {
+  "scenario": "medium_balanced",
+  "metric": "mean_travel_time_s",
+  "n": 6,
+  "mean_diff": -9.75,
+  "ci95": [
+   -14.7,
+   -3.52
+  ],
+  "share_better": 0.833,
+  "group": "zero_shot",
+  "reference": "ippo"
+ },
+ {
+  "scenario": "ns_dominant",
+  "metric": "mean_travel_time_s",
+  "n": 6,
+  "mean_diff": -20.56,
+  "ci95": [
+   -27.08,
+   -14.88
+  ],
+  "share_better": 1.0,
+  "group": "zero_shot",
+  "reference": "ippo"
+ },
+ {
+  "scenario": "pulse_surge",
+  "metric": "mean_travel_time_s",
+  "n": 6,
+  "mean_diff": -10.96,
+  "ci95": [
+   -17.42,
+   -5.1
+  ],
+  "share_better": 1.0,
+  "group": "zero_shot",
+  "reference": "ippo"
+ },
+ {
+  "scenario": "rush_profile",
+  "metric": "mean_travel_time_s",
+  "n": 6,
+  "mean_diff": -21.71,
+  "ci95": [
+   -26.82,
+   -17.06
+  ],
+  "share_better": 1.0,
+  "group": "zero_shot",
+  "reference": "ippo"
+ },
+ {
+  "scenario": "grid2x2/diagonal_cross",
+  "metric": "mean_stopped_time_per_exited_s",
+  "n": 6,
+  "mean_diff": -15.97,
+  "ci95": [
+   -18.65,
+   -13.81
+  ],
+  "share_better": 1.0,
+  "group": "zero_shot",
+  "reference": "ippo"
+ },
+ {
+  "scenario": "grid2x2/hotspot_nw",
+  "metric": "mean_stopped_time_per_exited_s",
+  "n": 6,
+  "mean_diff": -16.48,
+  "ci95": [
+   -22.06,
+   -11.21
+  ],
+  "share_better": 1.0,
+  "group": "zero_shot",
+  "reference": "ippo"
+ },
+ {
+  "scenario": "grid2x2/hotspot_se",
+  "metric": "mean_stopped_time_per_exited_s",
+  "n": 6,
+  "mean_diff": -19.75,
+  "ci95": [
+   -26.25,
+   -14.02
+  ],
+  "share_better": 1.0,
+  "group": "zero_shot",
+  "reference": "ippo"
+ },
+ {
+  "scenario": "grid2x2/tidal_ew",
+  "metric": "mean_stopped_time_per_exited_s",
+  "n": 6,
+  "mean_diff": -20.14,
+  "ci95": [
+   -27.38,
+   -11.56
+  ],
+  "share_better": 1.0,
+  "group": "zero_shot",
+  "reference": "ippo"
+ },
+ {
+  "scenario": "heavy_balanced",
+  "metric": "mean_stopped_time_per_exited_s",
+  "n": 6,
+  "mean_diff": -14.66,
+  "ci95": [
+   -21.97,
+   -8.04
+  ],
+  "share_better": 1.0,
+  "group": "zero_shot",
+  "reference": "ippo"
+ },
+ {
+  "scenario": "left_turn_heavy",
+  "metric": "mean_stopped_time_per_exited_s",
+  "n": 6,
+  "mean_diff": -21.17,
+  "ci95": [
+   -26.9,
+   -15.41
+  ],
+  "share_better": 1.0,
+  "group": "zero_shot",
+  "reference": "ippo"
+ },
+ {
+  "scenario": "light_balanced",
+  "metric": "mean_stopped_time_per_exited_s",
+  "n": 6,
+  "mean_diff": -2.98,
+  "ci95": [
+   -5.62,
+   -0.5
+  ],
+  "share_better": 0.833,
+  "group": "zero_shot",
+  "reference": "ippo"
+ },
+ {
+  "scenario": "medium_balanced",
+  "metric": "mean_stopped_time_per_exited_s",
+  "n": 6,
+  "mean_diff": -9.28,
+  "ci95": [
+   -13.24,
+   -4.11
+  ],
+  "share_better": 0.833,
+  "group": "zero_shot",
+  "reference": "ippo"
+ },
+ {
+  "scenario": "ns_dominant",
+  "metric": "mean_stopped_time_per_exited_s",
+  "n": 6,
+  "mean_diff": -19.18,
+  "ci95": [
+   -24.48,
+   -14.89
+  ],
+  "share_better": 1.0,
+  "group": "zero_shot",
+  "reference": "ippo"
+ },
+ {
+  "scenario": "pulse_surge",
+  "metric": "mean_stopped_time_per_exited_s",
+  "n": 6,
+  "mean_diff": -9.37,
+  "ci95": [
+   -13.55,
+   -5.67
+  ],
+  "share_better": 1.0,
+  "group": "zero_shot",
+  "reference": "ippo"
+ },
+ {
+  "scenario": "rush_profile",
+  "metric": "mean_stopped_time_per_exited_s",
+  "n": 6,
+  "mean_diff": -18.97,
+  "ci95": [
+   -23.14,
+   -14.95
+  ],
+  "share_better": 1.0,
+  "group": "zero_shot",
+  "reference": "ippo"
+ },
+ {
+  "scenario": "grid2x2/diagonal_cross",
+  "metric": "throughput_vph",
+  "n": 6,
+  "mean_diff": 96.22,
+  "ci95": [
+   61.98,
+   123.22
+  ],
+  "share_better": 1.0,
+  "group": "zero_shot",
+  "reference": "ippo"
+ },
+ {
+  "scenario": "grid2x2/hotspot_nw",
+  "metric": "throughput_vph",
+  "n": 6,
+  "mean_diff": -54.22,
+  "ci95": [
+   -126.11,
+   8.93
+  ],
+  "share_better": 0.333,
+  "group": "zero_shot",
+  "reference": "ippo"
+ },
+ {
+  "scenario": "grid2x2/hotspot_se",
+  "metric": "throughput_vph",
+  "n": 6,
+  "mean_diff": 73.33,
+  "ci95": [
+   22.0,
+   119.22
+  ],
+  "share_better": 0.833,
+  "group": "zero_shot",
+  "reference": "ippo"
+ },
+ {
+  "scenario": "grid2x2/tidal_ew",
+  "metric": "throughput_vph",
+  "n": 6,
+  "mean_diff": 164.33,
+  "ci95": [
+   138.78,
+   195.61
+  ],
+  "share_better": 1.0,
+  "group": "zero_shot",
+  "reference": "ippo"
+ },
+ {
+  "scenario": "heavy_balanced",
+  "metric": "throughput_vph",
+  "n": 6,
+  "mean_diff": 319.11,
+  "ci95": [
+   243.66,
+   405.56
+  ],
+  "share_better": 1.0,
+  "group": "zero_shot",
+  "reference": "ippo"
+ },
+ {
+  "scenario": "left_turn_heavy",
+  "metric": "throughput_vph",
+  "n": 6,
+  "mean_diff": 148.44,
+  "ci95": [
+   71.33,
+   229.0
+  ],
+  "share_better": 0.833,
+  "group": "zero_shot",
+  "reference": "ippo"
+ },
+ {
+  "scenario": "light_balanced",
+  "metric": "throughput_vph",
+  "n": 6,
+  "mean_diff": 2.33,
+  "ci95": [
+   -4.33,
+   10.44
+  ],
+  "share_better": 0.5,
+  "group": "zero_shot",
+  "reference": "ippo"
+ },
+ {
+  "scenario": "medium_balanced",
+  "metric": "throughput_vph",
+  "n": 6,
+  "mean_diff": 62.11,
+  "ci95": [
+   14.11,
+   104.22
+  ],
+  "share_better": 0.833,
+  "group": "zero_shot",
+  "reference": "ippo"
+ },
+ {
+  "scenario": "ns_dominant",
+  "metric": "throughput_vph",
+  "n": 6,
+  "mean_diff": 131.44,
+  "ci95": [
+   88.89,
+   178.0
+  ],
+  "share_better": 1.0,
+  "group": "zero_shot",
+  "reference": "ippo"
+ },
+ {
+  "scenario": "pulse_surge",
+  "metric": "throughput_vph",
+  "n": 6,
+  "mean_diff": 26.78,
+  "ci95": [
+   -5.01,
+   65.45
+  ],
+  "share_better": 0.5,
+  "group": "zero_shot",
+  "reference": "ippo"
+ },
+ {
+  "scenario": "rush_profile",
+  "metric": "throughput_vph",
+  "n": 6,
+  "mean_diff": 56.33,
+  "ci95": [
+   26.67,
+   89.56
+  ],
+  "share_better": 1.0,
+  "group": "zero_shot",
+  "reference": "ippo"
+ },
+ {
+  "scenario": "grid2x2/diagonal_cross",
+  "metric": "vehicles_unserved",
+  "n": 6,
+  "mean_diff": -31.61,
+  "ci95": [
+   -62.0,
+   -0.78
+  ],
+  "share_better": 0.667,
+  "group": "zero_shot",
+  "reference": "ippo"
+ },
+ {
+  "scenario": "grid2x2/hotspot_nw",
+  "metric": "vehicles_unserved",
+  "n": 6,
+  "mean_diff": 45.44,
+  "ci95": [
+   29.44,
+   61.06
+  ],
+  "share_better": 0.0,
+  "group": "zero_shot",
+  "reference": "ippo"
+ },
+ {
+  "scenario": "grid2x2/hotspot_se",
+  "metric": "vehicles_unserved",
+  "n": 6,
+  "mean_diff": -43.83,
+  "ci95": [
+   -75.61,
+   -11.44
+  ],
+  "share_better": 0.833,
+  "group": "zero_shot",
+  "reference": "ippo"
+ },
+ {
+  "scenario": "grid2x2/tidal_ew",
+  "metric": "vehicles_unserved",
+  "n": 6,
+  "mean_diff": -99.33,
+  "ci95": [
+   -117.28,
+   -81.61
+  ],
+  "share_better": 1.0,
+  "group": "zero_shot",
+  "reference": "ippo"
+ },
+ {
+  "scenario": "heavy_balanced",
+  "metric": "vehicles_unserved",
+  "n": 6,
+  "mean_diff": -174.39,
+  "ci95": [
+   -256.39,
+   -105.83
+  ],
+  "share_better": 1.0,
+  "group": "zero_shot",
+  "reference": "ippo"
+ },
+ {
+  "scenario": "left_turn_heavy",
+  "metric": "vehicles_unserved",
+  "n": 6,
+  "mean_diff": -36.11,
+  "ci95": [
+   -57.5,
+   -5.78
+  ],
+  "share_better": 0.833,
+  "group": "zero_shot",
+  "reference": "ippo"
+ },
+ {
+  "scenario": "light_balanced",
+  "metric": "vehicles_unserved",
+  "n": 6,
+  "mean_diff": 0.0,
+  "ci95": [
+   -2.17,
+   2.5
+  ],
+  "share_better": 0.5,
+  "group": "zero_shot",
+  "reference": "ippo"
+ },
+ {
+  "scenario": "medium_balanced",
+  "metric": "vehicles_unserved",
+  "n": 6,
+  "mean_diff": -33.11,
+  "ci95": [
+   -48.33,
+   -15.49
+  ],
+  "share_better": 0.833,
+  "group": "zero_shot",
+  "reference": "ippo"
+ },
+ {
+  "scenario": "ns_dominant",
+  "metric": "vehicles_unserved",
+  "n": 6,
+  "mean_diff": -53.56,
+  "ci95": [
+   -65.84,
+   -42.44
+  ],
+  "share_better": 1.0,
+  "group": "zero_shot",
+  "reference": "ippo"
+ },
+ {
+  "scenario": "pulse_surge",
+  "metric": "vehicles_unserved",
+  "n": 6,
+  "mean_diff": -4.56,
+  "ci95": [
+   -9.11,
+   -0.56
+  ],
+  "share_better": 0.833,
+  "group": "zero_shot",
+  "reference": "ippo"
+ },
+ {
+  "scenario": "rush_profile",
+  "metric": "vehicles_unserved",
+  "n": 6,
+  "mean_diff": -28.83,
+  "ci95": [
+   -45.22,
+   -13.33
+  ],
+  "share_better": 1.0,
+  "group": "zero_shot",
+  "reference": "ippo"
+ },
+ {
+  "scenario": "grid2x2/diagonal_cross",
+  "metric": "mean_total_queue",
+  "n": 6,
+  "mean_diff": -14.72,
+  "ci95": [
+   -17.31,
+   -11.91
+  ],
+  "share_better": 1.0,
+  "group": "zero_shot",
+  "reference": "ippo"
+ },
+ {
+  "scenario": "grid2x2/hotspot_nw",
+  "metric": "mean_total_queue",
+  "n": 6,
+  "mean_diff": -13.56,
+  "ci95": [
+   -19.61,
+   -7.99
+  ],
+  "share_better": 1.0,
+  "group": "zero_shot",
+  "reference": "ippo"
+ },
+ {
+  "scenario": "grid2x2/hotspot_se",
+  "metric": "mean_total_queue",
+  "n": 6,
+  "mean_diff": -22.64,
+  "ci95": [
+   -30.77,
+   -16.49
+  ],
+  "share_better": 1.0,
+  "group": "zero_shot",
+  "reference": "ippo"
+ },
+ {
+  "scenario": "grid2x2/tidal_ew",
+  "metric": "mean_total_queue",
+  "n": 6,
+  "mean_diff": -27.77,
+  "ci95": [
+   -32.87,
+   -21.99
+  ],
+  "share_better": 1.0,
+  "group": "zero_shot",
+  "reference": "ippo"
+ },
+ {
+  "scenario": "heavy_balanced",
+  "metric": "mean_total_queue",
+  "n": 6,
+  "mean_diff": -40.96,
+  "ci95": [
+   -55.0,
+   -32.34
+  ],
+  "share_better": 1.0,
+  "group": "zero_shot",
+  "reference": "ippo"
+ },
+ {
+  "scenario": "left_turn_heavy",
+  "metric": "mean_total_queue",
+  "n": 6,
+  "mean_diff": -19.33,
+  "ci95": [
+   -24.11,
+   -13.56
+  ],
+  "share_better": 1.0,
+  "group": "zero_shot",
+  "reference": "ippo"
+ },
+ {
+  "scenario": "light_balanced",
+  "metric": "mean_total_queue",
+  "n": 6,
+  "mean_diff": -1.13,
+  "ci95": [
+   -2.24,
+   -0.15
+  ],
+  "share_better": 0.833,
+  "group": "zero_shot",
+  "reference": "ippo"
+ },
+ {
+  "scenario": "medium_balanced",
+  "metric": "mean_total_queue",
+  "n": 6,
+  "mean_diff": -8.73,
+  "ci95": [
+   -11.94,
+   -4.79
+  ],
+  "share_better": 1.0,
+  "group": "zero_shot",
+  "reference": "ippo"
+ },
+ {
+  "scenario": "ns_dominant",
+  "metric": "mean_total_queue",
+  "n": 6,
+  "mean_diff": -20.88,
+  "ci95": [
+   -24.69,
+   -17.3
+  ],
+  "share_better": 1.0,
+  "group": "zero_shot",
+  "reference": "ippo"
+ },
+ {
+  "scenario": "pulse_surge",
+  "metric": "mean_total_queue",
+  "n": 6,
+  "mean_diff": -5.0,
+  "ci95": [
+   -7.68,
+   -2.19
+  ],
+  "share_better": 1.0,
+  "group": "zero_shot",
+  "reference": "ippo"
+ },
+ {
+  "scenario": "rush_profile",
+  "metric": "mean_total_queue",
+  "n": 6,
+  "mean_diff": -14.31,
+  "ci95": [
+   -19.31,
+   -10.34
+  ],
+  "share_better": 1.0,
+  "group": "zero_shot",
+  "reference": "ippo"
+ },
+ {
+  "scenario": "grid2x2/diagonal_cross",
+  "metric": "return",
+  "n": 6,
+  "mean_diff": -1.96,
+  "ci95": [
+   -243.04,
+   279.13
+  ],
+  "share_better": 0.5,
+  "group": "zero_shot",
+  "reference": "mappo"
+ },
+ {
+  "scenario": "grid2x2/hotspot_nw",
+  "metric": "return",
+  "n": 6,
+  "mean_diff": -1102.19,
+  "ci95": [
+   -1486.41,
+   -752.66
+  ],
+  "share_better": 0.0,
+  "group": "zero_shot",
+  "reference": "mappo"
+ },
+ {
+  "scenario": "grid2x2/hotspot_se",
+  "metric": "return",
+  "n": 6,
+  "mean_diff": 210.26,
+  "ci95": [
+   80.07,
+   361.35
+  ],
+  "share_better": 1.0,
+  "group": "zero_shot",
+  "reference": "mappo"
+ },
+ {
+  "scenario": "grid2x2/tidal_ew",
+  "metric": "return",
+  "n": 6,
+  "mean_diff": 303.9,
+  "ci95": [
+   -148.84,
+   783.64
+  ],
+  "share_better": 0.667,
+  "group": "zero_shot",
+  "reference": "mappo"
+ },
+ {
+  "scenario": "heavy_balanced",
+  "metric": "return",
+  "n": 6,
+  "mean_diff": 1245.08,
+  "ci95": [
+   510.27,
+   2004.26
+  ],
+  "share_better": 0.833,
+  "group": "zero_shot",
+  "reference": "mappo"
+ },
+ {
+  "scenario": "left_turn_heavy",
+  "metric": "return",
+  "n": 6,
+  "mean_diff": 147.03,
+  "ci95": [
+   -341.41,
+   623.29
+  ],
+  "share_better": 0.5,
+  "group": "zero_shot",
+  "reference": "mappo"
+ },
+ {
+  "scenario": "light_balanced",
+  "metric": "return",
+  "n": 6,
+  "mean_diff": 47.66,
+  "ci95": [
+   21.25,
+   79.06
+  ],
+  "share_better": 1.0,
+  "group": "zero_shot",
+  "reference": "mappo"
+ },
+ {
+  "scenario": "medium_balanced",
+  "metric": "return",
+  "n": 6,
+  "mean_diff": 187.36,
+  "ci95": [
+   72.63,
+   310.5
+  ],
+  "share_better": 0.833,
+  "group": "zero_shot",
+  "reference": "mappo"
+ },
+ {
+  "scenario": "ns_dominant",
+  "metric": "return",
+  "n": 6,
+  "mean_diff": 176.97,
+  "ci95": [
+   -104.72,
+   397.0
+  ],
+  "share_better": 0.833,
+  "group": "zero_shot",
+  "reference": "mappo"
+ },
+ {
+  "scenario": "pulse_surge",
+  "metric": "return",
+  "n": 6,
+  "mean_diff": 49.21,
+  "ci95": [
+   -57.46,
+   148.4
+  ],
+  "share_better": 0.5,
+  "group": "zero_shot",
+  "reference": "mappo"
+ },
+ {
+  "scenario": "rush_profile",
+  "metric": "return",
+  "n": 6,
+  "mean_diff": 352.95,
+  "ci95": [
+   279.97,
+   444.55
+  ],
+  "share_better": 1.0,
+  "group": "zero_shot",
+  "reference": "mappo"
+ },
+ {
+  "scenario": "grid2x2/diagonal_cross",
+  "metric": "mean_travel_time_s",
+  "n": 6,
+  "mean_diff": -1.68,
+  "ci95": [
+   -4.57,
+   2.02
+  ],
+  "share_better": 0.833,
+  "group": "zero_shot",
+  "reference": "mappo"
+ },
+ {
+  "scenario": "grid2x2/hotspot_nw",
+  "metric": "mean_travel_time_s",
+  "n": 6,
+  "mean_diff": -13.79,
+  "ci95": [
+   -20.46,
+   -7.51
+  ],
+  "share_better": 1.0,
+  "group": "zero_shot",
+  "reference": "mappo"
+ },
+ {
+  "scenario": "grid2x2/hotspot_se",
+  "metric": "mean_travel_time_s",
+  "n": 6,
+  "mean_diff": -8.14,
+  "ci95": [
+   -13.41,
+   -3.31
+  ],
+  "share_better": 1.0,
+  "group": "zero_shot",
+  "reference": "mappo"
+ },
+ {
+  "scenario": "grid2x2/tidal_ew",
+  "metric": "mean_travel_time_s",
+  "n": 6,
+  "mean_diff": -9.65,
+  "ci95": [
+   -17.84,
+   -2.05
+  ],
+  "share_better": 0.833,
+  "group": "zero_shot",
+  "reference": "mappo"
+ },
+ {
+  "scenario": "heavy_balanced",
+  "metric": "mean_travel_time_s",
+  "n": 6,
+  "mean_diff": -18.37,
+  "ci95": [
+   -26.18,
+   -10.6
+  ],
+  "share_better": 1.0,
+  "group": "zero_shot",
+  "reference": "mappo"
+ },
+ {
+  "scenario": "left_turn_heavy",
+  "metric": "mean_travel_time_s",
+  "n": 6,
+  "mean_diff": -11.4,
+  "ci95": [
+   -18.29,
+   -4.59
+  ],
+  "share_better": 1.0,
+  "group": "zero_shot",
+  "reference": "mappo"
+ },
+ {
+  "scenario": "light_balanced",
+  "metric": "mean_travel_time_s",
+  "n": 6,
+  "mean_diff": -4.43,
+  "ci95": [
+   -6.87,
+   -2.21
+  ],
+  "share_better": 1.0,
+  "group": "zero_shot",
+  "reference": "mappo"
+ },
+ {
+  "scenario": "medium_balanced",
+  "metric": "mean_travel_time_s",
+  "n": 6,
+  "mean_diff": -4.94,
+  "ci95": [
+   -10.81,
+   0.12
+  ],
+  "share_better": 0.667,
+  "group": "zero_shot",
+  "reference": "mappo"
+ },
+ {
+  "scenario": "ns_dominant",
+  "metric": "mean_travel_time_s",
+  "n": 6,
+  "mean_diff": -7.09,
+  "ci95": [
+   -15.48,
+   1.9
+  ],
+  "share_better": 0.833,
+  "group": "zero_shot",
+  "reference": "mappo"
+ },
+ {
+  "scenario": "pulse_surge",
+  "metric": "mean_travel_time_s",
+  "n": 6,
+  "mean_diff": -4.09,
+  "ci95": [
+   -9.38,
+   1.31
+  ],
+  "share_better": 0.5,
+  "group": "zero_shot",
+  "reference": "mappo"
+ },
+ {
+  "scenario": "rush_profile",
+  "metric": "mean_travel_time_s",
+  "n": 6,
+  "mean_diff": -15.58,
+  "ci95": [
+   -19.03,
+   -12.73
+  ],
+  "share_better": 1.0,
+  "group": "zero_shot",
+  "reference": "mappo"
+ },
+ {
+  "scenario": "grid2x2/diagonal_cross",
+  "metric": "mean_stopped_time_per_exited_s",
+  "n": 6,
+  "mean_diff": -3.42,
+  "ci95": [
+   -5.48,
+   -1.21
+  ],
+  "share_better": 0.833,
+  "group": "zero_shot",
+  "reference": "mappo"
+ },
+ {
+  "scenario": "grid2x2/hotspot_nw",
+  "metric": "mean_stopped_time_per_exited_s",
+  "n": 6,
+  "mean_diff": -10.62,
+  "ci95": [
+   -14.58,
+   -7.05
+  ],
+  "share_better": 1.0,
+  "group": "zero_shot",
+  "reference": "mappo"
+ },
+ {
+  "scenario": "grid2x2/hotspot_se",
+  "metric": "mean_stopped_time_per_exited_s",
+  "n": 6,
+  "mean_diff": -7.16,
+  "ci95": [
+   -10.1,
+   -4.24
+  ],
+  "share_better": 1.0,
+  "group": "zero_shot",
+  "reference": "mappo"
+ },
+ {
+  "scenario": "grid2x2/tidal_ew",
+  "metric": "mean_stopped_time_per_exited_s",
+  "n": 6,
+  "mean_diff": -8.63,
+  "ci95": [
+   -15.12,
+   -2.5
+  ],
+  "share_better": 0.833,
+  "group": "zero_shot",
+  "reference": "mappo"
+ },
+ {
+  "scenario": "heavy_balanced",
+  "metric": "mean_stopped_time_per_exited_s",
+  "n": 6,
+  "mean_diff": -16.46,
+  "ci95": [
+   -21.44,
+   -11.91
+  ],
+  "share_better": 1.0,
+  "group": "zero_shot",
+  "reference": "mappo"
+ },
+ {
+  "scenario": "left_turn_heavy",
+  "metric": "mean_stopped_time_per_exited_s",
+  "n": 6,
+  "mean_diff": -11.53,
+  "ci95": [
+   -16.23,
+   -6.84
+  ],
+  "share_better": 1.0,
+  "group": "zero_shot",
+  "reference": "mappo"
+ },
+ {
+  "scenario": "light_balanced",
+  "metric": "mean_stopped_time_per_exited_s",
+  "n": 6,
+  "mean_diff": -3.95,
+  "ci95": [
+   -6.23,
+   -2.04
+  ],
+  "share_better": 1.0,
+  "group": "zero_shot",
+  "reference": "mappo"
+ },
+ {
+  "scenario": "medium_balanced",
+  "metric": "mean_stopped_time_per_exited_s",
+  "n": 6,
+  "mean_diff": -4.83,
+  "ci95": [
+   -9.18,
+   -0.95
+  ],
+  "share_better": 0.833,
+  "group": "zero_shot",
+  "reference": "mappo"
+ },
+ {
+  "scenario": "ns_dominant",
+  "metric": "mean_stopped_time_per_exited_s",
+  "n": 6,
+  "mean_diff": -7.31,
+  "ci95": [
+   -12.54,
+   -1.73
+  ],
+  "share_better": 0.833,
+  "group": "zero_shot",
+  "reference": "mappo"
+ },
+ {
+  "scenario": "pulse_surge",
+  "metric": "mean_stopped_time_per_exited_s",
+  "n": 6,
+  "mean_diff": -4.11,
+  "ci95": [
+   -7.55,
+   -0.58
+  ],
+  "share_better": 0.5,
+  "group": "zero_shot",
+  "reference": "mappo"
+ },
+ {
+  "scenario": "rush_profile",
+  "metric": "mean_stopped_time_per_exited_s",
+  "n": 6,
+  "mean_diff": -13.25,
+  "ci95": [
+   -15.89,
+   -10.99
+  ],
+  "share_better": 1.0,
+  "group": "zero_shot",
+  "reference": "mappo"
+ },
+ {
+  "scenario": "grid2x2/diagonal_cross",
+  "metric": "throughput_vph",
+  "n": 6,
+  "mean_diff": 48.11,
+  "ci95": [
+   16.0,
+   94.46
+  ],
+  "share_better": 1.0,
+  "group": "zero_shot",
+  "reference": "mappo"
+ },
+ {
+  "scenario": "grid2x2/hotspot_nw",
+  "metric": "throughput_vph",
+  "n": 6,
+  "mean_diff": -95.89,
+  "ci95": [
+   -148.0,
+   -47.32
+  ],
+  "share_better": 0.0,
+  "group": "zero_shot",
+  "reference": "mappo"
+ },
+ {
+  "scenario": "grid2x2/hotspot_se",
+  "metric": "throughput_vph",
+  "n": 6,
+  "mean_diff": 53.67,
+  "ci95": [
+   27.44,
+   81.33
+  ],
+  "share_better": 1.0,
+  "group": "zero_shot",
+  "reference": "mappo"
+ },
+ {
+  "scenario": "grid2x2/tidal_ew",
+  "metric": "throughput_vph",
+  "n": 6,
+  "mean_diff": 44.0,
+  "ci95": [
+   -0.36,
+   86.67
+  ],
+  "share_better": 0.833,
+  "group": "zero_shot",
+  "reference": "mappo"
+ },
+ {
+  "scenario": "heavy_balanced",
+  "metric": "throughput_vph",
+  "n": 6,
+  "mean_diff": 129.0,
+  "ci95": [
+   61.11,
+   197.37
+  ],
+  "share_better": 1.0,
+  "group": "zero_shot",
+  "reference": "mappo"
+ },
+ {
+  "scenario": "left_turn_heavy",
+  "metric": "throughput_vph",
+  "n": 6,
+  "mean_diff": 4.78,
+  "ci95": [
+   -71.22,
+   80.67
+  ],
+  "share_better": 0.667,
+  "group": "zero_shot",
+  "reference": "mappo"
+ },
+ {
+  "scenario": "light_balanced",
+  "metric": "throughput_vph",
+  "n": 6,
+  "mean_diff": 2.56,
+  "ci95": [
+   -3.22,
+   9.44
+  ],
+  "share_better": 0.5,
+  "group": "zero_shot",
+  "reference": "mappo"
+ },
+ {
+  "scenario": "medium_balanced",
+  "metric": "throughput_vph",
+  "n": 6,
+  "mean_diff": 34.11,
+  "ci95": [
+   -5.44,
+   70.0
+  ],
+  "share_better": 0.667,
+  "group": "zero_shot",
+  "reference": "mappo"
+ },
+ {
+  "scenario": "ns_dominant",
+  "metric": "throughput_vph",
+  "n": 6,
+  "mean_diff": 68.11,
+  "ci95": [
+   28.66,
+   110.11
+  ],
+  "share_better": 0.833,
+  "group": "zero_shot",
+  "reference": "mappo"
+ },
+ {
+  "scenario": "pulse_surge",
+  "metric": "throughput_vph",
+  "n": 6,
+  "mean_diff": 39.0,
+  "ci95": [
+   7.67,
+   73.56
+  ],
+  "share_better": 0.833,
+  "group": "zero_shot",
+  "reference": "mappo"
+ },
+ {
+  "scenario": "rush_profile",
+  "metric": "throughput_vph",
+  "n": 6,
+  "mean_diff": 5.89,
+  "ci95": [
+   -18.22,
+   30.89
+  ],
+  "share_better": 0.333,
+  "group": "zero_shot",
+  "reference": "mappo"
+ },
+ {
+  "scenario": "grid2x2/diagonal_cross",
+  "metric": "vehicles_unserved",
+  "n": 6,
+  "mean_diff": -0.44,
+  "ci95": [
+   -27.56,
+   23.62
+  ],
+  "share_better": 0.5,
+  "group": "zero_shot",
+  "reference": "mappo"
+ },
+ {
+  "scenario": "grid2x2/hotspot_nw",
+  "metric": "vehicles_unserved",
+  "n": 6,
+  "mean_diff": 81.39,
+  "ci95": [
+   67.78,
+   96.94
+  ],
+  "share_better": 0.0,
+  "group": "zero_shot",
+  "reference": "mappo"
+ },
+ {
+  "scenario": "grid2x2/hotspot_se",
+  "metric": "vehicles_unserved",
+  "n": 6,
+  "mean_diff": -21.0,
+  "ci95": [
+   -48.74,
+   1.45
+  ],
+  "share_better": 0.667,
+  "group": "zero_shot",
+  "reference": "mappo"
+ },
+ {
+  "scenario": "grid2x2/tidal_ew",
+  "metric": "vehicles_unserved",
+  "n": 6,
+  "mean_diff": -35.5,
+  "ci95": [
+   -58.56,
+   -11.72
+  ],
+  "share_better": 0.833,
+  "group": "zero_shot",
+  "reference": "mappo"
+ },
+ {
+  "scenario": "heavy_balanced",
+  "metric": "vehicles_unserved",
+  "n": 6,
+  "mean_diff": -83.39,
+  "ci95": [
+   -138.39,
+   -20.39
+  ],
+  "share_better": 0.833,
+  "group": "zero_shot",
+  "reference": "mappo"
+ },
+ {
+  "scenario": "left_turn_heavy",
+  "metric": "vehicles_unserved",
+  "n": 6,
+  "mean_diff": 5.39,
+  "ci95": [
+   -31.17,
+   42.33
+  ],
+  "share_better": 0.5,
+  "group": "zero_shot",
+  "reference": "mappo"
+ },
+ {
+  "scenario": "light_balanced",
+  "metric": "vehicles_unserved",
+  "n": 6,
+  "mean_diff": 0.5,
+  "ci95": [
+   -2.22,
+   3.17
+  ],
+  "share_better": 0.5,
+  "group": "zero_shot",
+  "reference": "mappo"
+ },
+ {
+  "scenario": "medium_balanced",
+  "metric": "vehicles_unserved",
+  "n": 6,
+  "mean_diff": -21.89,
+  "ci95": [
+   -33.67,
+   -9.89
+  ],
+  "share_better": 0.833,
+  "group": "zero_shot",
+  "reference": "mappo"
+ },
+ {
+  "scenario": "ns_dominant",
+  "metric": "vehicles_unserved",
+  "n": 6,
+  "mean_diff": -11.83,
+  "ci95": [
+   -24.89,
+   3.72
+  ],
+  "share_better": 0.833,
+  "group": "zero_shot",
+  "reference": "mappo"
+ },
+ {
+  "scenario": "pulse_surge",
+  "metric": "vehicles_unserved",
+  "n": 6,
+  "mean_diff": -4.06,
+  "ci95": [
+   -6.0,
+   -2.11
+  ],
+  "share_better": 1.0,
+  "group": "zero_shot",
+  "reference": "mappo"
+ },
+ {
+  "scenario": "rush_profile",
+  "metric": "vehicles_unserved",
+  "n": 6,
+  "mean_diff": -14.78,
+  "ci95": [
+   -20.22,
+   -8.5
+  ],
+  "share_better": 1.0,
+  "group": "zero_shot",
+  "reference": "mappo"
+ },
+ {
+  "scenario": "grid2x2/diagonal_cross",
+  "metric": "mean_total_queue",
+  "n": 6,
+  "mean_diff": -4.76,
+  "ci95": [
+   -8.11,
+   -0.36
+  ],
+  "share_better": 0.833,
+  "group": "zero_shot",
+  "reference": "mappo"
+ },
+ {
+  "scenario": "grid2x2/hotspot_nw",
+  "metric": "mean_total_queue",
+  "n": 6,
+  "mean_diff": -1.04,
+  "ci95": [
+   -3.45,
+   1.52
+  ],
+  "share_better": 0.667,
+  "group": "zero_shot",
+  "reference": "mappo"
+ },
+ {
+  "scenario": "grid2x2/hotspot_se",
+  "metric": "mean_total_queue",
+  "n": 6,
+  "mean_diff": -7.62,
+  "ci95": [
+   -9.66,
+   -5.51
+  ],
+  "share_better": 1.0,
+  "group": "zero_shot",
+  "reference": "mappo"
+ },
+ {
+  "scenario": "grid2x2/tidal_ew",
+  "metric": "mean_total_queue",
+  "n": 6,
+  "mean_diff": -12.44,
+  "ci95": [
+   -20.32,
+   -4.67
+  ],
+  "share_better": 0.833,
+  "group": "zero_shot",
+  "reference": "mappo"
+ },
+ {
+  "scenario": "heavy_balanced",
+  "metric": "mean_total_queue",
+  "n": 6,
+  "mean_diff": -24.53,
+  "ci95": [
+   -30.35,
+   -18.74
+  ],
+  "share_better": 1.0,
+  "group": "zero_shot",
+  "reference": "mappo"
+ },
+ {
+  "scenario": "left_turn_heavy",
+  "metric": "mean_total_queue",
+  "n": 6,
+  "mean_diff": -9.08,
+  "ci95": [
+   -12.78,
+   -5.19
+  ],
+  "share_better": 1.0,
+  "group": "zero_shot",
+  "reference": "mappo"
+ },
+ {
+  "scenario": "light_balanced",
+  "metric": "mean_total_queue",
+  "n": 6,
+  "mean_diff": -1.32,
+  "ci95": [
+   -2.19,
+   -0.59
+  ],
+  "share_better": 1.0,
+  "group": "zero_shot",
+  "reference": "mappo"
+ },
+ {
+  "scenario": "medium_balanced",
+  "metric": "mean_total_queue",
+  "n": 6,
+  "mean_diff": -5.02,
+  "ci95": [
+   -8.37,
+   -1.94
+  ],
+  "share_better": 1.0,
+  "group": "zero_shot",
+  "reference": "mappo"
+ },
+ {
+  "scenario": "ns_dominant",
+  "metric": "mean_total_queue",
+  "n": 6,
+  "mean_diff": -5.8,
+  "ci95": [
+   -10.97,
+   0.44
+  ],
+  "share_better": 0.833,
+  "group": "zero_shot",
+  "reference": "mappo"
+ },
+ {
+  "scenario": "pulse_surge",
+  "metric": "mean_total_queue",
+  "n": 6,
+  "mean_diff": -1.53,
+  "ci95": [
+   -4.08,
+   1.16
+  ],
+  "share_better": 0.5,
+  "group": "zero_shot",
+  "reference": "mappo"
+ },
+ {
+  "scenario": "rush_profile",
+  "metric": "mean_total_queue",
+  "n": 6,
+  "mean_diff": -9.76,
+  "ci95": [
+   -11.83,
+   -7.72
+  ],
+  "share_better": 1.0,
+  "group": "zero_shot",
+  "reference": "mappo"
+ },
+ {
+  "scenario": "grid2x2/diagonal_cross",
+  "metric": "return",
+  "n": 6,
+  "mean_diff": 898.34,
+  "ci95": [
+   734.5,
+   1073.67
+  ],
+  "share_better": 1.0,
+  "group": "ippo",
+  "reference": "fixed_time"
+ },
+ {
+  "scenario": "grid2x2/hotspot_nw",
+  "metric": "return",
+  "n": 6,
+  "mean_diff": 1110.34,
+  "ci95": [
+   814.62,
+   1446.1
+  ],
+  "share_better": 1.0,
+  "group": "ippo",
+  "reference": "fixed_time"
+ },
+ {
+  "scenario": "grid2x2/hotspot_se",
+  "metric": "return",
+  "n": 6,
+  "mean_diff": 859.92,
+  "ci95": [
+   423.02,
+   1357.95
+  ],
+  "share_better": 1.0,
+  "group": "ippo",
+  "reference": "fixed_time"
+ },
+ {
+  "scenario": "grid2x2/tidal_ew",
+  "metric": "return",
+  "n": 6,
+  "mean_diff": 594.66,
+  "ci95": [
+   217.32,
+   971.99
+  ],
+  "share_better": 1.0,
+  "group": "ippo",
+  "reference": "fixed_time"
+ },
+ {
+  "scenario": "heavy_balanced",
+  "metric": "return",
+  "n": 6,
+  "mean_diff": -600.76,
+  "ci95": [
+   -1124.65,
+   -38.37
+  ],
+  "share_better": 0.333,
+  "group": "ippo",
+  "reference": "fixed_time"
+ },
+ {
+  "scenario": "left_turn_heavy",
+  "metric": "return",
+  "n": 6,
+  "mean_diff": 2106.09,
+  "ci95": [
+   1346.04,
+   2693.58
+  ],
+  "share_better": 1.0,
+  "group": "ippo",
+  "reference": "fixed_time"
+ },
+ {
+  "scenario": "light_balanced",
+  "metric": "return",
+  "n": 6,
+  "mean_diff": 202.64,
+  "ci95": [
+   170.37,
+   232.67
+  ],
+  "share_better": 1.0,
+  "group": "ippo",
+  "reference": "fixed_time"
+ },
+ {
+  "scenario": "medium_balanced",
+  "metric": "return",
+  "n": 6,
+  "mean_diff": 746.32,
+  "ci95": [
+   525.74,
+   929.71
+  ],
+  "share_better": 1.0,
+  "group": "ippo",
+  "reference": "fixed_time"
+ },
+ {
+  "scenario": "ns_dominant",
+  "metric": "return",
+  "n": 6,
+  "mean_diff": 2248.29,
+  "ci95": [
+   1938.84,
+   2582.28
+  ],
+  "share_better": 1.0,
+  "group": "ippo",
+  "reference": "fixed_time"
+ },
+ {
+  "scenario": "pulse_surge",
+  "metric": "return",
+  "n": 6,
+  "mean_diff": 548.0,
+  "ci95": [
+   465.06,
+   615.87
+  ],
+  "share_better": 1.0,
+  "group": "ippo",
+  "reference": "fixed_time"
+ },
+ {
+  "scenario": "rush_profile",
+  "metric": "return",
+  "n": 6,
+  "mean_diff": 516.48,
+  "ci95": [
+   319.14,
+   704.33
+  ],
+  "share_better": 1.0,
+  "group": "ippo",
+  "reference": "fixed_time"
+ },
+ {
+  "scenario": "grid2x2/diagonal_cross",
+  "metric": "mean_travel_time_s",
+  "n": 6,
+  "mean_diff": 20.84,
+  "ci95": [
+   15.42,
+   26.66
+  ],
+  "share_better": 0.0,
+  "group": "ippo",
+  "reference": "fixed_time"
+ },
+ {
+  "scenario": "grid2x2/hotspot_nw",
+  "metric": "mean_travel_time_s",
+  "n": 6,
+  "mean_diff": -1.26,
+  "ci95": [
+   -5.87,
+   4.05
+  ],
+  "share_better": 0.667,
+  "group": "ippo",
+  "reference": "fixed_time"
+ },
+ {
+  "scenario": "grid2x2/hotspot_se",
+  "metric": "mean_travel_time_s",
+  "n": 6,
+  "mean_diff": 4.88,
+  "ci95": [
+   -2.92,
+   13.79
+  ],
+  "share_better": 0.5,
+  "group": "ippo",
+  "reference": "fixed_time"
+ },
+ {
+  "scenario": "grid2x2/tidal_ew",
+  "metric": "mean_travel_time_s",
+  "n": 6,
+  "mean_diff": 14.7,
+  "ci95": [
+   2.73,
+   26.68
+  ],
+  "share_better": 0.167,
+  "group": "ippo",
+  "reference": "fixed_time"
+ },
+ {
+  "scenario": "heavy_balanced",
+  "metric": "mean_travel_time_s",
+  "n": 6,
+  "mean_diff": 26.22,
+  "ci95": [
+   17.64,
+   34.65
+  ],
+  "share_better": 0.0,
+  "group": "ippo",
+  "reference": "fixed_time"
+ },
+ {
+  "scenario": "left_turn_heavy",
+  "metric": "mean_travel_time_s",
+  "n": 6,
+  "mean_diff": -18.47,
+  "ci95": [
+   -27.65,
+   -11.88
+  ],
+  "share_better": 1.0,
+  "group": "ippo",
+  "reference": "fixed_time"
+ },
+ {
+  "scenario": "light_balanced",
+  "metric": "mean_travel_time_s",
+  "n": 6,
+  "mean_diff": -18.37,
+  "ci95": [
+   -20.42,
+   -16.4
+  ],
+  "share_better": 1.0,
+  "group": "ippo",
+  "reference": "fixed_time"
+ },
+ {
+  "scenario": "medium_balanced",
+  "metric": "mean_travel_time_s",
+  "n": 6,
+  "mean_diff": -29.02,
+  "ci95": [
+   -35.11,
+   -22.19
+  ],
+  "share_better": 1.0,
+  "group": "ippo",
+  "reference": "fixed_time"
+ },
+ {
+  "scenario": "ns_dominant",
+  "metric": "mean_travel_time_s",
+  "n": 6,
+  "mean_diff": -16.86,
+  "ci95": [
+   -20.72,
+   -13.03
+  ],
+  "share_better": 1.0,
+  "group": "ippo",
+  "reference": "fixed_time"
+ },
+ {
+  "scenario": "pulse_surge",
+  "metric": "mean_travel_time_s",
+  "n": 6,
+  "mean_diff": -24.54,
+  "ci95": [
+   -29.65,
+   -19.39
+  ],
+  "share_better": 1.0,
+  "group": "ippo",
+  "reference": "fixed_time"
+ },
+ {
+  "scenario": "rush_profile",
+  "metric": "mean_travel_time_s",
+  "n": 6,
+  "mean_diff": 1.0,
+  "ci95": [
+   -4.08,
+   7.6
+  ],
+  "share_better": 0.5,
+  "group": "ippo",
+  "reference": "fixed_time"
+ },
+ {
+  "scenario": "grid2x2/diagonal_cross",
+  "metric": "mean_stopped_time_per_exited_s",
+  "n": 6,
+  "mean_diff": 4.53,
+  "ci95": [
+   0.58,
+   8.49
+  ],
+  "share_better": 0.167,
+  "group": "ippo",
+  "reference": "fixed_time"
+ },
+ {
+  "scenario": "grid2x2/hotspot_nw",
+  "metric": "mean_stopped_time_per_exited_s",
+  "n": 6,
+  "mean_diff": -16.23,
+  "ci95": [
+   -19.89,
+   -12.36
+  ],
+  "share_better": 1.0,
+  "group": "ippo",
+  "reference": "fixed_time"
+ },
+ {
+  "scenario": "grid2x2/hotspot_se",
+  "metric": "mean_stopped_time_per_exited_s",
+  "n": 6,
+  "mean_diff": -4.98,
+  "ci95": [
+   -10.85,
+   2.68
+  ],
+  "share_better": 0.667,
+  "group": "ippo",
+  "reference": "fixed_time"
+ },
+ {
+  "scenario": "grid2x2/tidal_ew",
+  "metric": "mean_stopped_time_per_exited_s",
+  "n": 6,
+  "mean_diff": 2.74,
+  "ci95": [
+   -6.74,
+   12.21
+  ],
+  "share_better": 0.333,
+  "group": "ippo",
+  "reference": "fixed_time"
+ },
+ {
+  "scenario": "heavy_balanced",
+  "metric": "mean_stopped_time_per_exited_s",
+  "n": 6,
+  "mean_diff": 7.22,
+  "ci95": [
+   1.07,
+   13.37
+  ],
+  "share_better": 0.333,
+  "group": "ippo",
+  "reference": "fixed_time"
+ },
+ {
+  "scenario": "left_turn_heavy",
+  "metric": "mean_stopped_time_per_exited_s",
+  "n": 6,
+  "mean_diff": -27.23,
+  "ci95": [
+   -34.17,
+   -21.85
+  ],
+  "share_better": 1.0,
+  "group": "ippo",
+  "reference": "fixed_time"
+ },
+ {
+  "scenario": "light_balanced",
+  "metric": "mean_stopped_time_per_exited_s",
+  "n": 6,
+  "mean_diff": -17.86,
+  "ci95": [
+   -19.82,
+   -16.11
+  ],
+  "share_better": 1.0,
+  "group": "ippo",
+  "reference": "fixed_time"
+ },
+ {
+  "scenario": "medium_balanced",
+  "metric": "mean_stopped_time_per_exited_s",
+  "n": 6,
+  "mean_diff": -27.41,
+  "ci95": [
+   -32.62,
+   -21.21
+  ],
+  "share_better": 1.0,
+  "group": "ippo",
+  "reference": "fixed_time"
+ },
+ {
+  "scenario": "ns_dominant",
+  "metric": "mean_stopped_time_per_exited_s",
+  "n": 6,
+  "mean_diff": -21.28,
+  "ci95": [
+   -24.63,
+   -17.47
+  ],
+  "share_better": 1.0,
+  "group": "ippo",
+  "reference": "fixed_time"
+ },
+ {
+  "scenario": "pulse_surge",
+  "metric": "mean_stopped_time_per_exited_s",
+  "n": 6,
+  "mean_diff": -26.03,
+  "ci95": [
+   -29.64,
+   -22.42
+  ],
+  "share_better": 1.0,
+  "group": "ippo",
+  "reference": "fixed_time"
+ },
+ {
+  "scenario": "rush_profile",
+  "metric": "mean_stopped_time_per_exited_s",
+  "n": 6,
+  "mean_diff": -7.93,
+  "ci95": [
+   -11.67,
+   -2.92
+  ],
+  "share_better": 0.833,
+  "group": "ippo",
+  "reference": "fixed_time"
+ },
+ {
+  "scenario": "grid2x2/diagonal_cross",
+  "metric": "throughput_vph",
+  "n": 6,
+  "mean_diff": 93.11,
+  "ci95": [
+   55.67,
+   125.11
+  ],
+  "share_better": 1.0,
+  "group": "ippo",
+  "reference": "fixed_time"
+ },
+ {
+  "scenario": "grid2x2/hotspot_nw",
+  "metric": "throughput_vph",
+  "n": 6,
+  "mean_diff": 12.22,
+  "ci95": [
+   -40.45,
+   76.56
+  ],
+  "share_better": 0.333,
+  "group": "ippo",
+  "reference": "fixed_time"
+ },
+ {
+  "scenario": "grid2x2/hotspot_se",
+  "metric": "throughput_vph",
+  "n": 6,
+  "mean_diff": 20.67,
+  "ci95": [
+   -41.44,
+   78.67
+  ],
+  "share_better": 0.667,
+  "group": "ippo",
+  "reference": "fixed_time"
+ },
+ {
+  "scenario": "grid2x2/tidal_ew",
+  "metric": "throughput_vph",
+  "n": 6,
+  "mean_diff": 37.67,
+  "ci95": [
+   19.67,
+   55.56
+  ],
+  "share_better": 0.833,
+  "group": "ippo",
+  "reference": "fixed_time"
+ },
+ {
+  "scenario": "heavy_balanced",
+  "metric": "throughput_vph",
+  "n": 6,
+  "mean_diff": -241.44,
+  "ci95": [
+   -312.78,
+   -170.04
+  ],
+  "share_better": 0.0,
+  "group": "ippo",
+  "reference": "fixed_time"
+ },
+ {
+  "scenario": "left_turn_heavy",
+  "metric": "throughput_vph",
+  "n": 6,
+  "mean_diff": 37.56,
+  "ci95": [
+   9.56,
+   68.9
+  ],
+  "share_better": 0.833,
+  "group": "ippo",
+  "reference": "fixed_time"
+ },
+ {
+  "scenario": "light_balanced",
+  "metric": "throughput_vph",
+  "n": 6,
+  "mean_diff": 8.33,
+  "ci95": [
+   -3.56,
+   20.33
+  ],
+  "share_better": 0.833,
+  "group": "ippo",
+  "reference": "fixed_time"
+ },
+ {
+  "scenario": "medium_balanced",
+  "metric": "throughput_vph",
+  "n": 6,
+  "mean_diff": 66.56,
+  "ci95": [
+   25.08,
+   111.92
+  ],
+  "share_better": 0.833,
+  "group": "ippo",
+  "reference": "fixed_time"
+ },
+ {
+  "scenario": "ns_dominant",
+  "metric": "throughput_vph",
+  "n": 6,
+  "mean_diff": 226.89,
+  "ci95": [
+   187.33,
+   270.89
+  ],
+  "share_better": 1.0,
+  "group": "ippo",
+  "reference": "fixed_time"
+ },
+ {
+  "scenario": "pulse_surge",
+  "metric": "throughput_vph",
+  "n": 6,
+  "mean_diff": 41.89,
+  "ci95": [
+   4.64,
+   71.0
+  ],
+  "share_better": 0.833,
+  "group": "ippo",
+  "reference": "fixed_time"
+ },
+ {
+  "scenario": "rush_profile",
+  "metric": "throughput_vph",
+  "n": 6,
+  "mean_diff": 54.0,
+  "ci95": [
+   32.77,
+   75.22
+  ],
+  "share_better": 1.0,
+  "group": "ippo",
+  "reference": "fixed_time"
+ },
+ {
+  "scenario": "grid2x2/diagonal_cross",
+  "metric": "vehicles_unserved",
+  "n": 6,
+  "mean_diff": -35.72,
+  "ci95": [
+   -53.5,
+   -18.44
+  ],
+  "share_better": 1.0,
+  "group": "ippo",
+  "reference": "fixed_time"
+ },
+ {
+  "scenario": "grid2x2/hotspot_nw",
+  "metric": "vehicles_unserved",
+  "n": 6,
+  "mean_diff": -20.61,
+  "ci95": [
+   -48.61,
+   8.33
+  ],
+  "share_better": 0.667,
+  "group": "ippo",
+  "reference": "fixed_time"
+ },
+ {
+  "scenario": "grid2x2/hotspot_se",
+  "metric": "vehicles_unserved",
+  "n": 6,
+  "mean_diff": -16.83,
+  "ci95": [
+   -36.39,
+   2.56
+  ],
+  "share_better": 0.833,
+  "group": "ippo",
+  "reference": "fixed_time"
+ },
+ {
+  "scenario": "grid2x2/tidal_ew",
+  "metric": "vehicles_unserved",
+  "n": 6,
+  "mean_diff": 3.83,
+  "ci95": [
+   -20.31,
+   27.78
+  ],
+  "share_better": 0.5,
+  "group": "ippo",
+  "reference": "fixed_time"
+ },
+ {
+  "scenario": "heavy_balanced",
+  "metric": "vehicles_unserved",
+  "n": 6,
+  "mean_diff": 131.72,
+  "ci95": [
+   87.89,
+   173.22
+  ],
+  "share_better": 0.0,
+  "group": "ippo",
+  "reference": "fixed_time"
+ },
+ {
+  "scenario": "left_turn_heavy",
+  "metric": "vehicles_unserved",
+  "n": 6,
+  "mean_diff": -76.06,
+  "ci95": [
+   -114.67,
+   -25.54
+  ],
+  "share_better": 0.833,
+  "group": "ippo",
+  "reference": "fixed_time"
+ },
+ {
+  "scenario": "light_balanced",
+  "metric": "vehicles_unserved",
+  "n": 6,
+  "mean_diff": -2.67,
+  "ci95": [
+   -7.5,
+   1.72
+  ],
+  "share_better": 0.667,
+  "group": "ippo",
+  "reference": "fixed_time"
+ },
+ {
+  "scenario": "medium_balanced",
+  "metric": "vehicles_unserved",
+  "n": 6,
+  "mean_diff": -21.22,
+  "ci95": [
+   -36.84,
+   -4.89
+  ],
+  "share_better": 0.833,
+  "group": "ippo",
+  "reference": "fixed_time"
+ },
+ {
+  "scenario": "ns_dominant",
+  "metric": "vehicles_unserved",
+  "n": 6,
+  "mean_diff": -102.44,
+  "ci95": [
+   -120.28,
+   -85.11
+  ],
+  "share_better": 1.0,
+  "group": "ippo",
+  "reference": "fixed_time"
+ },
+ {
+  "scenario": "pulse_surge",
+  "metric": "vehicles_unserved",
+  "n": 6,
+  "mean_diff": -22.94,
+  "ci95": [
+   -26.94,
+   -20.11
+  ],
+  "share_better": 1.0,
+  "group": "ippo",
+  "reference": "fixed_time"
+ },
+ {
+  "scenario": "rush_profile",
+  "metric": "vehicles_unserved",
+  "n": 6,
+  "mean_diff": -36.33,
+  "ci95": [
+   -51.17,
+   -21.16
+  ],
+  "share_better": 1.0,
+  "group": "ippo",
+  "reference": "fixed_time"
+ },
+ {
+  "scenario": "grid2x2/diagonal_cross",
+  "metric": "mean_total_queue",
+  "n": 6,
+  "mean_diff": 17.4,
+  "ci95": [
+   14.03,
+   20.33
+  ],
+  "share_better": 0.0,
+  "group": "ippo",
+  "reference": "fixed_time"
+ },
+ {
+  "scenario": "grid2x2/hotspot_nw",
+  "metric": "mean_total_queue",
+  "n": 6,
+  "mean_diff": 9.55,
+  "ci95": [
+   5.31,
+   14.73
+  ],
+  "share_better": 0.0,
+  "group": "ippo",
+  "reference": "fixed_time"
+ },
+ {
+  "scenario": "grid2x2/hotspot_se",
+  "metric": "mean_total_queue",
+  "n": 6,
+  "mean_diff": 8.52,
+  "ci95": [
+   3.25,
+   17.08
+  ],
+  "share_better": 0.0,
+  "group": "ippo",
+  "reference": "fixed_time"
+ },
+ {
+  "scenario": "grid2x2/tidal_ew",
+  "metric": "mean_total_queue",
+  "n": 6,
+  "mean_diff": 23.55,
+  "ci95": [
+   17.51,
+   29.44
+  ],
+  "share_better": 0.0,
+  "group": "ippo",
+  "reference": "fixed_time"
+ },
+ {
+  "scenario": "heavy_balanced",
+  "metric": "mean_total_queue",
+  "n": 6,
+  "mean_diff": 53.17,
+  "ci95": [
+   45.56,
+   62.97
+  ],
+  "share_better": 0.0,
+  "group": "ippo",
+  "reference": "fixed_time"
+ },
+ {
+  "scenario": "left_turn_heavy",
+  "metric": "mean_total_queue",
+  "n": 6,
+  "mean_diff": 20.52,
+  "ci95": [
+   14.69,
+   25.5
+  ],
+  "share_better": 0.0,
+  "group": "ippo",
+  "reference": "fixed_time"
+ },
+ {
+  "scenario": "light_balanced",
+  "metric": "mean_total_queue",
+  "n": 6,
+  "mean_diff": -5.63,
+  "ci95": [
+   -6.45,
+   -4.73
+  ],
+  "share_better": 1.0,
+  "group": "ippo",
+  "reference": "fixed_time"
+ },
+ {
+  "scenario": "medium_balanced",
+  "metric": "mean_total_queue",
+  "n": 6,
+  "mean_diff": -15.48,
+  "ci95": [
+   -18.89,
+   -10.93
+  ],
+  "share_better": 1.0,
+  "group": "ippo",
+  "reference": "fixed_time"
+ },
+ {
+  "scenario": "ns_dominant",
+  "metric": "mean_total_queue",
+  "n": 6,
+  "mean_diff": 2.16,
+  "ci95": [
+   -0.2,
+   5.05
+  ],
+  "share_better": 0.333,
+  "group": "ippo",
+  "reference": "fixed_time"
+ },
+ {
+  "scenario": "pulse_surge",
+  "metric": "mean_total_queue",
+  "n": 6,
+  "mean_diff": -12.65,
+  "ci95": [
+   -14.61,
+   -10.95
+  ],
+  "share_better": 1.0,
+  "group": "ippo",
+  "reference": "fixed_time"
+ },
+ {
+  "scenario": "rush_profile",
+  "metric": "mean_total_queue",
+  "n": 6,
+  "mean_diff": -1.43,
+  "ci95": [
+   -5.79,
+   3.12
+  ],
+  "share_better": 0.667,
+  "group": "ippo",
+  "reference": "fixed_time"
+ },
+ {
+  "scenario": "grid2x2/diagonal_cross",
+  "metric": "return",
+  "n": 6,
+  "mean_diff": -185.53,
+  "ci95": [
+   -340.79,
+   11.17
+  ],
+  "share_better": 0.167,
+  "group": "ippo",
+  "reference": "actuated"
+ },
+ {
+  "scenario": "grid2x2/hotspot_nw",
+  "metric": "return",
+  "n": 6,
+  "mean_diff": -18.72,
+  "ci95": [
+   -588.7,
+   475.66
+  ],
+  "share_better": 0.667,
+  "group": "ippo",
+  "reference": "actuated"
+ },
+ {
+  "scenario": "grid2x2/hotspot_se",
+  "metric": "return",
+  "n": 6,
+  "mean_diff": 134.85,
+  "ci95": [
+   -246.48,
+   495.97
+  ],
+  "share_better": 0.667,
+  "group": "ippo",
+  "reference": "actuated"
+ },
+ {
+  "scenario": "grid2x2/tidal_ew",
+  "metric": "return",
+  "n": 6,
+  "mean_diff": -981.59,
+  "ci95": [
+   -1164.96,
+   -813.42
+  ],
+  "share_better": 0.0,
+  "group": "ippo",
+  "reference": "actuated"
+ },
+ {
+  "scenario": "heavy_balanced",
+  "metric": "return",
+  "n": 6,
+  "mean_diff": -1941.23,
+  "ci95": [
+   -2778.6,
+   -1288.14
+  ],
+  "share_better": 0.0,
+  "group": "ippo",
+  "reference": "actuated"
+ },
+ {
+  "scenario": "left_turn_heavy",
+  "metric": "return",
+  "n": 6,
+  "mean_diff": -1301.74,
+  "ci95": [
+   -1552.23,
+   -1059.09
+  ],
+  "share_better": 0.0,
+  "group": "ippo",
+  "reference": "actuated"
+ },
+ {
+  "scenario": "light_balanced",
+  "metric": "return",
+  "n": 6,
+  "mean_diff": -138.4,
+  "ci95": [
+   -170.05,
+   -101.31
+  ],
+  "share_better": 0.0,
+  "group": "ippo",
+  "reference": "actuated"
+ },
+ {
+  "scenario": "medium_balanced",
+  "metric": "return",
+  "n": 6,
+  "mean_diff": 345.58,
+  "ci95": [
+   121.93,
+   540.77
+  ],
+  "share_better": 0.833,
+  "group": "ippo",
+  "reference": "actuated"
+ },
+ {
+  "scenario": "ns_dominant",
+  "metric": "return",
+  "n": 6,
+  "mean_diff": 101.1,
+  "ci95": [
+   -182.14,
+   389.04
+  ],
+  "share_better": 0.5,
+  "group": "ippo",
+  "reference": "actuated"
+ },
+ {
+  "scenario": "pulse_surge",
+  "metric": "return",
+  "n": 6,
+  "mean_diff": 19.26,
+  "ci95": [
+   -89.82,
+   135.0
+  ],
+  "share_better": 0.5,
+  "group": "ippo",
+  "reference": "actuated"
+ },
+ {
+  "scenario": "rush_profile",
+  "metric": "return",
+  "n": 6,
+  "mean_diff": -140.36,
+  "ci95": [
+   -406.94,
+   148.57
+  ],
+  "share_better": 0.333,
+  "group": "ippo",
+  "reference": "actuated"
+ },
+ {
+  "scenario": "grid2x2/diagonal_cross",
+  "metric": "mean_travel_time_s",
+  "n": 6,
+  "mean_diff": 15.24,
+  "ci95": [
+   11.78,
+   19.28
+  ],
+  "share_better": 0.0,
+  "group": "ippo",
+  "reference": "actuated"
+ },
+ {
+  "scenario": "grid2x2/hotspot_nw",
+  "metric": "mean_travel_time_s",
+  "n": 6,
+  "mean_diff": 11.52,
+  "ci95": [
+   4.16,
+   19.89
+  ],
+  "share_better": 0.0,
+  "group": "ippo",
+  "reference": "actuated"
+ },
+ {
+  "scenario": "grid2x2/hotspot_se",
+  "metric": "mean_travel_time_s",
+  "n": 6,
+  "mean_diff": 5.89,
+  "ci95": [
+   -0.62,
+   13.94
+  ],
+  "share_better": 0.167,
+  "group": "ippo",
+  "reference": "actuated"
+ },
+ {
+  "scenario": "grid2x2/tidal_ew",
+  "metric": "mean_travel_time_s",
+  "n": 6,
+  "mean_diff": 30.66,
+  "ci95": [
+   24.97,
+   36.29
+  ],
+  "share_better": 0.0,
+  "group": "ippo",
+  "reference": "actuated"
+ },
+ {
+  "scenario": "heavy_balanced",
+  "metric": "mean_travel_time_s",
+  "n": 6,
+  "mean_diff": 6.09,
+  "ci95": [
+   -6.6,
+   18.21
+  ],
+  "share_better": 0.5,
+  "group": "ippo",
+  "reference": "actuated"
+ },
+ {
+  "scenario": "left_turn_heavy",
+  "metric": "mean_travel_time_s",
+  "n": 6,
+  "mean_diff": 1.5,
+  "ci95": [
+   -5.35,
+   7.03
+  ],
+  "share_better": 0.167,
+  "group": "ippo",
+  "reference": "actuated"
+ },
+ {
+  "scenario": "light_balanced",
+  "metric": "mean_travel_time_s",
+  "n": 6,
+  "mean_diff": 13.01,
+  "ci95": [
+   9.95,
+   15.69
+  ],
+  "share_better": 0.0,
+  "group": "ippo",
+  "reference": "actuated"
+ },
+ {
+  "scenario": "medium_balanced",
+  "metric": "mean_travel_time_s",
+  "n": 6,
+  "mean_diff": -18.73,
+  "ci95": [
+   -25.85,
+   -10.15
+  ],
+  "share_better": 1.0,
+  "group": "ippo",
+  "reference": "actuated"
+ },
+ {
+  "scenario": "ns_dominant",
+  "metric": "mean_travel_time_s",
+  "n": 6,
+  "mean_diff": -2.64,
+  "ci95": [
+   -7.06,
+   1.77
+  ],
+  "share_better": 0.667,
+  "group": "ippo",
+  "reference": "actuated"
+ },
+ {
+  "scenario": "pulse_surge",
+  "metric": "mean_travel_time_s",
+  "n": 6,
+  "mean_diff": 2.87,
+  "ci95": [
+   -4.86,
+   9.98
+  ],
+  "share_better": 0.333,
+  "group": "ippo",
+  "reference": "actuated"
+ },
+ {
+  "scenario": "rush_profile",
+  "metric": "mean_travel_time_s",
+  "n": 6,
+  "mean_diff": 9.68,
+  "ci95": [
+   -1.92,
+   20.02
+  ],
+  "share_better": 0.167,
+  "group": "ippo",
+  "reference": "actuated"
+ },
+ {
+  "scenario": "grid2x2/diagonal_cross",
+  "metric": "mean_stopped_time_per_exited_s",
+  "n": 6,
+  "mean_diff": -0.6,
+  "ci95": [
+   -2.93,
+   2.34
+  ],
+  "share_better": 0.5,
+  "group": "ippo",
+  "reference": "actuated"
+ },
+ {
+  "scenario": "grid2x2/hotspot_nw",
+  "metric": "mean_stopped_time_per_exited_s",
+  "n": 6,
+  "mean_diff": -8.92,
+  "ci95": [
+   -14.28,
+   -3.3
+  ],
+  "share_better": 0.833,
+  "group": "ippo",
+  "reference": "actuated"
+ },
+ {
+  "scenario": "grid2x2/hotspot_se",
+  "metric": "mean_stopped_time_per_exited_s",
+  "n": 6,
+  "mean_diff": -8.7,
+  "ci95": [
+   -13.49,
+   -2.76
+  ],
+  "share_better": 0.833,
+  "group": "ippo",
+  "reference": "actuated"
+ },
+ {
+  "scenario": "grid2x2/tidal_ew",
+  "metric": "mean_stopped_time_per_exited_s",
+  "n": 6,
+  "mean_diff": 12.01,
+  "ci95": [
+   7.57,
+   17.08
+  ],
+  "share_better": 0.0,
+  "group": "ippo",
+  "reference": "actuated"
+ },
+ {
+  "scenario": "heavy_balanced",
+  "metric": "mean_stopped_time_per_exited_s",
+  "n": 6,
+  "mean_diff": -14.0,
+  "ci95": [
+   -23.46,
+   -5.38
+  ],
+  "share_better": 1.0,
+  "group": "ippo",
+  "reference": "actuated"
+ },
+ {
+  "scenario": "left_turn_heavy",
+  "metric": "mean_stopped_time_per_exited_s",
+  "n": 6,
+  "mean_diff": -14.11,
+  "ci95": [
+   -18.82,
+   -10.64
+  ],
+  "share_better": 1.0,
+  "group": "ippo",
+  "reference": "actuated"
+ },
+ {
+  "scenario": "light_balanced",
+  "metric": "mean_stopped_time_per_exited_s",
+  "n": 6,
+  "mean_diff": 9.74,
+  "ci95": [
+   7.08,
+   12.22
+  ],
+  "share_better": 0.0,
+  "group": "ippo",
+  "reference": "actuated"
+ },
+ {
+  "scenario": "medium_balanced",
+  "metric": "mean_stopped_time_per_exited_s",
+  "n": 6,
+  "mean_diff": -21.21,
+  "ci95": [
+   -27.02,
+   -14.11
+  ],
+  "share_better": 1.0,
+  "group": "ippo",
+  "reference": "actuated"
+ },
+ {
+  "scenario": "ns_dominant",
+  "metric": "mean_stopped_time_per_exited_s",
+  "n": 6,
+  "mean_diff": -11.59,
+  "ci95": [
+   -15.63,
+   -7.49
+  ],
+  "share_better": 1.0,
+  "group": "ippo",
+  "reference": "actuated"
+ },
+ {
+  "scenario": "pulse_surge",
+  "metric": "mean_stopped_time_per_exited_s",
+  "n": 6,
+  "mean_diff": -5.07,
+  "ci95": [
+   -10.4,
+   -0.14
+  ],
+  "share_better": 0.667,
+  "group": "ippo",
+  "reference": "actuated"
+ },
+ {
+  "scenario": "rush_profile",
+  "metric": "mean_stopped_time_per_exited_s",
+  "n": 6,
+  "mean_diff": -3.92,
+  "ci95": [
+   -12.71,
+   4.25
+  ],
+  "share_better": 0.5,
+  "group": "ippo",
+  "reference": "actuated"
+ },
+ {
+  "scenario": "grid2x2/diagonal_cross",
+  "metric": "throughput_vph",
+  "n": 6,
+  "mean_diff": -100.56,
+  "ci95": [
+   -140.67,
+   -58.97
+  ],
+  "share_better": 0.0,
+  "group": "ippo",
+  "reference": "actuated"
+ },
+ {
+  "scenario": "grid2x2/hotspot_nw",
+  "metric": "throughput_vph",
+  "n": 6,
+  "mean_diff": -125.44,
+  "ci95": [
+   -183.78,
+   -66.63
+  ],
+  "share_better": 0.0,
+  "group": "ippo",
+  "reference": "actuated"
+ },
+ {
+  "scenario": "grid2x2/hotspot_se",
+  "metric": "throughput_vph",
+  "n": 6,
+  "mean_diff": -120.67,
+  "ci95": [
+   -161.67,
+   -75.44
+  ],
+  "share_better": 0.0,
+  "group": "ippo",
+  "reference": "actuated"
+ },
+ {
+  "scenario": "grid2x2/tidal_ew",
+  "metric": "throughput_vph",
+  "n": 6,
+  "mean_diff": -195.67,
+  "ci95": [
+   -251.69,
+   -142.33
+  ],
+  "share_better": 0.0,
+  "group": "ippo",
+  "reference": "actuated"
+ },
+ {
+  "scenario": "heavy_balanced",
+  "metric": "throughput_vph",
+  "n": 6,
+  "mean_diff": -438.11,
+  "ci95": [
+   -526.59,
+   -363.99
+  ],
+  "share_better": 0.0,
+  "group": "ippo",
+  "reference": "actuated"
+ },
+ {
+  "scenario": "left_turn_heavy",
+  "metric": "throughput_vph",
+  "n": 6,
+  "mean_diff": -270.44,
+  "ci95": [
+   -291.57,
+   -243.67
+  ],
+  "share_better": 0.0,
+  "group": "ippo",
+  "reference": "actuated"
+ },
+ {
+  "scenario": "light_balanced",
+  "metric": "throughput_vph",
+  "n": 6,
+  "mean_diff": -2.0,
+  "ci95": [
+   -14.89,
+   12.11
+  ],
+  "share_better": 0.333,
+  "group": "ippo",
+  "reference": "actuated"
+ },
+ {
+  "scenario": "medium_balanced",
+  "metric": "throughput_vph",
+  "n": 6,
+  "mean_diff": 13.56,
+  "ci95": [
+   -14.0,
+   43.12
+  ],
+  "share_better": 0.667,
+  "group": "ippo",
+  "reference": "actuated"
+ },
+ {
+  "scenario": "ns_dominant",
+  "metric": "throughput_vph",
+  "n": 6,
+  "mean_diff": -25.11,
+  "ci95": [
+   -71.89,
+   15.33
+  ],
+  "share_better": 0.5,
+  "group": "ippo",
+  "reference": "actuated"
+ },
+ {
+  "scenario": "pulse_surge",
+  "metric": "throughput_vph",
+  "n": 6,
+  "mean_diff": -7.78,
+  "ci95": [
+   -36.33,
+   21.0
+  ],
+  "share_better": 0.5,
+  "group": "ippo",
+  "reference": "actuated"
+ },
+ {
+  "scenario": "rush_profile",
+  "metric": "throughput_vph",
+  "n": 6,
+  "mean_diff": -58.0,
+  "ci95": [
+   -91.11,
+   -25.44
+  ],
+  "share_better": 0.0,
+  "group": "ippo",
+  "reference": "actuated"
+ },
+ {
+  "scenario": "grid2x2/diagonal_cross",
+  "metric": "vehicles_unserved",
+  "n": 6,
+  "mean_diff": 43.28,
+  "ci95": [
+   22.78,
+   62.0
+  ],
+  "share_better": 0.0,
+  "group": "ippo",
+  "reference": "actuated"
+ },
+ {
+  "scenario": "grid2x2/hotspot_nw",
+  "metric": "vehicles_unserved",
+  "n": 6,
+  "mean_diff": 40.06,
+  "ci95": [
+   2.72,
+   67.12
+  ],
+  "share_better": 0.167,
+  "group": "ippo",
+  "reference": "actuated"
+ },
+ {
+  "scenario": "grid2x2/hotspot_se",
+  "metric": "vehicles_unserved",
+  "n": 6,
+  "mean_diff": 39.5,
+  "ci95": [
+   16.89,
+   62.5
+  ],
+  "share_better": 0.0,
+  "group": "ippo",
+  "reference": "actuated"
+ },
+ {
+  "scenario": "grid2x2/tidal_ew",
+  "metric": "vehicles_unserved",
+  "n": 6,
+  "mean_diff": 111.0,
+  "ci95": [
+   93.44,
+   127.56
+  ],
+  "share_better": 0.0,
+  "group": "ippo",
+  "reference": "actuated"
+ },
+ {
+  "scenario": "heavy_balanced",
+  "metric": "vehicles_unserved",
+  "n": 6,
+  "mean_diff": 226.72,
+  "ci95": [
+   182.3,
+   285.44
+  ],
+  "share_better": 0.0,
+  "group": "ippo",
+  "reference": "actuated"
+ },
+ {
+  "scenario": "left_turn_heavy",
+  "metric": "vehicles_unserved",
+  "n": 6,
+  "mean_diff": 122.28,
+  "ci95": [
+   101.67,
+   144.61
+  ],
+  "share_better": 0.0,
+  "group": "ippo",
+  "reference": "actuated"
+ },
+ {
+  "scenario": "light_balanced",
+  "metric": "vehicles_unserved",
+  "n": 6,
+  "mean_diff": 4.67,
+  "ci95": [
+   -0.06,
+   8.39
+  ],
+  "share_better": 0.167,
+  "group": "ippo",
+  "reference": "actuated"
+ },
+ {
+  "scenario": "medium_balanced",
+  "metric": "vehicles_unserved",
+  "n": 6,
+  "mean_diff": -4.22,
+  "ci95": [
+   -15.95,
+   9.51
+  ],
+  "share_better": 0.667,
+  "group": "ippo",
+  "reference": "actuated"
+ },
+ {
+  "scenario": "ns_dominant",
+  "metric": "vehicles_unserved",
+  "n": 6,
+  "mean_diff": 23.89,
+  "ci95": [
+   11.72,
+   32.83
+  ],
+  "share_better": 0.167,
+  "group": "ippo",
+  "reference": "actuated"
+ },
+ {
+  "scenario": "pulse_surge",
+  "metric": "vehicles_unserved",
+  "n": 6,
+  "mean_diff": 3.22,
+  "ci95": [
+   -2.17,
+   8.06
+  ],
+  "share_better": 0.333,
+  "group": "ippo",
+  "reference": "actuated"
+ },
+ {
+  "scenario": "rush_profile",
+  "metric": "vehicles_unserved",
+  "n": 6,
+  "mean_diff": 25.83,
+  "ci95": [
+   9.56,
+   43.5
+  ],
+  "share_better": 0.167,
+  "group": "ippo",
+  "reference": "actuated"
+ },
+ {
+  "scenario": "grid2x2/diagonal_cross",
+  "metric": "mean_total_queue",
+  "n": 6,
+  "mean_diff": 12.66,
+  "ci95": [
+   10.47,
+   14.69
+  ],
+  "share_better": 0.0,
+  "group": "ippo",
+  "reference": "actuated"
+ },
+ {
+  "scenario": "grid2x2/hotspot_nw",
+  "metric": "mean_total_queue",
+  "n": 6,
+  "mean_diff": 13.92,
+  "ci95": [
+   7.07,
+   22.06
+  ],
+  "share_better": 0.0,
+  "group": "ippo",
+  "reference": "actuated"
+ },
+ {
+  "scenario": "grid2x2/hotspot_se",
+  "metric": "mean_total_queue",
+  "n": 6,
+  "mean_diff": 6.55,
+  "ci95": [
+   -1.16,
+   14.36
+  ],
+  "share_better": 0.167,
+  "group": "ippo",
+  "reference": "actuated"
+ },
+ {
+  "scenario": "grid2x2/tidal_ew",
+  "metric": "mean_total_queue",
+  "n": 6,
+  "mean_diff": 28.96,
+  "ci95": [
+   27.09,
+   30.88
+  ],
+  "share_better": 0.0,
+  "group": "ippo",
+  "reference": "actuated"
+ },
+ {
+  "scenario": "heavy_balanced",
+  "metric": "mean_total_queue",
+  "n": 6,
+  "mean_diff": 28.74,
+  "ci95": [
+   20.34,
+   39.77
+  ],
+  "share_better": 0.0,
+  "group": "ippo",
+  "reference": "actuated"
+ },
+ {
+  "scenario": "left_turn_heavy",
+  "metric": "mean_total_queue",
+  "n": 6,
+  "mean_diff": 17.65,
+  "ci95": [
+   14.18,
+   20.66
+  ],
+  "share_better": 0.0,
+  "group": "ippo",
+  "reference": "actuated"
+ },
+ {
+  "scenario": "light_balanced",
+  "metric": "mean_total_queue",
+  "n": 6,
+  "mean_diff": 3.94,
+  "ci95": [
+   2.91,
+   4.82
+  ],
+  "share_better": 0.0,
+  "group": "ippo",
+  "reference": "actuated"
+ },
+ {
+  "scenario": "medium_balanced",
+  "metric": "mean_total_queue",
+  "n": 6,
+  "mean_diff": -9.66,
+  "ci95": [
+   -15.04,
+   -3.79
+  ],
+  "share_better": 0.833,
+  "group": "ippo",
+  "reference": "actuated"
+ },
+ {
+  "scenario": "ns_dominant",
+  "metric": "mean_total_queue",
+  "n": 6,
+  "mean_diff": 4.58,
+  "ci95": [
+   1.31,
+   8.33
+  ],
+  "share_better": 0.167,
+  "group": "ippo",
+  "reference": "actuated"
+ },
+ {
+  "scenario": "pulse_surge",
+  "metric": "mean_total_queue",
+  "n": 6,
+  "mean_diff": -0.12,
+  "ci95": [
+   -3.28,
+   2.82
+  ],
+  "share_better": 0.5,
+  "group": "ippo",
+  "reference": "actuated"
+ },
+ {
+  "scenario": "rush_profile",
+  "metric": "mean_total_queue",
+  "n": 6,
+  "mean_diff": 4.83,
+  "ci95": [
+   -2.51,
+   11.65
+  ],
+  "share_better": 0.5,
+  "group": "ippo",
+  "reference": "actuated"
+ },
+ {
+  "scenario": "grid2x2/diagonal_cross",
+  "metric": "return",
+  "n": 6,
+  "mean_diff": -596.33,
+  "ci95": [
+   -809.46,
+   -384.07
+  ],
+  "share_better": 0.0,
+  "group": "ippo",
+  "reference": "zero_shot"
+ },
+ {
+  "scenario": "grid2x2/hotspot_nw",
+  "metric": "return",
+  "n": 6,
+  "mean_diff": 778.06,
+  "ci95": [
+   345.59,
+   1235.25
+  ],
+  "share_better": 1.0,
+  "group": "ippo",
+  "reference": "zero_shot"
+ },
+ {
+  "scenario": "grid2x2/hotspot_se",
+  "metric": "return",
+  "n": 6,
+  "mean_diff": -502.55,
+  "ci95": [
+   -834.27,
+   -158.98
+  ],
+  "share_better": 0.167,
+  "group": "ippo",
+  "reference": "zero_shot"
+ },
+ {
+  "scenario": "grid2x2/tidal_ew",
+  "metric": "return",
+  "n": 6,
+  "mean_diff": -1303.63,
+  "ci95": [
+   -1729.35,
+   -877.86
+  ],
+  "share_better": 0.0,
+  "group": "ippo",
+  "reference": "zero_shot"
+ },
+ {
+  "scenario": "heavy_balanced",
+  "metric": "return",
+  "n": 6,
+  "mean_diff": -2229.65,
+  "ci95": [
+   -3439.9,
+   -1447.04
+  ],
+  "share_better": 0.0,
+  "group": "ippo",
+  "reference": "zero_shot"
+ },
+ {
+  "scenario": "left_turn_heavy",
+  "metric": "return",
+  "n": 6,
+  "mean_diff": -771.22,
+  "ci95": [
+   -1292.19,
+   -240.84
+  ],
+  "share_better": 0.167,
+  "group": "ippo",
+  "reference": "zero_shot"
+ },
+ {
+  "scenario": "light_balanced",
+  "metric": "return",
+  "n": 6,
+  "mean_diff": -40.76,
+  "ci95": [
+   -80.69,
+   -5.58
+  ],
+  "share_better": 0.167,
+  "group": "ippo",
+  "reference": "zero_shot"
+ },
+ {
+  "scenario": "medium_balanced",
+  "metric": "return",
+  "n": 6,
+  "mean_diff": -327.95,
+  "ci95": [
+   -452.73,
+   -180.04
+  ],
+  "share_better": 0.167,
+  "group": "ippo",
+  "reference": "zero_shot"
+ },
+ {
+  "scenario": "ns_dominant",
+  "metric": "return",
+  "n": 6,
+  "mean_diff": -789.63,
+  "ci95": [
+   -1009.0,
+   -596.36
+  ],
+  "share_better": 0.0,
+  "group": "ippo",
+  "reference": "zero_shot"
+ },
+ {
+  "scenario": "pulse_surge",
+  "metric": "return",
+  "n": 6,
+  "mean_diff": -175.22,
+  "ci95": [
+   -276.96,
+   -69.61
+  ],
+  "share_better": 0.0,
+  "group": "ippo",
+  "reference": "zero_shot"
+ },
+ {
+  "scenario": "rush_profile",
+  "metric": "return",
+  "n": 6,
+  "mean_diff": -524.39,
+  "ci95": [
+   -721.66,
+   -360.39
+  ],
+  "share_better": 0.0,
+  "group": "ippo",
+  "reference": "zero_shot"
+ },
+ {
+  "scenario": "grid2x2/diagonal_cross",
+  "metric": "mean_travel_time_s",
+  "n": 6,
+  "mean_diff": 16.74,
+  "ci95": [
+   13.33,
+   20.82
+  ],
+  "share_better": 0.0,
+  "group": "ippo",
+  "reference": "zero_shot"
+ },
+ {
+  "scenario": "grid2x2/hotspot_nw",
+  "metric": "mean_travel_time_s",
+  "n": 6,
+  "mean_diff": 23.56,
+  "ci95": [
+   14.34,
+   32.65
+  ],
+  "share_better": 0.0,
+  "group": "ippo",
+  "reference": "zero_shot"
+ },
+ {
+  "scenario": "grid2x2/hotspot_se",
+  "metric": "mean_travel_time_s",
+  "n": 6,
+  "mean_diff": 23.76,
+  "ci95": [
+   14.99,
+   32.52
+  ],
+  "share_better": 0.0,
+  "group": "ippo",
+  "reference": "zero_shot"
+ },
+ {
+  "scenario": "grid2x2/tidal_ew",
+  "metric": "mean_travel_time_s",
+  "n": 6,
+  "mean_diff": 23.68,
+  "ci95": [
+   13.09,
+   32.21
+  ],
+  "share_better": 0.0,
+  "group": "ippo",
+  "reference": "zero_shot"
+ },
+ {
+  "scenario": "heavy_balanced",
+  "metric": "mean_travel_time_s",
+  "n": 6,
+  "mean_diff": 12.91,
+  "ci95": [
+   1.48,
+   25.22
+  ],
+  "share_better": 0.333,
+  "group": "ippo",
+  "reference": "zero_shot"
+ },
+ {
+  "scenario": "left_turn_heavy",
+  "metric": "mean_travel_time_s",
+  "n": 6,
+  "mean_diff": 19.22,
+  "ci95": [
+   11.8,
+   25.73
+  ],
+  "share_better": 0.0,
+  "group": "ippo",
+  "reference": "zero_shot"
+ },
+ {
+  "scenario": "light_balanced",
+  "metric": "mean_travel_time_s",
+  "n": 6,
+  "mean_diff": 3.23,
+  "ci95": [
+   0.18,
+   6.51
+  ],
+  "share_better": 0.167,
+  "group": "ippo",
+  "reference": "zero_shot"
+ },
+ {
+  "scenario": "medium_balanced",
+  "metric": "mean_travel_time_s",
+  "n": 6,
+  "mean_diff": 9.75,
+  "ci95": [
+   3.52,
+   14.7
+  ],
+  "share_better": 0.167,
+  "group": "ippo",
+  "reference": "zero_shot"
+ },
+ {
+  "scenario": "ns_dominant",
+  "metric": "mean_travel_time_s",
+  "n": 6,
+  "mean_diff": 20.56,
+  "ci95": [
+   14.88,
+   27.08
+  ],
+  "share_better": 0.0,
+  "group": "ippo",
+  "reference": "zero_shot"
+ },
+ {
+  "scenario": "pulse_surge",
+  "metric": "mean_travel_time_s",
+  "n": 6,
+  "mean_diff": 10.96,
+  "ci95": [
+   5.1,
+   17.42
+  ],
+  "share_better": 0.0,
+  "group": "ippo",
+  "reference": "zero_shot"
+ },
+ {
+  "scenario": "rush_profile",
+  "metric": "mean_travel_time_s",
+  "n": 6,
+  "mean_diff": 21.71,
+  "ci95": [
+   17.06,
+   26.82
+  ],
+  "share_better": 0.0,
+  "group": "ippo",
+  "reference": "zero_shot"
+ },
+ {
+  "scenario": "grid2x2/diagonal_cross",
+  "metric": "mean_stopped_time_per_exited_s",
+  "n": 6,
+  "mean_diff": 15.97,
+  "ci95": [
+   13.81,
+   18.65
+  ],
+  "share_better": 0.0,
+  "group": "ippo",
+  "reference": "zero_shot"
+ },
+ {
+  "scenario": "grid2x2/hotspot_nw",
+  "metric": "mean_stopped_time_per_exited_s",
+  "n": 6,
+  "mean_diff": 16.48,
+  "ci95": [
+   11.21,
+   22.06
+  ],
+  "share_better": 0.0,
+  "group": "ippo",
+  "reference": "zero_shot"
+ },
+ {
+  "scenario": "grid2x2/hotspot_se",
+  "metric": "mean_stopped_time_per_exited_s",
+  "n": 6,
+  "mean_diff": 19.75,
+  "ci95": [
+   14.02,
+   26.25
+  ],
+  "share_better": 0.0,
+  "group": "ippo",
+  "reference": "zero_shot"
+ },
+ {
+  "scenario": "grid2x2/tidal_ew",
+  "metric": "mean_stopped_time_per_exited_s",
+  "n": 6,
+  "mean_diff": 20.14,
+  "ci95": [
+   11.56,
+   27.38
+  ],
+  "share_better": 0.0,
+  "group": "ippo",
+  "reference": "zero_shot"
+ },
+ {
+  "scenario": "heavy_balanced",
+  "metric": "mean_stopped_time_per_exited_s",
+  "n": 6,
+  "mean_diff": 14.66,
+  "ci95": [
+   8.04,
+   21.97
+  ],
+  "share_better": 0.0,
+  "group": "ippo",
+  "reference": "zero_shot"
+ },
+ {
+  "scenario": "left_turn_heavy",
+  "metric": "mean_stopped_time_per_exited_s",
+  "n": 6,
+  "mean_diff": 21.17,
+  "ci95": [
+   15.41,
+   26.9
+  ],
+  "share_better": 0.0,
+  "group": "ippo",
+  "reference": "zero_shot"
+ },
+ {
+  "scenario": "light_balanced",
+  "metric": "mean_stopped_time_per_exited_s",
+  "n": 6,
+  "mean_diff": 2.98,
+  "ci95": [
+   0.5,
+   5.62
+  ],
+  "share_better": 0.167,
+  "group": "ippo",
+  "reference": "zero_shot"
+ },
+ {
+  "scenario": "medium_balanced",
+  "metric": "mean_stopped_time_per_exited_s",
+  "n": 6,
+  "mean_diff": 9.28,
+  "ci95": [
+   4.11,
+   13.24
+  ],
+  "share_better": 0.167,
+  "group": "ippo",
+  "reference": "zero_shot"
+ },
+ {
+  "scenario": "ns_dominant",
+  "metric": "mean_stopped_time_per_exited_s",
+  "n": 6,
+  "mean_diff": 19.18,
+  "ci95": [
+   14.89,
+   24.48
+  ],
+  "share_better": 0.0,
+  "group": "ippo",
+  "reference": "zero_shot"
+ },
+ {
+  "scenario": "pulse_surge",
+  "metric": "mean_stopped_time_per_exited_s",
+  "n": 6,
+  "mean_diff": 9.37,
+  "ci95": [
+   5.67,
+   13.55
+  ],
+  "share_better": 0.0,
+  "group": "ippo",
+  "reference": "zero_shot"
+ },
+ {
+  "scenario": "rush_profile",
+  "metric": "mean_stopped_time_per_exited_s",
+  "n": 6,
+  "mean_diff": 18.97,
+  "ci95": [
+   14.95,
+   23.14
+  ],
+  "share_better": 0.0,
+  "group": "ippo",
+  "reference": "zero_shot"
+ },
+ {
+  "scenario": "grid2x2/diagonal_cross",
+  "metric": "throughput_vph",
+  "n": 6,
+  "mean_diff": -96.22,
+  "ci95": [
+   -123.22,
+   -61.98
+  ],
+  "share_better": 0.0,
+  "group": "ippo",
+  "reference": "zero_shot"
+ },
+ {
+  "scenario": "grid2x2/hotspot_nw",
+  "metric": "throughput_vph",
+  "n": 6,
+  "mean_diff": 54.22,
+  "ci95": [
+   -8.93,
+   126.11
+  ],
+  "share_better": 0.667,
+  "group": "ippo",
+  "reference": "zero_shot"
+ },
+ {
+  "scenario": "grid2x2/hotspot_se",
+  "metric": "throughput_vph",
+  "n": 6,
+  "mean_diff": -73.33,
+  "ci95": [
+   -119.22,
+   -22.0
+  ],
+  "share_better": 0.167,
+  "group": "ippo",
+  "reference": "zero_shot"
+ },
+ {
+  "scenario": "grid2x2/tidal_ew",
+  "metric": "throughput_vph",
+  "n": 6,
+  "mean_diff": -164.33,
+  "ci95": [
+   -195.61,
+   -138.78
+  ],
+  "share_better": 0.0,
+  "group": "ippo",
+  "reference": "zero_shot"
+ },
+ {
+  "scenario": "heavy_balanced",
+  "metric": "throughput_vph",
+  "n": 6,
+  "mean_diff": -319.11,
+  "ci95": [
+   -405.56,
+   -243.66
+  ],
+  "share_better": 0.0,
+  "group": "ippo",
+  "reference": "zero_shot"
+ },
+ {
+  "scenario": "left_turn_heavy",
+  "metric": "throughput_vph",
+  "n": 6,
+  "mean_diff": -148.44,
+  "ci95": [
+   -229.0,
+   -71.33
+  ],
+  "share_better": 0.167,
+  "group": "ippo",
+  "reference": "zero_shot"
+ },
+ {
+  "scenario": "light_balanced",
+  "metric": "throughput_vph",
+  "n": 6,
+  "mean_diff": -2.33,
+  "ci95": [
+   -10.44,
+   4.33
+  ],
+  "share_better": 0.333,
+  "group": "ippo",
+  "reference": "zero_shot"
+ },
+ {
+  "scenario": "medium_balanced",
+  "metric": "throughput_vph",
+  "n": 6,
+  "mean_diff": -62.11,
+  "ci95": [
+   -104.22,
+   -14.11
+  ],
+  "share_better": 0.167,
+  "group": "ippo",
+  "reference": "zero_shot"
+ },
+ {
+  "scenario": "ns_dominant",
+  "metric": "throughput_vph",
+  "n": 6,
+  "mean_diff": -131.44,
+  "ci95": [
+   -178.0,
+   -88.89
+  ],
+  "share_better": 0.0,
+  "group": "ippo",
+  "reference": "zero_shot"
+ },
+ {
+  "scenario": "pulse_surge",
+  "metric": "throughput_vph",
+  "n": 6,
+  "mean_diff": -26.78,
+  "ci95": [
+   -65.45,
+   5.01
+  ],
+  "share_better": 0.5,
+  "group": "ippo",
+  "reference": "zero_shot"
+ },
+ {
+  "scenario": "rush_profile",
+  "metric": "throughput_vph",
+  "n": 6,
+  "mean_diff": -56.33,
+  "ci95": [
+   -89.56,
+   -26.67
+  ],
+  "share_better": 0.0,
+  "group": "ippo",
+  "reference": "zero_shot"
+ },
+ {
+  "scenario": "grid2x2/diagonal_cross",
+  "metric": "vehicles_unserved",
+  "n": 6,
+  "mean_diff": 31.61,
+  "ci95": [
+   0.77,
+   62.0
+  ],
+  "share_better": 0.333,
+  "group": "ippo",
+  "reference": "zero_shot"
+ },
+ {
+  "scenario": "grid2x2/hotspot_nw",
+  "metric": "vehicles_unserved",
+  "n": 6,
+  "mean_diff": -45.44,
+  "ci95": [
+   -61.06,
+   -29.44
+  ],
+  "share_better": 1.0,
+  "group": "ippo",
+  "reference": "zero_shot"
+ },
+ {
+  "scenario": "grid2x2/hotspot_se",
+  "metric": "vehicles_unserved",
+  "n": 6,
+  "mean_diff": 43.83,
+  "ci95": [
+   11.44,
+   75.61
+  ],
+  "share_better": 0.167,
+  "group": "ippo",
+  "reference": "zero_shot"
+ },
+ {
+  "scenario": "grid2x2/tidal_ew",
+  "metric": "vehicles_unserved",
+  "n": 6,
+  "mean_diff": 99.33,
+  "ci95": [
+   81.61,
+   117.28
+  ],
+  "share_better": 0.0,
+  "group": "ippo",
+  "reference": "zero_shot"
+ },
+ {
+  "scenario": "heavy_balanced",
+  "metric": "vehicles_unserved",
+  "n": 6,
+  "mean_diff": 174.39,
+  "ci95": [
+   105.83,
+   256.39
+  ],
+  "share_better": 0.0,
+  "group": "ippo",
+  "reference": "zero_shot"
+ },
+ {
+  "scenario": "left_turn_heavy",
+  "metric": "vehicles_unserved",
+  "n": 6,
+  "mean_diff": 36.11,
+  "ci95": [
+   5.78,
+   57.5
+  ],
+  "share_better": 0.167,
+  "group": "ippo",
+  "reference": "zero_shot"
+ },
+ {
+  "scenario": "light_balanced",
+  "metric": "vehicles_unserved",
+  "n": 6,
+  "mean_diff": 0.0,
+  "ci95": [
+   -2.5,
+   2.17
+  ],
+  "share_better": 0.5,
+  "group": "ippo",
+  "reference": "zero_shot"
+ },
+ {
+  "scenario": "medium_balanced",
+  "metric": "vehicles_unserved",
+  "n": 6,
+  "mean_diff": 33.11,
+  "ci95": [
+   15.49,
+   48.33
+  ],
+  "share_better": 0.167,
+  "group": "ippo",
+  "reference": "zero_shot"
+ },
+ {
+  "scenario": "ns_dominant",
+  "metric": "vehicles_unserved",
+  "n": 6,
+  "mean_diff": 53.56,
+  "ci95": [
+   42.44,
+   65.84
+  ],
+  "share_better": 0.0,
+  "group": "ippo",
+  "reference": "zero_shot"
+ },
+ {
+  "scenario": "pulse_surge",
+  "metric": "vehicles_unserved",
+  "n": 6,
+  "mean_diff": 4.56,
+  "ci95": [
+   0.56,
+   9.11
+  ],
+  "share_better": 0.167,
+  "group": "ippo",
+  "reference": "zero_shot"
+ },
+ {
+  "scenario": "rush_profile",
+  "metric": "vehicles_unserved",
+  "n": 6,
+  "mean_diff": 28.83,
+  "ci95": [
+   13.33,
+   45.22
+  ],
+  "share_better": 0.0,
+  "group": "ippo",
+  "reference": "zero_shot"
+ },
+ {
+  "scenario": "grid2x2/diagonal_cross",
+  "metric": "mean_total_queue",
+  "n": 6,
+  "mean_diff": 14.72,
+  "ci95": [
+   11.91,
+   17.31
+  ],
+  "share_better": 0.0,
+  "group": "ippo",
+  "reference": "zero_shot"
+ },
+ {
+  "scenario": "grid2x2/hotspot_nw",
+  "metric": "mean_total_queue",
+  "n": 6,
+  "mean_diff": 13.56,
+  "ci95": [
+   7.99,
+   19.61
+  ],
+  "share_better": 0.0,
+  "group": "ippo",
+  "reference": "zero_shot"
+ },
+ {
+  "scenario": "grid2x2/hotspot_se",
+  "metric": "mean_total_queue",
+  "n": 6,
+  "mean_diff": 22.64,
+  "ci95": [
+   16.49,
+   30.77
+  ],
+  "share_better": 0.0,
+  "group": "ippo",
+  "reference": "zero_shot"
+ },
+ {
+  "scenario": "grid2x2/tidal_ew",
+  "metric": "mean_total_queue",
+  "n": 6,
+  "mean_diff": 27.77,
+  "ci95": [
+   21.99,
+   32.87
+  ],
+  "share_better": 0.0,
+  "group": "ippo",
+  "reference": "zero_shot"
+ },
+ {
+  "scenario": "heavy_balanced",
+  "metric": "mean_total_queue",
+  "n": 6,
+  "mean_diff": 40.96,
+  "ci95": [
+   32.34,
+   55.0
+  ],
+  "share_better": 0.0,
+  "group": "ippo",
+  "reference": "zero_shot"
+ },
+ {
+  "scenario": "left_turn_heavy",
+  "metric": "mean_total_queue",
+  "n": 6,
+  "mean_diff": 19.33,
+  "ci95": [
+   13.56,
+   24.11
+  ],
+  "share_better": 0.0,
+  "group": "ippo",
+  "reference": "zero_shot"
+ },
+ {
+  "scenario": "light_balanced",
+  "metric": "mean_total_queue",
+  "n": 6,
+  "mean_diff": 1.13,
+  "ci95": [
+   0.15,
+   2.24
+  ],
+  "share_better": 0.167,
+  "group": "ippo",
+  "reference": "zero_shot"
+ },
+ {
+  "scenario": "medium_balanced",
+  "metric": "mean_total_queue",
+  "n": 6,
+  "mean_diff": 8.73,
+  "ci95": [
+   4.79,
+   11.94
+  ],
+  "share_better": 0.0,
+  "group": "ippo",
+  "reference": "zero_shot"
+ },
+ {
+  "scenario": "ns_dominant",
+  "metric": "mean_total_queue",
+  "n": 6,
+  "mean_diff": 20.88,
+  "ci95": [
+   17.3,
+   24.69
+  ],
+  "share_better": 0.0,
+  "group": "ippo",
+  "reference": "zero_shot"
+ },
+ {
+  "scenario": "pulse_surge",
+  "metric": "mean_total_queue",
+  "n": 6,
+  "mean_diff": 5.0,
+  "ci95": [
+   2.19,
+   7.68
+  ],
+  "share_better": 0.0,
+  "group": "ippo",
+  "reference": "zero_shot"
+ },
+ {
+  "scenario": "rush_profile",
+  "metric": "mean_total_queue",
+  "n": 6,
+  "mean_diff": 14.31,
+  "ci95": [
+   10.34,
+   19.31
+  ],
+  "share_better": 0.0,
+  "group": "ippo",
+  "reference": "zero_shot"
+ },
+ {
+  "scenario": "grid2x2/diagonal_cross",
+  "metric": "return",
+  "n": 6,
+  "mean_diff": 1496.63,
+  "ci95": [
+   1275.97,
+   1706.98
+  ],
+  "share_better": 1.0,
+  "group": "mappo",
+  "reference": "fixed_time"
+ },
+ {
+  "scenario": "grid2x2/hotspot_nw",
+  "metric": "return",
+  "n": 6,
+  "mean_diff": 1434.47,
+  "ci95": [
+   1128.68,
+   1740.41
+  ],
+  "share_better": 1.0,
+  "group": "mappo",
+  "reference": "fixed_time"
+ },
+ {
+  "scenario": "grid2x2/hotspot_se",
+  "metric": "return",
+  "n": 6,
+  "mean_diff": 1152.21,
+  "ci95": [
+   745.97,
+   1583.52
+  ],
+  "share_better": 1.0,
+  "group": "mappo",
+  "reference": "fixed_time"
+ },
+ {
+  "scenario": "grid2x2/tidal_ew",
+  "metric": "return",
+  "n": 6,
+  "mean_diff": 1594.4,
+  "ci95": [
+   1340.58,
+   1885.01
+  ],
+  "share_better": 1.0,
+  "group": "mappo",
+  "reference": "fixed_time"
+ },
+ {
+  "scenario": "heavy_balanced",
+  "metric": "return",
+  "n": 6,
+  "mean_diff": 383.81,
+  "ci95": [
+   -491.64,
+   1206.81
+  ],
+  "share_better": 0.667,
+  "group": "mappo",
+  "reference": "fixed_time"
+ },
+ {
+  "scenario": "left_turn_heavy",
+  "metric": "return",
+  "n": 6,
+  "mean_diff": 2730.28,
+  "ci95": [
+   2097.1,
+   3245.53
+  ],
+  "share_better": 1.0,
+  "group": "mappo",
+  "reference": "fixed_time"
+ },
+ {
+  "scenario": "light_balanced",
+  "metric": "return",
+  "n": 6,
+  "mean_diff": 195.74,
+  "ci95": [
+   170.08,
+   224.57
+  ],
+  "share_better": 1.0,
+  "group": "mappo",
+  "reference": "fixed_time"
+ },
+ {
+  "scenario": "medium_balanced",
+  "metric": "return",
+  "n": 6,
+  "mean_diff": 886.91,
+  "ci95": [
+   716.05,
+   1087.41
+  ],
+  "share_better": 1.0,
+  "group": "mappo",
+  "reference": "fixed_time"
+ },
+ {
+  "scenario": "ns_dominant",
+  "metric": "return",
+  "n": 6,
+  "mean_diff": 2860.95,
+  "ci95": [
+   2728.88,
+   3010.25
+  ],
+  "share_better": 1.0,
+  "group": "mappo",
+  "reference": "fixed_time"
+ },
+ {
+  "scenario": "pulse_surge",
+  "metric": "return",
+  "n": 6,
+  "mean_diff": 674.01,
+  "ci95": [
+   625.52,
+   726.49
+  ],
+  "share_better": 1.0,
+  "group": "mappo",
+  "reference": "fixed_time"
+ },
+ {
+  "scenario": "rush_profile",
+  "metric": "return",
+  "n": 6,
+  "mean_diff": 687.92,
+  "ci95": [
+   568.99,
+   779.44
+  ],
+  "share_better": 1.0,
+  "group": "mappo",
+  "reference": "fixed_time"
+ },
+ {
+  "scenario": "grid2x2/diagonal_cross",
+  "metric": "mean_travel_time_s",
+  "n": 6,
+  "mean_diff": 5.79,
+  "ci95": [
+   -0.45,
+   11.04
+  ],
+  "share_better": 0.333,
+  "group": "mappo",
+  "reference": "fixed_time"
+ },
+ {
+  "scenario": "grid2x2/hotspot_nw",
+  "metric": "mean_travel_time_s",
+  "n": 6,
+  "mean_diff": -11.03,
+  "ci95": [
+   -14.73,
+   -7.68
+  ],
+  "share_better": 1.0,
+  "group": "mappo",
+  "reference": "fixed_time"
+ },
+ {
+  "scenario": "grid2x2/hotspot_se",
+  "metric": "mean_travel_time_s",
+  "n": 6,
+  "mean_diff": -10.74,
+  "ci95": [
+   -14.26,
+   -6.75
+  ],
+  "share_better": 1.0,
+  "group": "mappo",
+  "reference": "fixed_time"
+ },
+ {
+  "scenario": "grid2x2/tidal_ew",
+  "metric": "mean_travel_time_s",
+  "n": 6,
+  "mean_diff": 0.67,
+  "ci95": [
+   -6.96,
+   10.74
+  ],
+  "share_better": 0.667,
+  "group": "mappo",
+  "reference": "fixed_time"
+ },
+ {
+  "scenario": "heavy_balanced",
+  "metric": "mean_travel_time_s",
+  "n": 6,
+  "mean_diff": 31.68,
+  "ci95": [
+   27.64,
+   38.06
+  ],
+  "share_better": 0.0,
+  "group": "mappo",
+  "reference": "fixed_time"
+ },
+ {
+  "scenario": "left_turn_heavy",
+  "metric": "mean_travel_time_s",
+  "n": 6,
+  "mean_diff": -26.29,
+  "ci95": [
+   -33.39,
+   -19.05
+  ],
+  "share_better": 1.0,
+  "group": "mappo",
+  "reference": "fixed_time"
+ },
+ {
+  "scenario": "light_balanced",
+  "metric": "mean_travel_time_s",
+  "n": 6,
+  "mean_diff": -17.18,
+  "ci95": [
+   -20.2,
+   -14.42
+  ],
+  "share_better": 1.0,
+  "group": "mappo",
+  "reference": "fixed_time"
+ },
+ {
+  "scenario": "medium_balanced",
+  "metric": "mean_travel_time_s",
+  "n": 6,
+  "mean_diff": -33.83,
+  "ci95": [
+   -39.66,
+   -28.31
+  ],
+  "share_better": 1.0,
+  "group": "mappo",
+  "reference": "fixed_time"
+ },
+ {
+  "scenario": "ns_dominant",
+  "metric": "mean_travel_time_s",
+  "n": 6,
+  "mean_diff": -30.33,
+  "ci95": [
+   -35.43,
+   -25.54
+  ],
+  "share_better": 1.0,
+  "group": "mappo",
+  "reference": "fixed_time"
+ },
+ {
+  "scenario": "pulse_surge",
+  "metric": "mean_travel_time_s",
+  "n": 6,
+  "mean_diff": -31.42,
+  "ci95": [
+   -33.95,
+   -28.66
+  ],
+  "share_better": 1.0,
+  "group": "mappo",
+  "reference": "fixed_time"
+ },
+ {
+  "scenario": "rush_profile",
+  "metric": "mean_travel_time_s",
+  "n": 6,
+  "mean_diff": -5.12,
+  "ci95": [
+   -8.21,
+   -0.24
+  ],
+  "share_better": 0.833,
+  "group": "mappo",
+  "reference": "fixed_time"
+ },
+ {
+  "scenario": "grid2x2/diagonal_cross",
+  "metric": "mean_stopped_time_per_exited_s",
+  "n": 6,
+  "mean_diff": -8.02,
+  "ci95": [
+   -12.81,
+   -3.68
+  ],
+  "share_better": 0.833,
+  "group": "mappo",
+  "reference": "fixed_time"
+ },
+ {
+  "scenario": "grid2x2/hotspot_nw",
+  "metric": "mean_stopped_time_per_exited_s",
+  "n": 6,
+  "mean_diff": -22.09,
+  "ci95": [
+   -24.36,
+   -20.27
+  ],
+  "share_better": 1.0,
+  "group": "mappo",
+  "reference": "fixed_time"
+ },
+ {
+  "scenario": "grid2x2/hotspot_se",
+  "metric": "mean_stopped_time_per_exited_s",
+  "n": 6,
+  "mean_diff": -17.57,
+  "ci95": [
+   -20.34,
+   -14.21
+  ],
+  "share_better": 1.0,
+  "group": "mappo",
+  "reference": "fixed_time"
+ },
+ {
+  "scenario": "grid2x2/tidal_ew",
+  "metric": "mean_stopped_time_per_exited_s",
+  "n": 6,
+  "mean_diff": -8.77,
+  "ci95": [
+   -13.87,
+   -1.89
+  ],
+  "share_better": 0.833,
+  "group": "mappo",
+  "reference": "fixed_time"
+ },
+ {
+  "scenario": "heavy_balanced",
+  "metric": "mean_stopped_time_per_exited_s",
+  "n": 6,
+  "mean_diff": 9.01,
+  "ci95": [
+   6.1,
+   13.66
+  ],
+  "share_better": 0.0,
+  "group": "mappo",
+  "reference": "fixed_time"
+ },
+ {
+  "scenario": "left_turn_heavy",
+  "metric": "mean_stopped_time_per_exited_s",
+  "n": 6,
+  "mean_diff": -36.87,
+  "ci95": [
+   -42.66,
+   -30.92
+  ],
+  "share_better": 1.0,
+  "group": "mappo",
+  "reference": "fixed_time"
+ },
+ {
+  "scenario": "light_balanced",
+  "metric": "mean_stopped_time_per_exited_s",
+  "n": 6,
+  "mean_diff": -16.89,
+  "ci95": [
+   -19.35,
+   -14.56
+  ],
+  "share_better": 1.0,
+  "group": "mappo",
+  "reference": "fixed_time"
+ },
+ {
+  "scenario": "medium_balanced",
+  "metric": "mean_stopped_time_per_exited_s",
+  "n": 6,
+  "mean_diff": -31.86,
+  "ci95": [
+   -36.44,
+   -27.42
+  ],
+  "share_better": 1.0,
+  "group": "mappo",
+  "reference": "fixed_time"
+ },
+ {
+  "scenario": "ns_dominant",
+  "metric": "mean_stopped_time_per_exited_s",
+  "n": 6,
+  "mean_diff": -33.15,
+  "ci95": [
+   -36.43,
+   -29.93
+  ],
+  "share_better": 1.0,
+  "group": "mappo",
+  "reference": "fixed_time"
+ },
+ {
+  "scenario": "pulse_surge",
+  "metric": "mean_stopped_time_per_exited_s",
+  "n": 6,
+  "mean_diff": -31.29,
+  "ci95": [
+   -33.38,
+   -29.12
+  ],
+  "share_better": 1.0,
+  "group": "mappo",
+  "reference": "fixed_time"
+ },
+ {
+  "scenario": "rush_profile",
+  "metric": "mean_stopped_time_per_exited_s",
+  "n": 6,
+  "mean_diff": -13.64,
+  "ci95": [
+   -16.2,
+   -10.1
+  ],
+  "share_better": 1.0,
+  "group": "mappo",
+  "reference": "fixed_time"
+ },
+ {
+  "scenario": "grid2x2/diagonal_cross",
+  "metric": "throughput_vph",
+  "n": 6,
+  "mean_diff": 141.22,
+  "ci95": [
+   102.44,
+   180.89
+  ],
+  "share_better": 1.0,
+  "group": "mappo",
+  "reference": "fixed_time"
+ },
+ {
+  "scenario": "grid2x2/hotspot_nw",
+  "metric": "throughput_vph",
+  "n": 6,
+  "mean_diff": 53.89,
+  "ci95": [
+   18.66,
+   88.89
+  ],
+  "share_better": 0.833,
+  "group": "mappo",
+  "reference": "fixed_time"
+ },
+ {
+  "scenario": "grid2x2/hotspot_se",
+  "metric": "throughput_vph",
+  "n": 6,
+  "mean_diff": 40.33,
+  "ci95": [
+   1.67,
+   69.78
+  ],
+  "share_better": 0.833,
+  "group": "mappo",
+  "reference": "fixed_time"
+ },
+ {
+  "scenario": "grid2x2/tidal_ew",
+  "metric": "throughput_vph",
+  "n": 6,
+  "mean_diff": 158.0,
+  "ci95": [
+   114.2,
+   205.23
+  ],
+  "share_better": 1.0,
+  "group": "mappo",
+  "reference": "fixed_time"
+ },
+ {
+  "scenario": "heavy_balanced",
+  "metric": "throughput_vph",
+  "n": 6,
+  "mean_diff": -51.33,
+  "ci95": [
+   -88.89,
+   -13.1
+  ],
+  "share_better": 0.333,
+  "group": "mappo",
+  "reference": "fixed_time"
+ },
+ {
+  "scenario": "left_turn_heavy",
+  "metric": "throughput_vph",
+  "n": 6,
+  "mean_diff": 181.22,
+  "ci95": [
+   95.89,
+   243.22
+  ],
+  "share_better": 0.833,
+  "group": "mappo",
+  "reference": "fixed_time"
+ },
+ {
+  "scenario": "light_balanced",
+  "metric": "throughput_vph",
+  "n": 6,
+  "mean_diff": 8.11,
+  "ci95": [
+   -4.56,
+   21.0
+  ],
+  "share_better": 0.833,
+  "group": "mappo",
+  "reference": "fixed_time"
+ },
+ {
+  "scenario": "medium_balanced",
+  "metric": "throughput_vph",
+  "n": 6,
+  "mean_diff": 94.56,
+  "ci95": [
+   57.11,
+   131.56
+  ],
+  "share_better": 1.0,
+  "group": "mappo",
+  "reference": "fixed_time"
+ },
+ {
+  "scenario": "ns_dominant",
+  "metric": "throughput_vph",
+  "n": 6,
+  "mean_diff": 290.22,
+  "ci95": [
+   251.21,
+   328.47
+  ],
+  "share_better": 1.0,
+  "group": "mappo",
+  "reference": "fixed_time"
+ },
+ {
+  "scenario": "pulse_surge",
+  "metric": "throughput_vph",
+  "n": 6,
+  "mean_diff": 29.67,
+  "ci95": [
+   4.33,
+   53.67
+  ],
+  "share_better": 0.833,
+  "group": "mappo",
+  "reference": "fixed_time"
+ },
+ {
+  "scenario": "rush_profile",
+  "metric": "throughput_vph",
+  "n": 6,
+  "mean_diff": 104.44,
+  "ci95": [
+   75.89,
+   134.0
+  ],
+  "share_better": 1.0,
+  "group": "mappo",
+  "reference": "fixed_time"
+ },
+ {
+  "scenario": "grid2x2/diagonal_cross",
+  "metric": "vehicles_unserved",
+  "n": 6,
+  "mean_diff": -66.89,
+  "ci95": [
+   -84.28,
+   -49.05
+  ],
+  "share_better": 1.0,
+  "group": "mappo",
+  "reference": "fixed_time"
+ },
+ {
+  "scenario": "grid2x2/hotspot_nw",
+  "metric": "vehicles_unserved",
+  "n": 6,
+  "mean_diff": -56.56,
+  "ci95": [
+   -77.84,
+   -35.44
+  ],
+  "share_better": 1.0,
+  "group": "mappo",
+  "reference": "fixed_time"
+ },
+ {
+  "scenario": "grid2x2/hotspot_se",
+  "metric": "vehicles_unserved",
+  "n": 6,
+  "mean_diff": -39.67,
+  "ci95": [
+   -61.22,
+   -17.39
+  ],
+  "share_better": 0.833,
+  "group": "mappo",
+  "reference": "fixed_time"
+ },
+ {
+  "scenario": "grid2x2/tidal_ew",
+  "metric": "vehicles_unserved",
+  "n": 6,
+  "mean_diff": -60.0,
+  "ci95": [
+   -83.33,
+   -38.88
+  ],
+  "share_better": 1.0,
+  "group": "mappo",
+  "reference": "fixed_time"
+ },
+ {
+  "scenario": "heavy_balanced",
+  "metric": "vehicles_unserved",
+  "n": 6,
+  "mean_diff": 40.72,
+  "ci95": [
+   -10.33,
+   91.78
+  ],
+  "share_better": 0.333,
+  "group": "mappo",
+  "reference": "fixed_time"
+ },
+ {
+  "scenario": "left_turn_heavy",
+  "metric": "vehicles_unserved",
+  "n": 6,
+  "mean_diff": -117.56,
+  "ci95": [
+   -158.89,
+   -72.93
+  ],
+  "share_better": 1.0,
+  "group": "mappo",
+  "reference": "fixed_time"
+ },
+ {
+  "scenario": "light_balanced",
+  "metric": "vehicles_unserved",
+  "n": 6,
+  "mean_diff": -3.17,
+  "ci95": [
+   -6.22,
+   -0.61
+  ],
+  "share_better": 0.667,
+  "group": "mappo",
+  "reference": "fixed_time"
+ },
+ {
+  "scenario": "medium_balanced",
+  "metric": "vehicles_unserved",
+  "n": 6,
+  "mean_diff": -32.44,
+  "ci95": [
+   -46.06,
+   -21.0
+  ],
+  "share_better": 1.0,
+  "group": "mappo",
+  "reference": "fixed_time"
+ },
+ {
+  "scenario": "ns_dominant",
+  "metric": "vehicles_unserved",
+  "n": 6,
+  "mean_diff": -144.17,
+  "ci95": [
+   -160.17,
+   -127.11
+  ],
+  "share_better": 1.0,
+  "group": "mappo",
+  "reference": "fixed_time"
+ },
+ {
+  "scenario": "pulse_surge",
+  "metric": "vehicles_unserved",
+  "n": 6,
+  "mean_diff": -23.44,
+  "ci95": [
+   -25.56,
+   -21.22
+  ],
+  "share_better": 1.0,
+  "group": "mappo",
+  "reference": "fixed_time"
+ },
+ {
+  "scenario": "rush_profile",
+  "metric": "vehicles_unserved",
+  "n": 6,
+  "mean_diff": -50.39,
+  "ci95": [
+   -60.78,
+   -41.33
+  ],
+  "share_better": 1.0,
+  "group": "mappo",
+  "reference": "fixed_time"
+ },
+ {
+  "scenario": "grid2x2/diagonal_cross",
+  "metric": "mean_total_queue",
+  "n": 6,
+  "mean_diff": 7.44,
+  "ci95": [
+   1.43,
+   12.98
+  ],
+  "share_better": 0.167,
+  "group": "mappo",
+  "reference": "fixed_time"
+ },
+ {
+  "scenario": "grid2x2/hotspot_nw",
+  "metric": "mean_total_queue",
+  "n": 6,
+  "mean_diff": -2.97,
+  "ci95": [
+   -6.8,
+   0.63
+  ],
+  "share_better": 0.667,
+  "group": "mappo",
+  "reference": "fixed_time"
+ },
+ {
+  "scenario": "grid2x2/hotspot_se",
+  "metric": "mean_total_queue",
+  "n": 6,
+  "mean_diff": -6.5,
+  "ci95": [
+   -9.81,
+   -3.38
+  ],
+  "share_better": 1.0,
+  "group": "mappo",
+  "reference": "fixed_time"
+ },
+ {
+  "scenario": "grid2x2/tidal_ew",
+  "metric": "mean_total_queue",
+  "n": 6,
+  "mean_diff": 8.21,
+  "ci95": [
+   2.11,
+   16.4
+  ],
+  "share_better": 0.0,
+  "group": "mappo",
+  "reference": "fixed_time"
+ },
+ {
+  "scenario": "heavy_balanced",
+  "metric": "mean_total_queue",
+  "n": 6,
+  "mean_diff": 36.74,
+  "ci95": [
+   28.74,
+   45.09
+  ],
+  "share_better": 0.0,
+  "group": "mappo",
+  "reference": "fixed_time"
+ },
+ {
+  "scenario": "left_turn_heavy",
+  "metric": "mean_total_queue",
+  "n": 6,
+  "mean_diff": 10.26,
+  "ci95": [
+   6.98,
+   13.41
+  ],
+  "share_better": 0.0,
+  "group": "mappo",
+  "reference": "fixed_time"
+ },
+ {
+  "scenario": "light_balanced",
+  "metric": "mean_total_queue",
+  "n": 6,
+  "mean_diff": -5.43,
+  "ci95": [
+   -6.23,
+   -4.72
+  ],
+  "share_better": 1.0,
+  "group": "mappo",
+  "reference": "fixed_time"
+ },
+ {
+  "scenario": "medium_balanced",
+  "metric": "mean_total_queue",
+  "n": 6,
+  "mean_diff": -19.18,
+  "ci95": [
+   -22.46,
+   -16.19
+  ],
+  "share_better": 1.0,
+  "group": "mappo",
+  "reference": "fixed_time"
+ },
+ {
+  "scenario": "ns_dominant",
+  "metric": "mean_total_queue",
+  "n": 6,
+  "mean_diff": -12.91,
+  "ci95": [
+   -16.01,
+   -10.32
+  ],
+  "share_better": 1.0,
+  "group": "mappo",
+  "reference": "fixed_time"
+ },
+ {
+  "scenario": "pulse_surge",
+  "metric": "mean_total_queue",
+  "n": 6,
+  "mean_diff": -16.11,
+  "ci95": [
+   -16.92,
+   -15.28
+  ],
+  "share_better": 1.0,
+  "group": "mappo",
+  "reference": "fixed_time"
+ },
+ {
+  "scenario": "rush_profile",
+  "metric": "mean_total_queue",
+  "n": 6,
+  "mean_diff": -5.97,
+  "ci95": [
+   -8.48,
+   -3.5
+  ],
+  "share_better": 1.0,
+  "group": "mappo",
+  "reference": "fixed_time"
+ },
+ {
+  "scenario": "grid2x2/diagonal_cross",
+  "metric": "return",
+  "n": 6,
+  "mean_diff": 412.76,
+  "ci95": [
+   206.57,
+   623.42
+  ],
+  "share_better": 1.0,
+  "group": "mappo",
+  "reference": "actuated"
+ },
+ {
+  "scenario": "grid2x2/hotspot_nw",
+  "metric": "return",
+  "n": 6,
+  "mean_diff": 305.41,
+  "ci95": [
+   -267.28,
+   972.31
+  ],
+  "share_better": 0.5,
+  "group": "mappo",
+  "reference": "actuated"
+ },
+ {
+  "scenario": "grid2x2/hotspot_se",
+  "metric": "return",
+  "n": 6,
+  "mean_diff": 427.14,
+  "ci95": [
+   158.58,
+   723.06
+  ],
+  "share_better": 0.833,
+  "group": "mappo",
+  "reference": "actuated"
+ },
+ {
+  "scenario": "grid2x2/tidal_ew",
+  "metric": "return",
+  "n": 6,
+  "mean_diff": 18.15,
+  "ci95": [
+   -359.82,
+   372.17
+  ],
+  "share_better": 0.5,
+  "group": "mappo",
+  "reference": "actuated"
+ },
+ {
+  "scenario": "heavy_balanced",
+  "metric": "return",
+  "n": 6,
+  "mean_diff": -956.66,
+  "ci95": [
+   -1565.04,
+   -429.0
+  ],
+  "share_better": 0.167,
+  "group": "mappo",
+  "reference": "actuated"
+ },
+ {
+  "scenario": "left_turn_heavy",
+  "metric": "return",
+  "n": 6,
+  "mean_diff": -677.56,
+  "ci95": [
+   -1013.55,
+   -305.15
+  ],
+  "share_better": 0.167,
+  "group": "mappo",
+  "reference": "actuated"
+ },
+ {
+  "scenario": "light_balanced",
+  "metric": "return",
+  "n": 6,
+  "mean_diff": -145.3,
+  "ci95": [
+   -171.97,
+   -119.83
+  ],
+  "share_better": 0.0,
+  "group": "mappo",
+  "reference": "actuated"
+ },
+ {
+  "scenario": "medium_balanced",
+  "metric": "return",
+  "n": 6,
+  "mean_diff": 486.17,
+  "ci95": [
+   383.89,
+   588.44
+  ],
+  "share_better": 1.0,
+  "group": "mappo",
+  "reference": "actuated"
+ },
+ {
+  "scenario": "ns_dominant",
+  "metric": "return",
+  "n": 6,
+  "mean_diff": 713.75,
+  "ci95": [
+   335.23,
+   1109.67
+  ],
+  "share_better": 0.833,
+  "group": "mappo",
+  "reference": "actuated"
+ },
+ {
+  "scenario": "pulse_surge",
+  "metric": "return",
+  "n": 6,
+  "mean_diff": 145.27,
+  "ci95": [
+   69.37,
+   211.91
+  ],
+  "share_better": 0.833,
+  "group": "mappo",
+  "reference": "actuated"
+ },
+ {
+  "scenario": "rush_profile",
+  "metric": "return",
+  "n": 6,
+  "mean_diff": 31.08,
+  "ci95": [
+   -112.95,
+   216.1
+  ],
+  "share_better": 0.5,
+  "group": "mappo",
+  "reference": "actuated"
+ },
+ {
+  "scenario": "grid2x2/diagonal_cross",
+  "metric": "mean_travel_time_s",
+  "n": 6,
+  "mean_diff": 0.19,
+  "ci95": [
+   -3.76,
+   5.66
+  ],
+  "share_better": 0.667,
+  "group": "mappo",
+  "reference": "actuated"
+ },
+ {
+  "scenario": "grid2x2/hotspot_nw",
+  "metric": "mean_travel_time_s",
+  "n": 6,
+  "mean_diff": 1.74,
+  "ci95": [
+   -6.12,
+   8.02
+  ],
+  "share_better": 0.333,
+  "group": "mappo",
+  "reference": "actuated"
+ },
+ {
+  "scenario": "grid2x2/hotspot_se",
+  "metric": "mean_travel_time_s",
+  "n": 6,
+  "mean_diff": -9.73,
+  "ci95": [
+   -14.79,
+   -4.53
+  ],
+  "share_better": 0.833,
+  "group": "mappo",
+  "reference": "actuated"
+ },
+ {
+  "scenario": "grid2x2/tidal_ew",
+  "metric": "mean_travel_time_s",
+  "n": 6,
+  "mean_diff": 16.62,
+  "ci95": [
+   9.4,
+   23.85
+  ],
+  "share_better": 0.0,
+  "group": "mappo",
+  "reference": "actuated"
+ },
+ {
+  "scenario": "heavy_balanced",
+  "metric": "mean_travel_time_s",
+  "n": 6,
+  "mean_diff": 11.56,
+  "ci95": [
+   2.83,
+   20.2
+  ],
+  "share_better": 0.167,
+  "group": "mappo",
+  "reference": "actuated"
+ },
+ {
+  "scenario": "left_turn_heavy",
+  "metric": "mean_travel_time_s",
+  "n": 6,
+  "mean_diff": -6.32,
+  "ci95": [
+   -12.86,
+   -0.32
+  ],
+  "share_better": 0.667,
+  "group": "mappo",
+  "reference": "actuated"
+ },
+ {
+  "scenario": "light_balanced",
+  "metric": "mean_travel_time_s",
+  "n": 6,
+  "mean_diff": 14.21,
+  "ci95": [
+   11.79,
+   16.65
+  ],
+  "share_better": 0.0,
+  "group": "mappo",
+  "reference": "actuated"
+ },
+ {
+  "scenario": "medium_balanced",
+  "metric": "mean_travel_time_s",
+  "n": 6,
+  "mean_diff": -23.54,
+  "ci95": [
+   -27.43,
+   -18.53
+  ],
+  "share_better": 1.0,
+  "group": "mappo",
+  "reference": "actuated"
+ },
+ {
+  "scenario": "ns_dominant",
+  "metric": "mean_travel_time_s",
+  "n": 6,
+  "mean_diff": -16.11,
+  "ci95": [
+   -23.91,
+   -8.41
+  ],
+  "share_better": 1.0,
+  "group": "mappo",
+  "reference": "actuated"
+ },
+ {
+  "scenario": "pulse_surge",
+  "metric": "mean_travel_time_s",
+  "n": 6,
+  "mean_diff": -4.0,
+  "ci95": [
+   -8.37,
+   0.94
+  ],
+  "share_better": 0.667,
+  "group": "mappo",
+  "reference": "actuated"
+ },
+ {
+  "scenario": "rush_profile",
+  "metric": "mean_travel_time_s",
+  "n": 6,
+  "mean_diff": 3.56,
+  "ci95": [
+   -5.69,
+   11.81
+  ],
+  "share_better": 0.333,
+  "group": "mappo",
+  "reference": "actuated"
+ },
+ {
+  "scenario": "grid2x2/diagonal_cross",
+  "metric": "mean_stopped_time_per_exited_s",
+  "n": 6,
+  "mean_diff": -13.15,
+  "ci95": [
+   -16.08,
+   -8.91
+  ],
+  "share_better": 1.0,
+  "group": "mappo",
+  "reference": "actuated"
+ },
+ {
+  "scenario": "grid2x2/hotspot_nw",
+  "metric": "mean_stopped_time_per_exited_s",
+  "n": 6,
+  "mean_diff": -14.78,
+  "ci95": [
+   -20.57,
+   -9.87
+  ],
+  "share_better": 1.0,
+  "group": "mappo",
+  "reference": "actuated"
+ },
+ {
+  "scenario": "grid2x2/hotspot_se",
+  "metric": "mean_stopped_time_per_exited_s",
+  "n": 6,
+  "mean_diff": -21.29,
+  "ci95": [
+   -24.73,
+   -17.78
+  ],
+  "share_better": 1.0,
+  "group": "mappo",
+  "reference": "actuated"
+ },
+ {
+  "scenario": "grid2x2/tidal_ew",
+  "metric": "mean_stopped_time_per_exited_s",
+  "n": 6,
+  "mean_diff": 0.5,
+  "ci95": [
+   -4.4,
+   5.41
+  ],
+  "share_better": 0.5,
+  "group": "mappo",
+  "reference": "actuated"
+ },
+ {
+  "scenario": "heavy_balanced",
+  "metric": "mean_stopped_time_per_exited_s",
+  "n": 6,
+  "mean_diff": -12.2,
+  "ci95": [
+   -19.26,
+   -5.35
+  ],
+  "share_better": 1.0,
+  "group": "mappo",
+  "reference": "actuated"
+ },
+ {
+  "scenario": "left_turn_heavy",
+  "metric": "mean_stopped_time_per_exited_s",
+  "n": 6,
+  "mean_diff": -23.75,
+  "ci95": [
+   -29.36,
+   -18.73
+  ],
+  "share_better": 1.0,
+  "group": "mappo",
+  "reference": "actuated"
+ },
+ {
+  "scenario": "light_balanced",
+  "metric": "mean_stopped_time_per_exited_s",
+  "n": 6,
+  "mean_diff": 10.72,
+  "ci95": [
+   8.7,
+   12.71
+  ],
+  "share_better": 0.0,
+  "group": "mappo",
+  "reference": "actuated"
+ },
+ {
+  "scenario": "medium_balanced",
+  "metric": "mean_stopped_time_per_exited_s",
+  "n": 6,
+  "mean_diff": -25.66,
+  "ci95": [
+   -29.11,
+   -21.68
+  ],
+  "share_better": 1.0,
+  "group": "mappo",
+  "reference": "actuated"
+ },
+ {
+  "scenario": "ns_dominant",
+  "metric": "mean_stopped_time_per_exited_s",
+  "n": 6,
+  "mean_diff": -23.46,
+  "ci95": [
+   -28.6,
+   -18.44
+  ],
+  "share_better": 1.0,
+  "group": "mappo",
+  "reference": "actuated"
+ },
+ {
+  "scenario": "pulse_surge",
+  "metric": "mean_stopped_time_per_exited_s",
+  "n": 6,
+  "mean_diff": -10.33,
+  "ci95": [
+   -13.84,
+   -6.61
+  ],
+  "share_better": 1.0,
+  "group": "mappo",
+  "reference": "actuated"
+ },
+ {
+  "scenario": "rush_profile",
+  "metric": "mean_stopped_time_per_exited_s",
+  "n": 6,
+  "mean_diff": -9.64,
+  "ci95": [
+   -17.02,
+   -3.39
+  ],
+  "share_better": 0.833,
+  "group": "mappo",
+  "reference": "actuated"
+ },
+ {
+  "scenario": "grid2x2/diagonal_cross",
+  "metric": "throughput_vph",
+  "n": 6,
+  "mean_diff": -52.44,
+  "ci95": [
+   -108.7,
+   8.0
+  ],
+  "share_better": 0.333,
+  "group": "mappo",
+  "reference": "actuated"
+ },
+ {
+  "scenario": "grid2x2/hotspot_nw",
+  "metric": "throughput_vph",
+  "n": 6,
+  "mean_diff": -83.78,
+  "ci95": [
+   -119.0,
+   -47.33
+  ],
+  "share_better": 0.0,
+  "group": "mappo",
+  "reference": "actuated"
+ },
+ {
+  "scenario": "grid2x2/hotspot_se",
+  "metric": "throughput_vph",
+  "n": 6,
+  "mean_diff": -101.0,
+  "ci95": [
+   -116.78,
+   -85.22
+  ],
+  "share_better": 0.0,
+  "group": "mappo",
+  "reference": "actuated"
+ },
+ {
+  "scenario": "grid2x2/tidal_ew",
+  "metric": "throughput_vph",
+  "n": 6,
+  "mean_diff": -75.33,
+  "ci95": [
+   -153.56,
+   -2.16
+  ],
+  "share_better": 0.167,
+  "group": "mappo",
+  "reference": "actuated"
+ },
+ {
+  "scenario": "heavy_balanced",
+  "metric": "throughput_vph",
+  "n": 6,
+  "mean_diff": -248.0,
+  "ci95": [
+   -316.11,
+   -192.33
+  ],
+  "share_better": 0.0,
+  "group": "mappo",
+  "reference": "actuated"
+ },
+ {
+  "scenario": "left_turn_heavy",
+  "metric": "throughput_vph",
+  "n": 6,
+  "mean_diff": -126.78,
+  "ci95": [
+   -166.44,
+   -88.22
+  ],
+  "share_better": 0.0,
+  "group": "mappo",
+  "reference": "actuated"
+ },
+ {
+  "scenario": "light_balanced",
+  "metric": "throughput_vph",
+  "n": 6,
+  "mean_diff": -2.22,
+  "ci95": [
+   -13.22,
+   9.33
+  ],
+  "share_better": 0.333,
+  "group": "mappo",
+  "reference": "actuated"
+ },
+ {
+  "scenario": "medium_balanced",
+  "metric": "throughput_vph",
+  "n": 6,
+  "mean_diff": 41.56,
+  "ci95": [
+   20.44,
+   69.11
+  ],
+  "share_better": 1.0,
+  "group": "mappo",
+  "reference": "actuated"
+ },
+ {
+  "scenario": "ns_dominant",
+  "metric": "throughput_vph",
+  "n": 6,
+  "mean_diff": 38.22,
+  "ci95": [
+   -6.11,
+   84.36
+  ],
+  "share_better": 0.833,
+  "group": "mappo",
+  "reference": "actuated"
+ },
+ {
+  "scenario": "pulse_surge",
+  "metric": "throughput_vph",
+  "n": 6,
+  "mean_diff": -20.0,
+  "ci95": [
+   -47.0,
+   8.22
+  ],
+  "share_better": 0.333,
+  "group": "mappo",
+  "reference": "actuated"
+ },
+ {
+  "scenario": "rush_profile",
+  "metric": "throughput_vph",
+  "n": 6,
+  "mean_diff": -7.56,
+  "ci95": [
+   -45.58,
+   28.22
+  ],
+  "share_better": 0.5,
+  "group": "mappo",
+  "reference": "actuated"
+ },
+ {
+  "scenario": "grid2x2/diagonal_cross",
+  "metric": "vehicles_unserved",
+  "n": 6,
+  "mean_diff": 12.11,
+  "ci95": [
+   -11.44,
+   33.94
+  ],
+  "share_better": 0.333,
+  "group": "mappo",
+  "reference": "actuated"
+ },
+ {
+  "scenario": "grid2x2/hotspot_nw",
+  "metric": "vehicles_unserved",
+  "n": 6,
+  "mean_diff": 4.11,
+  "ci95": [
+   -30.39,
+   30.17
+  ],
+  "share_better": 0.333,
+  "group": "mappo",
+  "reference": "actuated"
+ },
+ {
+  "scenario": "grid2x2/hotspot_se",
+  "metric": "vehicles_unserved",
+  "n": 6,
+  "mean_diff": 16.67,
+  "ci95": [
+   -3.11,
+   34.44
+  ],
+  "share_better": 0.333,
+  "group": "mappo",
+  "reference": "actuated"
+ },
+ {
+  "scenario": "grid2x2/tidal_ew",
+  "metric": "vehicles_unserved",
+  "n": 6,
+  "mean_diff": 47.17,
+  "ci95": [
+   26.22,
+   76.06
+  ],
+  "share_better": 0.0,
+  "group": "mappo",
+  "reference": "actuated"
+ },
+ {
+  "scenario": "heavy_balanced",
+  "metric": "vehicles_unserved",
+  "n": 6,
+  "mean_diff": 135.72,
+  "ci95": [
+   92.78,
+   176.42
+  ],
+  "share_better": 0.0,
+  "group": "mappo",
+  "reference": "actuated"
+ },
+ {
+  "scenario": "left_turn_heavy",
+  "metric": "vehicles_unserved",
+  "n": 6,
+  "mean_diff": 80.78,
+  "ci95": [
+   59.94,
+   97.5
+  ],
+  "share_better": 0.0,
+  "group": "mappo",
+  "reference": "actuated"
+ },
+ {
+  "scenario": "light_balanced",
+  "metric": "vehicles_unserved",
+  "n": 6,
+  "mean_diff": 4.17,
+  "ci95": [
+   -0.56,
+   8.56
+  ],
+  "share_better": 0.333,
+  "group": "mappo",
+  "reference": "actuated"
+ },
+ {
+  "scenario": "medium_balanced",
+  "metric": "vehicles_unserved",
+  "n": 6,
+  "mean_diff": -15.44,
+  "ci95": [
+   -26.11,
+   -6.22
+  ],
+  "share_better": 0.833,
+  "group": "mappo",
+  "reference": "actuated"
+ },
+ {
+  "scenario": "ns_dominant",
+  "metric": "vehicles_unserved",
+  "n": 6,
+  "mean_diff": -17.83,
+  "ci95": [
+   -39.72,
+   2.37
+  ],
+  "share_better": 0.833,
+  "group": "mappo",
+  "reference": "actuated"
+ },
+ {
+  "scenario": "pulse_surge",
+  "metric": "vehicles_unserved",
+  "n": 6,
+  "mean_diff": 2.72,
+  "ci95": [
+   0.11,
+   5.06
+  ],
+  "share_better": 0.167,
+  "group": "mappo",
+  "reference": "actuated"
+ },
+ {
+  "scenario": "rush_profile",
+  "metric": "vehicles_unserved",
+  "n": 6,
+  "mean_diff": 11.78,
+  "ci95": [
+   6.78,
+   16.39
+  ],
+  "share_better": 0.0,
+  "group": "mappo",
+  "reference": "actuated"
+ },
+ {
+  "scenario": "grid2x2/diagonal_cross",
+  "metric": "mean_total_queue",
+  "n": 6,
+  "mean_diff": 2.7,
+  "ci95": [
+   -0.54,
+   7.2
+  ],
+  "share_better": 0.5,
+  "group": "mappo",
+  "reference": "actuated"
+ },
+ {
+  "scenario": "grid2x2/hotspot_nw",
+  "metric": "mean_total_queue",
+  "n": 6,
+  "mean_diff": 1.4,
+  "ci95": [
+   -5.39,
+   7.03
+  ],
+  "share_better": 0.167,
+  "group": "mappo",
+  "reference": "actuated"
+ },
+ {
+  "scenario": "grid2x2/hotspot_se",
+  "metric": "mean_total_queue",
+  "n": 6,
+  "mean_diff": -8.47,
+  "ci95": [
+   -12.2,
+   -4.93
+  ],
+  "share_better": 1.0,
+  "group": "mappo",
+  "reference": "actuated"
+ },
+ {
+  "scenario": "grid2x2/tidal_ew",
+  "metric": "mean_total_queue",
+  "n": 6,
+  "mean_diff": 13.63,
+  "ci95": [
+   9.26,
+   17.81
+  ],
+  "share_better": 0.0,
+  "group": "mappo",
+  "reference": "actuated"
+ },
+ {
+  "scenario": "heavy_balanced",
+  "metric": "mean_total_queue",
+  "n": 6,
+  "mean_diff": 12.31,
+  "ci95": [
+   7.25,
+   17.43
+  ],
+  "share_better": 0.0,
+  "group": "mappo",
+  "reference": "actuated"
+ },
+ {
+  "scenario": "left_turn_heavy",
+  "metric": "mean_total_queue",
+  "n": 6,
+  "mean_diff": 7.39,
+  "ci95": [
+   3.41,
+   12.41
+  ],
+  "share_better": 0.0,
+  "group": "mappo",
+  "reference": "actuated"
+ },
+ {
+  "scenario": "light_balanced",
+  "metric": "mean_total_queue",
+  "n": 6,
+  "mean_diff": 4.14,
+  "ci95": [
+   3.44,
+   4.88
+  ],
+  "share_better": 0.0,
+  "group": "mappo",
+  "reference": "actuated"
+ },
+ {
+  "scenario": "medium_balanced",
+  "metric": "mean_total_queue",
+  "n": 6,
+  "mean_diff": -13.36,
+  "ci95": [
+   -16.31,
+   -10.33
+  ],
+  "share_better": 1.0,
+  "group": "mappo",
+  "reference": "actuated"
+ },
+ {
+  "scenario": "ns_dominant",
+  "metric": "mean_total_queue",
+  "n": 6,
+  "mean_diff": -10.49,
+  "ci95": [
+   -16.49,
+   -4.36
+  ],
+  "share_better": 0.833,
+  "group": "mappo",
+  "reference": "actuated"
+ },
+ {
+  "scenario": "pulse_surge",
+  "metric": "mean_total_queue",
+  "n": 6,
+  "mean_diff": -3.59,
+  "ci95": [
+   -5.39,
+   -1.53
+  ],
+  "share_better": 0.833,
+  "group": "mappo",
+  "reference": "actuated"
+ },
+ {
+  "scenario": "rush_profile",
+  "metric": "mean_total_queue",
+  "n": 6,
+  "mean_diff": 0.29,
+  "ci95": [
+   -3.56,
+   3.7
+  ],
+  "share_better": 0.5,
+  "group": "mappo",
+  "reference": "actuated"
+ },
+ {
+  "scenario": "grid2x2/diagonal_cross",
+  "metric": "return",
+  "n": 6,
+  "mean_diff": 1.96,
+  "ci95": [
+   -279.13,
+   243.04
+  ],
+  "share_better": 0.5,
+  "group": "mappo",
+  "reference": "zero_shot"
+ },
+ {
+  "scenario": "grid2x2/hotspot_nw",
+  "metric": "return",
+  "n": 6,
+  "mean_diff": 1102.19,
+  "ci95": [
+   752.66,
+   1486.41
+  ],
+  "share_better": 1.0,
+  "group": "mappo",
+  "reference": "zero_shot"
+ },
+ {
+  "scenario": "grid2x2/hotspot_se",
+  "metric": "return",
+  "n": 6,
+  "mean_diff": -210.26,
+  "ci95": [
+   -361.35,
+   -80.07
+  ],
+  "share_better": 0.0,
+  "group": "mappo",
+  "reference": "zero_shot"
+ },
+ {
+  "scenario": "grid2x2/tidal_ew",
+  "metric": "return",
+  "n": 6,
+  "mean_diff": -303.9,
+  "ci95": [
+   -783.64,
+   148.84
+  ],
+  "share_better": 0.333,
+  "group": "mappo",
+  "reference": "zero_shot"
+ },
+ {
+  "scenario": "heavy_balanced",
+  "metric": "return",
+  "n": 6,
+  "mean_diff": -1245.08,
+  "ci95": [
+   -2004.26,
+   -510.27
+  ],
+  "share_better": 0.167,
+  "group": "mappo",
+  "reference": "zero_shot"
+ },
+ {
+  "scenario": "left_turn_heavy",
+  "metric": "return",
+  "n": 6,
+  "mean_diff": -147.03,
+  "ci95": [
+   -623.29,
+   341.41
+  ],
+  "share_better": 0.5,
+  "group": "mappo",
+  "reference": "zero_shot"
+ },
+ {
+  "scenario": "light_balanced",
+  "metric": "return",
+  "n": 6,
+  "mean_diff": -47.66,
+  "ci95": [
+   -79.06,
+   -21.25
+  ],
+  "share_better": 0.0,
+  "group": "mappo",
+  "reference": "zero_shot"
+ },
+ {
+  "scenario": "medium_balanced",
+  "metric": "return",
+  "n": 6,
+  "mean_diff": -187.36,
+  "ci95": [
+   -310.5,
+   -72.63
+  ],
+  "share_better": 0.167,
+  "group": "mappo",
+  "reference": "zero_shot"
+ },
+ {
+  "scenario": "ns_dominant",
+  "metric": "return",
+  "n": 6,
+  "mean_diff": -176.97,
+  "ci95": [
+   -397.0,
+   104.72
+  ],
+  "share_better": 0.167,
+  "group": "mappo",
+  "reference": "zero_shot"
+ },
+ {
+  "scenario": "pulse_surge",
+  "metric": "return",
+  "n": 6,
+  "mean_diff": -49.21,
+  "ci95": [
+   -148.4,
+   57.46
+  ],
+  "share_better": 0.5,
+  "group": "mappo",
+  "reference": "zero_shot"
+ },
+ {
+  "scenario": "rush_profile",
+  "metric": "return",
+  "n": 6,
+  "mean_diff": -352.95,
+  "ci95": [
+   -444.55,
+   -279.97
+  ],
+  "share_better": 0.0,
+  "group": "mappo",
+  "reference": "zero_shot"
+ },
+ {
+  "scenario": "grid2x2/diagonal_cross",
+  "metric": "mean_travel_time_s",
+  "n": 6,
+  "mean_diff": 1.68,
+  "ci95": [
+   -2.02,
+   4.57
+  ],
+  "share_better": 0.167,
+  "group": "mappo",
+  "reference": "zero_shot"
+ },
+ {
+  "scenario": "grid2x2/hotspot_nw",
+  "metric": "mean_travel_time_s",
+  "n": 6,
+  "mean_diff": 13.79,
+  "ci95": [
+   7.51,
+   20.46
+  ],
+  "share_better": 0.0,
+  "group": "mappo",
+  "reference": "zero_shot"
+ },
+ {
+  "scenario": "grid2x2/hotspot_se",
+  "metric": "mean_travel_time_s",
+  "n": 6,
+  "mean_diff": 8.14,
+  "ci95": [
+   3.31,
+   13.41
+  ],
+  "share_better": 0.0,
+  "group": "mappo",
+  "reference": "zero_shot"
+ },
+ {
+  "scenario": "grid2x2/tidal_ew",
+  "metric": "mean_travel_time_s",
+  "n": 6,
+  "mean_diff": 9.65,
+  "ci95": [
+   2.05,
+   17.84
+  ],
+  "share_better": 0.167,
+  "group": "mappo",
+  "reference": "zero_shot"
+ },
+ {
+  "scenario": "heavy_balanced",
+  "metric": "mean_travel_time_s",
+  "n": 6,
+  "mean_diff": 18.37,
+  "ci95": [
+   10.6,
+   26.18
+  ],
+  "share_better": 0.0,
+  "group": "mappo",
+  "reference": "zero_shot"
+ },
+ {
+  "scenario": "left_turn_heavy",
+  "metric": "mean_travel_time_s",
+  "n": 6,
+  "mean_diff": 11.4,
+  "ci95": [
+   4.59,
+   18.29
+  ],
+  "share_better": 0.0,
+  "group": "mappo",
+  "reference": "zero_shot"
+ },
+ {
+  "scenario": "light_balanced",
+  "metric": "mean_travel_time_s",
+  "n": 6,
+  "mean_diff": 4.43,
+  "ci95": [
+   2.21,
+   6.87
+  ],
+  "share_better": 0.0,
+  "group": "mappo",
+  "reference": "zero_shot"
+ },
+ {
+  "scenario": "medium_balanced",
+  "metric": "mean_travel_time_s",
+  "n": 6,
+  "mean_diff": 4.94,
+  "ci95": [
+   -0.12,
+   10.81
+  ],
+  "share_better": 0.333,
+  "group": "mappo",
+  "reference": "zero_shot"
+ },
+ {
+  "scenario": "ns_dominant",
+  "metric": "mean_travel_time_s",
+  "n": 6,
+  "mean_diff": 7.09,
+  "ci95": [
+   -1.9,
+   15.48
+  ],
+  "share_better": 0.167,
+  "group": "mappo",
+  "reference": "zero_shot"
+ },
+ {
+  "scenario": "pulse_surge",
+  "metric": "mean_travel_time_s",
+  "n": 6,
+  "mean_diff": 4.09,
+  "ci95": [
+   -1.31,
+   9.38
+  ],
+  "share_better": 0.5,
+  "group": "mappo",
+  "reference": "zero_shot"
+ },
+ {
+  "scenario": "rush_profile",
+  "metric": "mean_travel_time_s",
+  "n": 6,
+  "mean_diff": 15.58,
+  "ci95": [
+   12.73,
+   19.03
+  ],
+  "share_better": 0.0,
+  "group": "mappo",
+  "reference": "zero_shot"
+ },
+ {
+  "scenario": "grid2x2/diagonal_cross",
+  "metric": "mean_stopped_time_per_exited_s",
+  "n": 6,
+  "mean_diff": 3.42,
+  "ci95": [
+   1.21,
+   5.48
+  ],
+  "share_better": 0.167,
+  "group": "mappo",
+  "reference": "zero_shot"
+ },
+ {
+  "scenario": "grid2x2/hotspot_nw",
+  "metric": "mean_stopped_time_per_exited_s",
+  "n": 6,
+  "mean_diff": 10.62,
+  "ci95": [
+   7.05,
+   14.58
+  ],
+  "share_better": 0.0,
+  "group": "mappo",
+  "reference": "zero_shot"
+ },
+ {
+  "scenario": "grid2x2/hotspot_se",
+  "metric": "mean_stopped_time_per_exited_s",
+  "n": 6,
+  "mean_diff": 7.16,
+  "ci95": [
+   4.24,
+   10.1
+  ],
+  "share_better": 0.0,
+  "group": "mappo",
+  "reference": "zero_shot"
+ },
+ {
+  "scenario": "grid2x2/tidal_ew",
+  "metric": "mean_stopped_time_per_exited_s",
+  "n": 6,
+  "mean_diff": 8.63,
+  "ci95": [
+   2.5,
+   15.12
+  ],
+  "share_better": 0.167,
+  "group": "mappo",
+  "reference": "zero_shot"
+ },
+ {
+  "scenario": "heavy_balanced",
+  "metric": "mean_stopped_time_per_exited_s",
+  "n": 6,
+  "mean_diff": 16.46,
+  "ci95": [
+   11.91,
+   21.44
+  ],
+  "share_better": 0.0,
+  "group": "mappo",
+  "reference": "zero_shot"
+ },
+ {
+  "scenario": "left_turn_heavy",
+  "metric": "mean_stopped_time_per_exited_s",
+  "n": 6,
+  "mean_diff": 11.53,
+  "ci95": [
+   6.84,
+   16.23
+  ],
+  "share_better": 0.0,
+  "group": "mappo",
+  "reference": "zero_shot"
+ },
+ {
+  "scenario": "light_balanced",
+  "metric": "mean_stopped_time_per_exited_s",
+  "n": 6,
+  "mean_diff": 3.95,
+  "ci95": [
+   2.04,
+   6.23
+  ],
+  "share_better": 0.0,
+  "group": "mappo",
+  "reference": "zero_shot"
+ },
+ {
+  "scenario": "medium_balanced",
+  "metric": "mean_stopped_time_per_exited_s",
+  "n": 6,
+  "mean_diff": 4.83,
+  "ci95": [
+   0.95,
+   9.18
+  ],
+  "share_better": 0.167,
+  "group": "mappo",
+  "reference": "zero_shot"
+ },
+ {
+  "scenario": "ns_dominant",
+  "metric": "mean_stopped_time_per_exited_s",
+  "n": 6,
+  "mean_diff": 7.31,
+  "ci95": [
+   1.73,
+   12.54
+  ],
+  "share_better": 0.167,
+  "group": "mappo",
+  "reference": "zero_shot"
+ },
+ {
+  "scenario": "pulse_surge",
+  "metric": "mean_stopped_time_per_exited_s",
+  "n": 6,
+  "mean_diff": 4.11,
+  "ci95": [
+   0.58,
+   7.55
+  ],
+  "share_better": 0.5,
+  "group": "mappo",
+  "reference": "zero_shot"
+ },
+ {
+  "scenario": "rush_profile",
+  "metric": "mean_stopped_time_per_exited_s",
+  "n": 6,
+  "mean_diff": 13.25,
+  "ci95": [
+   10.99,
+   15.89
+  ],
+  "share_better": 0.0,
+  "group": "mappo",
+  "reference": "zero_shot"
+ },
+ {
+  "scenario": "grid2x2/diagonal_cross",
+  "metric": "throughput_vph",
+  "n": 6,
+  "mean_diff": -48.11,
+  "ci95": [
+   -94.46,
+   -16.0
+  ],
+  "share_better": 0.0,
+  "group": "mappo",
+  "reference": "zero_shot"
+ },
+ {
+  "scenario": "grid2x2/hotspot_nw",
+  "metric": "throughput_vph",
+  "n": 6,
+  "mean_diff": 95.89,
+  "ci95": [
+   47.32,
+   148.0
+  ],
+  "share_better": 1.0,
+  "group": "mappo",
+  "reference": "zero_shot"
+ },
+ {
+  "scenario": "grid2x2/hotspot_se",
+  "metric": "throughput_vph",
+  "n": 6,
+  "mean_diff": -53.67,
+  "ci95": [
+   -81.33,
+   -27.44
+  ],
+  "share_better": 0.0,
+  "group": "mappo",
+  "reference": "zero_shot"
+ },
+ {
+  "scenario": "grid2x2/tidal_ew",
+  "metric": "throughput_vph",
+  "n": 6,
+  "mean_diff": -44.0,
+  "ci95": [
+   -86.67,
+   0.36
+  ],
+  "share_better": 0.167,
+  "group": "mappo",
+  "reference": "zero_shot"
+ },
+ {
+  "scenario": "heavy_balanced",
+  "metric": "throughput_vph",
+  "n": 6,
+  "mean_diff": -129.0,
+  "ci95": [
+   -197.37,
+   -61.11
+  ],
+  "share_better": 0.0,
+  "group": "mappo",
+  "reference": "zero_shot"
+ },
+ {
+  "scenario": "left_turn_heavy",
+  "metric": "throughput_vph",
+  "n": 6,
+  "mean_diff": -4.78,
+  "ci95": [
+   -80.67,
+   71.22
+  ],
+  "share_better": 0.333,
+  "group": "mappo",
+  "reference": "zero_shot"
+ },
+ {
+  "scenario": "light_balanced",
+  "metric": "throughput_vph",
+  "n": 6,
+  "mean_diff": -2.56,
+  "ci95": [
+   -9.44,
+   3.22
+  ],
+  "share_better": 0.5,
+  "group": "mappo",
+  "reference": "zero_shot"
+ },
+ {
+  "scenario": "medium_balanced",
+  "metric": "throughput_vph",
+  "n": 6,
+  "mean_diff": -34.11,
+  "ci95": [
+   -70.0,
+   5.44
+  ],
+  "share_better": 0.333,
+  "group": "mappo",
+  "reference": "zero_shot"
+ },
+ {
+  "scenario": "ns_dominant",
+  "metric": "throughput_vph",
+  "n": 6,
+  "mean_diff": -68.11,
+  "ci95": [
+   -110.11,
+   -28.66
+  ],
+  "share_better": 0.0,
+  "group": "mappo",
+  "reference": "zero_shot"
+ },
+ {
+  "scenario": "pulse_surge",
+  "metric": "throughput_vph",
+  "n": 6,
+  "mean_diff": -39.0,
+  "ci95": [
+   -73.56,
+   -7.67
+  ],
+  "share_better": 0.167,
+  "group": "mappo",
+  "reference": "zero_shot"
+ },
+ {
+  "scenario": "rush_profile",
+  "metric": "throughput_vph",
+  "n": 6,
+  "mean_diff": -5.89,
+  "ci95": [
+   -30.89,
+   18.22
+  ],
+  "share_better": 0.667,
+  "group": "mappo",
+  "reference": "zero_shot"
+ },
+ {
+  "scenario": "grid2x2/diagonal_cross",
+  "metric": "vehicles_unserved",
+  "n": 6,
+  "mean_diff": 0.44,
+  "ci95": [
+   -23.62,
+   27.56
+  ],
+  "share_better": 0.5,
+  "group": "mappo",
+  "reference": "zero_shot"
+ },
+ {
+  "scenario": "grid2x2/hotspot_nw",
+  "metric": "vehicles_unserved",
+  "n": 6,
+  "mean_diff": -81.39,
+  "ci95": [
+   -96.94,
+   -67.78
+  ],
+  "share_better": 1.0,
+  "group": "mappo",
+  "reference": "zero_shot"
+ },
+ {
+  "scenario": "grid2x2/hotspot_se",
+  "metric": "vehicles_unserved",
+  "n": 6,
+  "mean_diff": 21.0,
+  "ci95": [
+   -1.45,
+   48.74
+  ],
+  "share_better": 0.333,
+  "group": "mappo",
+  "reference": "zero_shot"
+ },
+ {
+  "scenario": "grid2x2/tidal_ew",
+  "metric": "vehicles_unserved",
+  "n": 6,
+  "mean_diff": 35.5,
+  "ci95": [
+   11.72,
+   58.56
+  ],
+  "share_better": 0.167,
+  "group": "mappo",
+  "reference": "zero_shot"
+ },
+ {
+  "scenario": "heavy_balanced",
+  "metric": "vehicles_unserved",
+  "n": 6,
+  "mean_diff": 83.39,
+  "ci95": [
+   20.39,
+   138.39
+  ],
+  "share_better": 0.167,
+  "group": "mappo",
+  "reference": "zero_shot"
+ },
+ {
+  "scenario": "left_turn_heavy",
+  "metric": "vehicles_unserved",
+  "n": 6,
+  "mean_diff": -5.39,
+  "ci95": [
+   -42.33,
+   31.17
+  ],
+  "share_better": 0.5,
+  "group": "mappo",
+  "reference": "zero_shot"
+ },
+ {
+  "scenario": "light_balanced",
+  "metric": "vehicles_unserved",
+  "n": 6,
+  "mean_diff": -0.5,
+  "ci95": [
+   -3.17,
+   2.22
+  ],
+  "share_better": 0.5,
+  "group": "mappo",
+  "reference": "zero_shot"
+ },
+ {
+  "scenario": "medium_balanced",
+  "metric": "vehicles_unserved",
+  "n": 6,
+  "mean_diff": 21.89,
+  "ci95": [
+   9.89,
+   33.67
+  ],
+  "share_better": 0.167,
+  "group": "mappo",
+  "reference": "zero_shot"
+ },
+ {
+  "scenario": "ns_dominant",
+  "metric": "vehicles_unserved",
+  "n": 6,
+  "mean_diff": 11.83,
+  "ci95": [
+   -3.73,
+   24.89
+  ],
+  "share_better": 0.167,
+  "group": "mappo",
+  "reference": "zero_shot"
+ },
+ {
+  "scenario": "pulse_surge",
+  "metric": "vehicles_unserved",
+  "n": 6,
+  "mean_diff": 4.06,
+  "ci95": [
+   2.11,
+   6.0
+  ],
+  "share_better": 0.0,
+  "group": "mappo",
+  "reference": "zero_shot"
+ },
+ {
+  "scenario": "rush_profile",
+  "metric": "vehicles_unserved",
+  "n": 6,
+  "mean_diff": 14.78,
+  "ci95": [
+   8.5,
+   20.22
+  ],
+  "share_better": 0.0,
+  "group": "mappo",
+  "reference": "zero_shot"
+ },
+ {
+  "scenario": "grid2x2/diagonal_cross",
+  "metric": "mean_total_queue",
+  "n": 6,
+  "mean_diff": 4.76,
+  "ci95": [
+   0.36,
+   8.11
+  ],
+  "share_better": 0.167,
+  "group": "mappo",
+  "reference": "zero_shot"
+ },
+ {
+  "scenario": "grid2x2/hotspot_nw",
+  "metric": "mean_total_queue",
+  "n": 6,
+  "mean_diff": 1.04,
+  "ci95": [
+   -1.52,
+   3.45
+  ],
+  "share_better": 0.333,
+  "group": "mappo",
+  "reference": "zero_shot"
+ },
+ {
+  "scenario": "grid2x2/hotspot_se",
+  "metric": "mean_total_queue",
+  "n": 6,
+  "mean_diff": 7.62,
+  "ci95": [
+   5.51,
+   9.66
+  ],
+  "share_better": 0.0,
+  "group": "mappo",
+  "reference": "zero_shot"
+ },
+ {
+  "scenario": "grid2x2/tidal_ew",
+  "metric": "mean_total_queue",
+  "n": 6,
+  "mean_diff": 12.44,
+  "ci95": [
+   4.67,
+   20.32
+  ],
+  "share_better": 0.167,
+  "group": "mappo",
+  "reference": "zero_shot"
+ },
+ {
+  "scenario": "heavy_balanced",
+  "metric": "mean_total_queue",
+  "n": 6,
+  "mean_diff": 24.53,
+  "ci95": [
+   18.74,
+   30.35
+  ],
+  "share_better": 0.0,
+  "group": "mappo",
+  "reference": "zero_shot"
+ },
+ {
+  "scenario": "left_turn_heavy",
+  "metric": "mean_total_queue",
+  "n": 6,
+  "mean_diff": 9.08,
+  "ci95": [
+   5.19,
+   12.78
+  ],
+  "share_better": 0.0,
+  "group": "mappo",
+  "reference": "zero_shot"
+ },
+ {
+  "scenario": "light_balanced",
+  "metric": "mean_total_queue",
+  "n": 6,
+  "mean_diff": 1.32,
+  "ci95": [
+   0.59,
+   2.19
+  ],
+  "share_better": 0.0,
+  "group": "mappo",
+  "reference": "zero_shot"
+ },
+ {
+  "scenario": "medium_balanced",
+  "metric": "mean_total_queue",
+  "n": 6,
+  "mean_diff": 5.02,
+  "ci95": [
+   1.94,
+   8.37
+  ],
+  "share_better": 0.0,
+  "group": "mappo",
+  "reference": "zero_shot"
+ },
+ {
+  "scenario": "ns_dominant",
+  "metric": "mean_total_queue",
+  "n": 6,
+  "mean_diff": 5.8,
+  "ci95": [
+   -0.44,
+   10.97
+  ],
+  "share_better": 0.167,
+  "group": "mappo",
+  "reference": "zero_shot"
+ },
+ {
+  "scenario": "pulse_surge",
+  "metric": "mean_total_queue",
+  "n": 6,
+  "mean_diff": 1.53,
+  "ci95": [
+   -1.16,
+   4.08
+  ],
+  "share_better": 0.5,
+  "group": "mappo",
+  "reference": "zero_shot"
+ },
+ {
+  "scenario": "rush_profile",
+  "metric": "mean_total_queue",
+  "n": 6,
+  "mean_diff": 9.76,
+  "ci95": [
+   7.72,
+   11.83
+  ],
+  "share_better": 0.0,
+  "group": "mappo",
+  "reference": "zero_shot"
+ },
+ {
+  "scenario": "grid2x2/diagonal_cross",
+  "metric": "return",
+  "n": 6,
+  "mean_diff": 598.29,
+  "ci95": [
+   492.17,
+   682.6
+  ],
+  "share_better": 1.0,
+  "group": "mappo",
+  "reference": "ippo"
+ },
+ {
+  "scenario": "grid2x2/hotspot_nw",
+  "metric": "return",
+  "n": 6,
+  "mean_diff": 324.13,
+  "ci95": [
+   1.48,
+   598.69
+  ],
+  "share_better": 0.833,
+  "group": "mappo",
+  "reference": "ippo"
+ },
+ {
+  "scenario": "grid2x2/hotspot_se",
+  "metric": "return",
+  "n": 6,
+  "mean_diff": 292.29,
+  "ci95": [
+   0.24,
+   578.01
+  ],
+  "share_better": 0.667,
+  "group": "mappo",
+  "reference": "ippo"
+ },
+ {
+  "scenario": "grid2x2/tidal_ew",
+  "metric": "return",
+  "n": 6,
+  "mean_diff": 999.74,
+  "ci95": [
+   682.46,
+   1332.92
+  ],
+  "share_better": 1.0,
+  "group": "mappo",
+  "reference": "ippo"
+ },
+ {
+  "scenario": "heavy_balanced",
+  "metric": "return",
+  "n": 6,
+  "mean_diff": 984.57,
+  "ci95": [
+   334.15,
+   1714.64
+  ],
+  "share_better": 0.833,
+  "group": "mappo",
+  "reference": "ippo"
+ },
+ {
+  "scenario": "left_turn_heavy",
+  "metric": "return",
+  "n": 6,
+  "mean_diff": 624.19,
+  "ci95": [
+   131.19,
+   1055.77
+  ],
+  "share_better": 0.833,
+  "group": "mappo",
+  "reference": "ippo"
+ },
+ {
+  "scenario": "light_balanced",
+  "metric": "return",
+  "n": 6,
+  "mean_diff": -6.89,
+  "ci95": [
+   -53.75,
+   39.85
+  ],
+  "share_better": 0.333,
+  "group": "mappo",
+  "reference": "ippo"
+ },
+ {
+  "scenario": "medium_balanced",
+  "metric": "return",
+  "n": 6,
+  "mean_diff": 140.59,
+  "ci95": [
+   -5.47,
+   301.28
+  ],
+  "share_better": 0.667,
+  "group": "mappo",
+  "reference": "ippo"
+ },
+ {
+  "scenario": "ns_dominant",
+  "metric": "return",
+  "n": 6,
+  "mean_diff": 612.66,
+  "ci95": [
+   417.56,
+   802.37
+  ],
+  "share_better": 1.0,
+  "group": "mappo",
+  "reference": "ippo"
+ },
+ {
+  "scenario": "pulse_surge",
+  "metric": "return",
+  "n": 6,
+  "mean_diff": 126.01,
+  "ci95": [
+   37.06,
+   209.75
+  ],
+  "share_better": 0.833,
+  "group": "mappo",
+  "reference": "ippo"
+ },
+ {
+  "scenario": "rush_profile",
+  "metric": "return",
+  "n": 6,
+  "mean_diff": 171.44,
+  "ci95": [
+   28.72,
+   299.44
+  ],
+  "share_better": 0.833,
+  "group": "mappo",
+  "reference": "ippo"
+ },
+ {
+  "scenario": "grid2x2/diagonal_cross",
+  "metric": "mean_travel_time_s",
+  "n": 6,
+  "mean_diff": -15.05,
+  "ci95": [
+   -19.08,
+   -11.27
+  ],
+  "share_better": 1.0,
+  "group": "mappo",
+  "reference": "ippo"
+ },
+ {
+  "scenario": "grid2x2/hotspot_nw",
+  "metric": "mean_travel_time_s",
+  "n": 6,
+  "mean_diff": -9.77,
+  "ci95": [
+   -15.39,
+   -4.23
+  ],
+  "share_better": 1.0,
+  "group": "mappo",
+  "reference": "ippo"
+ },
+ {
+  "scenario": "grid2x2/hotspot_se",
+  "metric": "mean_travel_time_s",
+  "n": 6,
+  "mean_diff": -15.62,
+  "ci95": [
+   -24.76,
+   -9.05
+  ],
+  "share_better": 1.0,
+  "group": "mappo",
+  "reference": "ippo"
+ },
+ {
+  "scenario": "grid2x2/tidal_ew",
+  "metric": "mean_travel_time_s",
+  "n": 6,
+  "mean_diff": -14.04,
+  "ci95": [
+   -24.9,
+   -3.18
+  ],
+  "share_better": 0.833,
+  "group": "mappo",
+  "reference": "ippo"
+ },
+ {
+  "scenario": "heavy_balanced",
+  "metric": "mean_travel_time_s",
+  "n": 6,
+  "mean_diff": 5.46,
+  "ci95": [
+   -0.59,
+   11.14
+  ],
+  "share_better": 0.333,
+  "group": "mappo",
+  "reference": "ippo"
+ },
+ {
+  "scenario": "left_turn_heavy",
+  "metric": "mean_travel_time_s",
+  "n": 6,
+  "mean_diff": -7.82,
+  "ci95": [
+   -18.23,
+   0.82
+  ],
+  "share_better": 0.833,
+  "group": "mappo",
+  "reference": "ippo"
+ },
+ {
+  "scenario": "light_balanced",
+  "metric": "mean_travel_time_s",
+  "n": 6,
+  "mean_diff": 1.2,
+  "ci95": [
+   -2.55,
+   4.83
+  ],
+  "share_better": 0.333,
+  "group": "mappo",
+  "reference": "ippo"
+ },
+ {
+  "scenario": "medium_balanced",
+  "metric": "mean_travel_time_s",
+  "n": 6,
+  "mean_diff": -4.81,
+  "ci95": [
+   -9.44,
+   -0.25
+  ],
+  "share_better": 0.667,
+  "group": "mappo",
+  "reference": "ippo"
+ },
+ {
+  "scenario": "ns_dominant",
+  "metric": "mean_travel_time_s",
+  "n": 6,
+  "mean_diff": -13.47,
+  "ci95": [
+   -20.69,
+   -5.79
+  ],
+  "share_better": 0.833,
+  "group": "mappo",
+  "reference": "ippo"
+ },
+ {
+  "scenario": "pulse_surge",
+  "metric": "mean_travel_time_s",
+  "n": 6,
+  "mean_diff": -6.87,
+  "ci95": [
+   -12.23,
+   -0.97
+  ],
+  "share_better": 0.833,
+  "group": "mappo",
+  "reference": "ippo"
+ },
+ {
+  "scenario": "rush_profile",
+  "metric": "mean_travel_time_s",
+  "n": 6,
+  "mean_diff": -6.12,
+  "ci95": [
+   -8.82,
+   -3.19
+  ],
+  "share_better": 1.0,
+  "group": "mappo",
+  "reference": "ippo"
+ },
+ {
+  "scenario": "grid2x2/diagonal_cross",
+  "metric": "mean_stopped_time_per_exited_s",
+  "n": 6,
+  "mean_diff": -12.55,
+  "ci95": [
+   -15.38,
+   -9.73
+  ],
+  "share_better": 1.0,
+  "group": "mappo",
+  "reference": "ippo"
+ },
+ {
+  "scenario": "grid2x2/hotspot_nw",
+  "metric": "mean_stopped_time_per_exited_s",
+  "n": 6,
+  "mean_diff": -5.86,
+  "ci95": [
+   -10.6,
+   -1.88
+  ],
+  "share_better": 0.833,
+  "group": "mappo",
+  "reference": "ippo"
+ },
+ {
+  "scenario": "grid2x2/hotspot_se",
+  "metric": "mean_stopped_time_per_exited_s",
+  "n": 6,
+  "mean_diff": -12.59,
+  "ci95": [
+   -18.78,
+   -8.27
+  ],
+  "share_better": 1.0,
+  "group": "mappo",
+  "reference": "ippo"
+ },
+ {
+  "scenario": "grid2x2/tidal_ew",
+  "metric": "mean_stopped_time_per_exited_s",
+  "n": 6,
+  "mean_diff": -11.51,
+  "ci95": [
+   -19.7,
+   -3.77
+  ],
+  "share_better": 0.833,
+  "group": "mappo",
+  "reference": "ippo"
+ },
+ {
+  "scenario": "heavy_balanced",
+  "metric": "mean_stopped_time_per_exited_s",
+  "n": 6,
+  "mean_diff": 1.79,
+  "ci95": [
+   -2.38,
+   6.15
+  ],
+  "share_better": 0.5,
+  "group": "mappo",
+  "reference": "ippo"
+ },
+ {
+  "scenario": "left_turn_heavy",
+  "metric": "mean_stopped_time_per_exited_s",
+  "n": 6,
+  "mean_diff": -9.64,
+  "ci95": [
+   -17.78,
+   -2.8
+  ],
+  "share_better": 0.833,
+  "group": "mappo",
+  "reference": "ippo"
+ },
+ {
+  "scenario": "light_balanced",
+  "metric": "mean_stopped_time_per_exited_s",
+  "n": 6,
+  "mean_diff": 0.98,
+  "ci95": [
+   -2.31,
+   4.22
+  ],
+  "share_better": 0.333,
+  "group": "mappo",
+  "reference": "ippo"
+ },
+ {
+  "scenario": "medium_balanced",
+  "metric": "mean_stopped_time_per_exited_s",
+  "n": 6,
+  "mean_diff": -4.45,
+  "ci95": [
+   -8.44,
+   -0.72
+  ],
+  "share_better": 0.667,
+  "group": "mappo",
+  "reference": "ippo"
+ },
+ {
+  "scenario": "ns_dominant",
+  "metric": "mean_stopped_time_per_exited_s",
+  "n": 6,
+  "mean_diff": -11.87,
+  "ci95": [
+   -16.55,
+   -6.26
+  ],
+  "share_better": 1.0,
+  "group": "mappo",
+  "reference": "ippo"
+ },
+ {
+  "scenario": "pulse_surge",
+  "metric": "mean_stopped_time_per_exited_s",
+  "n": 6,
+  "mean_diff": -5.26,
+  "ci95": [
+   -9.02,
+   -1.29
+  ],
+  "share_better": 0.833,
+  "group": "mappo",
+  "reference": "ippo"
+ },
+ {
+  "scenario": "rush_profile",
+  "metric": "mean_stopped_time_per_exited_s",
+  "n": 6,
+  "mean_diff": -5.72,
+  "ci95": [
+   -7.98,
+   -3.04
+  ],
+  "share_better": 1.0,
+  "group": "mappo",
+  "reference": "ippo"
+ },
+ {
+  "scenario": "grid2x2/diagonal_cross",
+  "metric": "throughput_vph",
+  "n": 6,
+  "mean_diff": 48.11,
+  "ci95": [
+   16.1,
+   79.44
+  ],
+  "share_better": 0.833,
+  "group": "mappo",
+  "reference": "ippo"
+ },
+ {
+  "scenario": "grid2x2/hotspot_nw",
+  "metric": "throughput_vph",
+  "n": 6,
+  "mean_diff": 41.67,
+  "ci95": [
+   4.11,
+   83.78
+  ],
+  "share_better": 0.667,
+  "group": "mappo",
+  "reference": "ippo"
+ },
+ {
+  "scenario": "grid2x2/hotspot_se",
+  "metric": "throughput_vph",
+  "n": 6,
+  "mean_diff": 19.67,
+  "ci95": [
+   -13.57,
+   52.67
+  ],
+  "share_better": 0.667,
+  "group": "mappo",
+  "reference": "ippo"
+ },
+ {
+  "scenario": "grid2x2/tidal_ew",
+  "metric": "throughput_vph",
+  "n": 6,
+  "mean_diff": 120.33,
+  "ci95": [
+   90.11,
+   150.89
+  ],
+  "share_better": 1.0,
+  "group": "mappo",
+  "reference": "ippo"
+ },
+ {
+  "scenario": "heavy_balanced",
+  "metric": "throughput_vph",
+  "n": 6,
+  "mean_diff": 190.11,
+  "ci95": [
+   145.0,
+   248.91
+  ],
+  "share_better": 1.0,
+  "group": "mappo",
+  "reference": "ippo"
+ },
+ {
+  "scenario": "left_turn_heavy",
+  "metric": "throughput_vph",
+  "n": 6,
+  "mean_diff": 143.67,
+  "ci95": [
+   82.33,
+   196.89
+  ],
+  "share_better": 1.0,
+  "group": "mappo",
+  "reference": "ippo"
+ },
+ {
+  "scenario": "light_balanced",
+  "metric": "throughput_vph",
+  "n": 6,
+  "mean_diff": -0.22,
+  "ci95": [
+   -4.33,
+   3.67
+  ],
+  "share_better": 0.5,
+  "group": "mappo",
+  "reference": "ippo"
+ },
+ {
+  "scenario": "medium_balanced",
+  "metric": "throughput_vph",
+  "n": 6,
+  "mean_diff": 28.0,
+  "ci95": [
+   10.67,
+   46.68
+  ],
+  "share_better": 0.833,
+  "group": "mappo",
+  "reference": "ippo"
+ },
+ {
+  "scenario": "ns_dominant",
+  "metric": "throughput_vph",
+  "n": 6,
+  "mean_diff": 63.33,
+  "ci95": [
+   49.78,
+   76.67
+  ],
+  "share_better": 1.0,
+  "group": "mappo",
+  "reference": "ippo"
+ },
+ {
+  "scenario": "pulse_surge",
+  "metric": "throughput_vph",
+  "n": 6,
+  "mean_diff": -12.22,
+  "ci95": [
+   -30.67,
+   7.11
+  ],
+  "share_better": 0.333,
+  "group": "mappo",
+  "reference": "ippo"
+ },
+ {
+  "scenario": "rush_profile",
+  "metric": "throughput_vph",
+  "n": 6,
+  "mean_diff": 50.44,
+  "ci95": [
+   29.33,
+   68.89
+  ],
+  "share_better": 1.0,
+  "group": "mappo",
+  "reference": "ippo"
+ },
+ {
+  "scenario": "grid2x2/diagonal_cross",
+  "metric": "vehicles_unserved",
+  "n": 6,
+  "mean_diff": -31.17,
+  "ci95": [
+   -42.06,
+   -22.78
+  ],
+  "share_better": 1.0,
+  "group": "mappo",
+  "reference": "ippo"
+ },
+ {
+  "scenario": "grid2x2/hotspot_nw",
+  "metric": "vehicles_unserved",
+  "n": 6,
+  "mean_diff": -35.94,
+  "ci95": [
+   -44.06,
+   -27.61
+  ],
+  "share_better": 1.0,
+  "group": "mappo",
+  "reference": "ippo"
+ },
+ {
+  "scenario": "grid2x2/hotspot_se",
+  "metric": "vehicles_unserved",
+  "n": 6,
+  "mean_diff": -22.83,
+  "ci95": [
+   -41.72,
+   -4.0
+  ],
+  "share_better": 0.833,
+  "group": "mappo",
+  "reference": "ippo"
+ },
+ {
+  "scenario": "grid2x2/tidal_ew",
+  "metric": "vehicles_unserved",
+  "n": 6,
+  "mean_diff": -63.83,
+  "ci95": [
+   -82.06,
+   -45.44
+  ],
+  "share_better": 1.0,
+  "group": "mappo",
+  "reference": "ippo"
+ },
+ {
+  "scenario": "heavy_balanced",
+  "metric": "vehicles_unserved",
+  "n": 6,
+  "mean_diff": -91.0,
+  "ci95": [
+   -135.18,
+   -51.61
+  ],
+  "share_better": 1.0,
+  "group": "mappo",
+  "reference": "ippo"
+ },
+ {
+  "scenario": "left_turn_heavy",
+  "metric": "vehicles_unserved",
+  "n": 6,
+  "mean_diff": -41.5,
+  "ci95": [
+   -74.61,
+   -11.41
+  ],
+  "share_better": 0.833,
+  "group": "mappo",
+  "reference": "ippo"
+ },
+ {
+  "scenario": "light_balanced",
+  "metric": "vehicles_unserved",
+  "n": 6,
+  "mean_diff": -0.5,
+  "ci95": [
+   -3.39,
+   1.83
+  ],
+  "share_better": 0.5,
+  "group": "mappo",
+  "reference": "ippo"
+ },
+ {
+  "scenario": "medium_balanced",
+  "metric": "vehicles_unserved",
+  "n": 6,
+  "mean_diff": -11.22,
+  "ci95": [
+   -20.5,
+   -1.67
+  ],
+  "share_better": 0.667,
+  "group": "mappo",
+  "reference": "ippo"
+ },
+ {
+  "scenario": "ns_dominant",
+  "metric": "vehicles_unserved",
+  "n": 6,
+  "mean_diff": -41.72,
+  "ci95": [
+   -56.44,
+   -26.33
+  ],
+  "share_better": 1.0,
+  "group": "mappo",
+  "reference": "ippo"
+ },
+ {
+  "scenario": "pulse_surge",
+  "metric": "vehicles_unserved",
+  "n": 6,
+  "mean_diff": -0.5,
+  "ci95": [
+   -4.11,
+   3.17
+  ],
+  "share_better": 0.667,
+  "group": "mappo",
+  "reference": "ippo"
+ },
+ {
+  "scenario": "rush_profile",
+  "metric": "vehicles_unserved",
+  "n": 6,
+  "mean_diff": -14.06,
+  "ci95": [
+   -30.22,
+   2.28
+  ],
+  "share_better": 0.667,
+  "group": "mappo",
+  "reference": "ippo"
+ },
+ {
+  "scenario": "grid2x2/diagonal_cross",
+  "metric": "mean_total_queue",
+  "n": 6,
+  "mean_diff": -9.96,
+  "ci95": [
+   -13.67,
+   -6.41
+  ],
+  "share_better": 1.0,
+  "group": "mappo",
+  "reference": "ippo"
+ },
+ {
+  "scenario": "grid2x2/hotspot_nw",
+  "metric": "mean_total_queue",
+  "n": 6,
+  "mean_diff": -12.52,
+  "ci95": [
+   -17.55,
+   -7.54
+  ],
+  "share_better": 1.0,
+  "group": "mappo",
+  "reference": "ippo"
+ },
+ {
+  "scenario": "grid2x2/hotspot_se",
+  "metric": "mean_total_queue",
+  "n": 6,
+  "mean_diff": -15.02,
+  "ci95": [
+   -22.25,
+   -10.17
+  ],
+  "share_better": 1.0,
+  "group": "mappo",
+  "reference": "ippo"
+ },
+ {
+  "scenario": "grid2x2/tidal_ew",
+  "metric": "mean_total_queue",
+  "n": 6,
+  "mean_diff": -15.33,
+  "ci95": [
+   -20.86,
+   -9.96
+  ],
+  "share_better": 1.0,
+  "group": "mappo",
+  "reference": "ippo"
+ },
+ {
+  "scenario": "heavy_balanced",
+  "metric": "mean_total_queue",
+  "n": 6,
+  "mean_diff": -16.43,
+  "ci95": [
+   -27.51,
+   -7.59
+  ],
+  "share_better": 1.0,
+  "group": "mappo",
+  "reference": "ippo"
+ },
+ {
+  "scenario": "left_turn_heavy",
+  "metric": "mean_total_queue",
+  "n": 6,
+  "mean_diff": -10.25,
+  "ci95": [
+   -16.84,
+   -1.68
+  ],
+  "share_better": 0.833,
+  "group": "mappo",
+  "reference": "ippo"
+ },
+ {
+  "scenario": "light_balanced",
+  "metric": "mean_total_queue",
+  "n": 6,
+  "mean_diff": 0.19,
+  "ci95": [
+   -1.1,
+   1.49
+  ],
+  "share_better": 0.333,
+  "group": "mappo",
+  "reference": "ippo"
+ },
+ {
+  "scenario": "medium_balanced",
+  "metric": "mean_total_queue",
+  "n": 6,
+  "mean_diff": -3.7,
+  "ci95": [
+   -7.79,
+   -0.0
+  ],
+  "share_better": 0.667,
+  "group": "mappo",
+  "reference": "ippo"
+ },
+ {
+  "scenario": "ns_dominant",
+  "metric": "mean_total_queue",
+  "n": 6,
+  "mean_diff": -15.07,
+  "ci95": [
+   -18.92,
+   -11.02
+  ],
+  "share_better": 1.0,
+  "group": "mappo",
+  "reference": "ippo"
+ },
+ {
+  "scenario": "pulse_surge",
+  "metric": "mean_total_queue",
+  "n": 6,
+  "mean_diff": -3.47,
+  "ci95": [
+   -5.72,
+   -1.1
+  ],
+  "share_better": 0.833,
+  "group": "mappo",
+  "reference": "ippo"
+ },
+ {
+  "scenario": "rush_profile",
+  "metric": "mean_total_queue",
+  "n": 6,
+  "mean_diff": -4.54,
+  "ci95": [
+   -8.5,
+   -0.74
+  ],
+  "share_better": 0.667,
+  "group": "mappo",
+  "reference": "ippo"
+ }
+]

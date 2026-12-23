@@ -1,0 +1,57 @@
+== trained-on demand: mean over 7 scenarios x 6 seeds ==
+metric                            fixed_time    actuated   zero_shot        ippo       mappo
+return                               -3880.7     -2796.2     -2558.5     -3192.5     -2731.6
+throughput_vph                        2020.4      2162.5      2141.2      2043.8      2114.4
+mean_travel_time_s                     149.6       139.1       129.7       146.2       140.3
+mean_stopped_time_per_exited_s          85.2        79.1        59.1        73.6        68.4
+mean_total_queue                        60.9        59.5        52.1        70.3        60.7
+max_total_queue                        108.5       113.2       101.5       140.3       118.0
+vehicles_unserved                      208.8       140.9       152.9       202.0       165.1
+
+== held-out demand: mean over 4 scenarios x 6 seeds ==
+metric                            fixed_time    actuated   zero_shot        ippo       mappo
+return                               -4812.4     -3376.0     -3198.0     -3709.3     -3299.1
+throughput_vph                        1903.8      2076.9      2038.2      1952.1      2001.9
+mean_travel_time_s                     166.6       155.9       144.7       162.3       151.0
+mean_stopped_time_per_exited_s         101.9        95.6        71.9        88.5        78.5
+mean_total_queue                        65.5        64.8        58.5        74.0        64.3
+max_total_queue                        113.2       121.8       110.4       139.4       122.4
+vehicles_unserved                      266.3       176.4       199.4       228.4       204.4
+
+episodes: 594, collisions: 0
+
+== scenarios (of 11) where the paired 95% interval excludes 0: better/worse ==
+comparison                        return  mean_travel_ti  mean_stopped_t  throughput_vph  vehicles_unser  mean_total_que
+zero_shot vs fixed_time             10/0             9/1            11/0             9/0             9/0             7/1
+zero_shot vs actuated                6/3             6/1            10/1             2/4             2/3             6/1
+zero_shot vs ippo                   10/1            11/0            11/0             8/0             9/1            11/0
+zero_shot vs mappo                   5/1             7/0            11/0             5/1             5/1             8/0
+ippo vs fixed_time                  10/1             5/3             7/2             7/1             6/1             3/6
+ippo vs actuated                     1/4             1/4             7/2             0/7             0/8             1/7
+ippo vs zero_shot                   1/10            0/11            0/11             0/8             1/9            0/11
+mappo vs fixed_time                 10/0             8/1            10/1             9/1            10/0             6/4
+mappo vs actuated                    5/3             4/3             9/1             1/5             1/5             4/4
+mappo vs zero_shot                   1/5             0/7            0/11             1/5             1/5             0/8
+mappo vs ippo                        9/0             8/0             9/0             8/0             8/0             9/0
+
+== return per training seed (mean over all 11 scenarios) ==
+ippo         -3228     -3623     -3290   std 213
+mappo        -2710     -2987     -3117   std 208
+
+== training return, first 10 and last 10 of 50 updates (sampled actions) ==
+ippo_s1        -2742     -2665  (50 updates)
+ippo_s2        -2613     -2868  (50 updates)
+ippo_s3        -2661     -2425  (50 updates)
+mappo_s1       -2681     -2581  (50 updates)
+mappo_s2       -2648     -2683  (50 updates)
+mappo_s3       -2709     -2466  (50 updates)
+chosen for the app: ippo: ippo_s3, mappo: mappo_s3
+
+== share of 1444 identical observations with a different greedy action ==
+(from start = against the common warm start; between = mean over pairs of actors)
+ippo_s1   from start 17% 9% 16% 17%   between 22% (min 18%)
+ippo_s2   from start 17% 21% 11% 11%   between 24% (min 16%)
+ippo_s3   from start 20% 12% 24% 14%   between 24% (min 16%)
+mappo_s1  from start 13% 16% 17% 7%   between 20% (min 15%)
+mappo_s2  from start 25% 16% 15% 28%   between 25% (min 19%)
+mappo_s3  from start 16% 14% 18% 24%   between 25% (min 15%)
