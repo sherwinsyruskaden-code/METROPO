@@ -1,0 +1,9 @@
+{
+  "git_commit": "44b368cb625b203d877f4580b2e0e00586bb2a1b",
+  "uncommitted_code_changes": false,
+  "engine_sha256": "876d884186f1f21e4f34ae6b94375942e32d1c57b0ebd3bddf6ba58e3e66db53",
+  "init_checkpoint_sha256": "cf0c246b67cd3df7acc3a5f75eedca9084d2e53d359b667b5825f7b35cb98e84",
+  "python": "3.11.9",
+  "torch": "2.16.0+cpu",
+  "numpy": "2.4.6"
+}
