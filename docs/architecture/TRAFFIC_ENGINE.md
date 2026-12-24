@@ -26,7 +26,7 @@ The simulation never touches nodes; views read it.
 ## Units and conventions
 SI units. Network conventions as in `ROAD_NETWORK.md` (north = -Z, right-hand traffic). Defaults: vehicle 4.5 x 1.8 m, min gap 2 m, headway 1.5 s, max accel 2 m/s2, comfortable decel 3 m/s2, stop line 5 m before lane end.
 
-## Controls (visual mode)
+## Controls (Phase 1-10 scene; the application has its own keys, see the README)
 `P` next phase (then all-red), `Space` pause, `[` / `]` simulation speed 0.5x to 8x. Vehicle colour: red standing, green moving.
 
 ## Running
@@ -48,4 +48,4 @@ Signal control is provided by `docs/architecture/SIGNAL_CONTROL.md`; this tool c
 Per-vehicle cost rises with vehicle count; not yet profiled or optimised.
 
 ## Limitations
-No lane changing, yellow or all-red timing, permissive turns, pedestrians, or multiple intersections. Conflicts are static geometry; protected phases only.
+No lane changing, permissive turns or pedestrians. Conflicts are static geometry; protected phases only. This page describes the engine as built in Phase 3: the all-red clearance came with the controllers ([SIGNAL_CONTROL.md](SIGNAL_CONTROL.md)) and connected junctions in Phase 14 ([CITY_NETWORK.md](CITY_NETWORK.md)).

@@ -1,6 +1,6 @@
 # System Architecture — METROPO
 
-Status: describes the system as built (Phases 0-15). Changes are recorded in the ADRs.
+Status: describes the system as built (Phases 0-16). Changes are recorded in the ADRs.
 
 ## 1. Overview
 A **modular monolith**: one repository, one deployable "application" composed of two runtimes — Godot (simulation and visualisation) and Python (AI) — with a narrow, explicit interface between them.

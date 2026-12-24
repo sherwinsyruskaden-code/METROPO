@@ -32,7 +32,7 @@ python -m venv .venv
 .venv\Scripts\python -m pip install numpy pytest ruff
 $env:METROPO_GODOT = "C:\path\to\Godot_v4.8-stable_win64_console.exe"
 cd python
-..\.venv\Scripts\python -m pytest          # 28 tests
+..\.venv\Scripts\python -m pytest
 ..\.venv\Scripts\python measure_env.py medium_balanced
 ```
 ```python
@@ -43,4 +43,4 @@ with MetropoEnv(scenario="medium_balanced") as env:
 ```
 
 ## Limitations
-Single intersection, single agent, discrete phase selection, fixed decision interval. No action masking (min-green holds are silent). Observation scaling constants are hand-chosen.
+This page describes the single-junction environment; several junctions are covered in [MULTI_INTERSECTION.md](MULTI_INTERSECTION.md) and [FOUR_AGENTS.md](FOUR_AGENTS.md). Discrete phase selection, fixed decision interval. No action masking (min-green holds are silent). Observation scaling constants are hand-chosen.

@@ -7,7 +7,7 @@ Not used in Phase 0. Default is one session working sequentially. Parallel agent
 |---|---|---|---|---|
 | Lead Architect / Orchestrator | Plans phases, owns shared interfaces, ADRs, integration, final review | `interfaces/`, `docs/`, `configs/` schemas, `CLAUDE.md` | Owner approval | Specs, ADRs, merged integrated work |
 | Simulation Engineer | Godot scenes, traffic logic, headless mode, metrics | `godot/` | Interface spec, config schemas | Working sim features, simulation tests |
-| AI / ML Engineer | RL environment, agents, networks, training | `ai/` | Interface spec; simulator exposing metrics | Environment, PPO/MAPPO, training scripts |
+| AI / ML Engineer | RL environment, agents, networks, training | `python/` | Interface spec; simulator exposing metrics | Environment, PPO/MAPPO, training scripts |
 | QA / Test Engineer | Test strategy, determinism/integration tests, regression checks | `tests/` | Code from other roles | Test suites, honest test reports |
 | Research Analyst | Literature/method review, experiment design and analysis | `experiments/`, analysis notes in `docs/` | Results from experiments | Concise summaries with sources, result analysis |
 

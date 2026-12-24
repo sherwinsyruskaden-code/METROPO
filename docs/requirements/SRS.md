@@ -1,6 +1,6 @@
 # Software Requirements Specification — METROPO
 
-Status: Phase 0 draft. Requirement IDs are stable; wording may be refined. Items under "Future ideas" are **not** requirements.
+Status: final (written in Phase 0, extended until Phase 16). Requirement IDs are stable. Items under "Future ideas" are **not** requirements.
 Priority: **M** = must (core goal), **S** = should, **O** = optional.
 
 ## 1. Problem statement
@@ -31,7 +31,7 @@ Traffic-signal timing strongly affects congestion, yet fixed-time and simple act
 - FR-VIS-2 (S): Multiple camera perspectives (overview, intersection, follow).
 - FR-VIS-3 (S): Live overlay of agent decisions (current phase, chosen action, queue lengths, reward).
 - FR-VIS-4 (M): Rendering is optional and cannot change simulation results.
-- FR-VIS-5 (S): Detailed city, vehicles, day/sunset/night and rain (`docs/architecture/VISUALS.md`). *Phase 12.*
+- FR-VIS-5 (S): Detailed city, vehicles, day/sunset/night (`docs/architecture/VISUALS.md`). *Phase 12. Rain was part of the wish and was not built.*
 - FR-VIS-6 (S): Startup screen for network, controller, demand, seed and visuals; every option takes effect. *Phase 14.*
 - FR-VIS-7 (S): Live metrics, agent decisions, map with the camera position, and controls for speed, pause and demand. *Phase 13.*
 

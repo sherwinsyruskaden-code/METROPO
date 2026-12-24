@@ -1,6 +1,8 @@
 # Development Roadmap — METROPO
 
-Each phase starts only after the owner approves it. No performance targets are set until experiments exist; "acceptance criteria" are about correctness and completeness, not improvement magnitude.
+**Status: all phases (0-16) are complete and the project is closed.** The full history is in [COMPLETE_DEVELOPMENT_HISTORY.md](../final-handover/COMPLETE_DEVELOPMENT_HISTORY.md); this page keeps the plan as it was written.
+
+Each phase started only after the owner approved it. No performance targets are set until experiments exist; "acceptance criteria" are about correctness and completeness, not improvement magnitude.
 
 Common to all phases: update README status and docs; small reviewable commits; report only tests actually run.
 
@@ -13,7 +15,7 @@ Common to all phases: update README status and docs; small reviewable commits; r
 - **Testing**: document review (links resolve, terminology consistent).
 
 ## Phase 1 — Godot project setup and 3D environment foundation
-- **Status**: complete — acceptance criteria below met on 2026-12-19 (Godot 4.8-stable, Mobile renderer). Details: [GODOT_FOUNDATION.md](../architecture/GODOT_FOUNDATION.md), [ADR-0007](../decisions/0007-godot-mobile-renderer-baseline.md). One manual check remains for the owner: hands-on use of the three views with a real keyboard.
+- **Status**: complete — acceptance criteria below met on 2026-12-19 (Godot 4.8-stable, Mobile renderer). Details: [GODOT_FOUNDATION.md](../architecture/GODOT_FOUNDATION.md), [ADR-0007](../decisions/0007-godot-mobile-renderer-baseline.md).
 - **Objectives**: working Godot 4 project; a small static 3D scene; headless launch verified.
 - **Deliverables**: `godot/project.godot`, ground/road segment, simple intersection geometry, basic buildings (primitive meshes), camera rig with 2–3 views, version pinned in docs.
 - **Dependencies**: Phase 0; Godot 4.x installed (approval needed).
@@ -21,7 +23,7 @@ Common to all phases: update README status and docs; small reviewable commits; r
 - **Testing**: manual run checklist; headless smoke test script; profiler capture.
 
 ## Phase 2 — Single-intersection simulation
-- **Status**: complete on branch `phase-2/intersection-network` (pending PR review). Delivered as a data-driven network (no vehicles): [ROAD_NETWORK.md](../architecture/ROAD_NETWORK.md), [ADR-0008](../decisions/0008-json-road-network-model.md). The scene is now built from validated data; signal timing, cycling and the signal state machine are deliberately deferred to Phases 3-4.
+- **Status**: complete (merged with pull request 2). Delivered as a data-driven network (no vehicles): [ROAD_NETWORK.md](../architecture/ROAD_NETWORK.md), [ADR-0008](../decisions/0008-json-road-network-model.md). The scene is now built from validated data; signal timing, cycling and the signal state machine are deliberately deferred to Phases 3-4.
 - **Objectives**: data-defined single intersection with lanes and connections; basic signal phases (visual).
 - **Deliverables**: network data format in `configs/`, lane/connection model, signal controller state machine, markings.
 - **Dependencies**: Phase 1.
@@ -44,7 +46,7 @@ Common to all phases: update README status and docs; small reviewable commits; r
 
 ## Phase 5 — Reinforcement-learning environment design (complete)
 - **Objectives**: specify and build the Godot↔Python interface and Gym-style environment.
-- **Deliverables**: interface spec in `interfaces/`, transport ADR, `ai/environment` with observation/action/reward definitions and rationale, random-policy and baseline-via-env runs.
+- **Deliverables**: interface spec in `interfaces/`, transport ADR, RL environment (`python/metropo/env.py`, `godot/scripts/rl`) with observation/action/reward definitions and rationale, random-policy and baseline-via-env runs.
 - **Dependencies**: Phase 4; Python environment set up (approval for dependencies).
 - **Acceptance**: `reset/step` contract honoured; deterministic given seed; timeouts handled; round-trip cost per step measured.
 - **Testing**: env contract tests, protocol tests, integration test running headless Godot from Python.

@@ -3,7 +3,7 @@
 Describes the Godot project in `godot/` as built in Phase 1. **Phase 2 update:** the intersection is no longer hand-placed; it is built from a road network file, see [ROAD_NETWORK.md](ROAD_NETWORK.md). `scripts/network/` holds the (node-free) network model, `tests/` gained `test_network_model.gd` and `test_network_scene.gd`, and `RoadSegment` now takes lane count and lane width instead of a road width. It contains a static 3D environment and a camera system only: **no vehicles, signals, traffic logic or AI exist yet.**
 
 ## Requirements and how to run
-- Godot **4.8-stable, standard build** (not .NET). Installed outside the repo at `C:\Users\HP\Tools\Godot\4.8\` (release zip verified against the official SHA-512 sum). The binary is never committed.
+- Godot **4.8-stable, standard build** (not .NET). Installed outside the repo at `%USERPROFILE%\Tools\Godot\4.8\` (release zip verified against the official SHA-512 sum). The binary is never committed.
 - Open in the editor: start Godot, *Import* `godot/project.godot`, press **F5**.
 - Run directly (windowed): `Godot_v4.8-stable_win64.exe --path godot`
 - Headless checks (no window): `powershell -File godot/tests/run_headless_checks.ps1` (set `METROPO_GODOT` or pass `-Godot` if Godot lives elsewhere).
@@ -36,7 +36,7 @@ godot/
   resources/camera/        three CameraViewpoint resources
   tests/                   validate_project.gd, run_headless_checks.ps1, perf_baseline.gd
 ```
-`assets/models` and `assets/textures` are empty placeholders. The Godot project is self-contained; it does not reference anything outside `godot/`.
+There are no model or texture files; all shapes and surfaces are generated in code. The Godot project is self-contained; it does not reference anything outside `godot/`.
 
 ## Scene organisation
 `Main` → `InitialEnvironment` (lighting, ground, `FourWayIntersection`, `Buildings`, `StreetLights`), `CameraRig`, `Hud`.
