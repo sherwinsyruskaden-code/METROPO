@@ -16,7 +16,7 @@ signal phase_pressed
 signal time_pressed
 
 const REFRESH_S: float = 0.25
-const HELP: String = "Move  W A S D, Space up, Ctrl down, Shift faster\nLook  hold right mouse button\nWheel  flying speed, or distance when following\nFollow  click a vehicle, , and . for others, F for free\nViews  1 overview, 2 junction, 3 street, 4 top, Tab next junction\nK  pause      [ and ]  speed      R  restart\nC  next controller      P  next phase (manual)\n- and =  density      T  time of day      B  signal bars\nH  hide this display      Esc  startup screen"
+const HELP: String = "Move  W A S D, Space up, Ctrl down (fast), Shift faster\nLook  hold right mouse button\nWheel  flying speed, or distance when following\nFollow  click a vehicle, , and . for others, F for free\nViews  1 overview, 2 junction, 3 street, 4 top, Tab next junction\nK  pause      [ and ]  speed      R  restart\nC  next controller      P  next phase (manual)\n- and =  density      T  time of day      B  signal bars\nH  hide this display      Esc  startup screen"
 
 var _values: Dictionary = {}
 var _title: Label

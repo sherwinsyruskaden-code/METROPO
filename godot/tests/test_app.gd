@@ -359,6 +359,7 @@ func _test_shell() -> void:
 		Input.parse_input_event(key)
 		Input.flush_buffered_events()
 		_check(CityCamera.pressed_direction() == keys[1] and s.runner.paused, "%s and does not touch the pause" % keys[2])
+		_check(CityCamera.pressed_fast() == (keys[0] == KEY_CTRL), "%s at %s speed" % [keys[2], "fast" if keys[0] == KEY_CTRL else "normal"])
 		key = key.duplicate()
 		key.pressed = false
 		Input.parse_input_event(key)

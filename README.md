@@ -67,7 +67,7 @@ The manual, fixed-time and actuated controllers work immediately. The learned co
 | Key | Action | Key | Action |
 |---|---|---|---|
 | `1` `2` `3` `4` | overview, junction, street, top view | `K` | pause |
-| `F` | free flight: `W` `A` `S` `D`, `Space` up, `Left Ctrl` down | `[` `]` | simulation speed |
+| `F` | free flight: `W` `A` `S` `D`, `Space` up, `Left Ctrl` down (fast), `Shift` faster | `[` `]` | simulation speed |
 | click a vehicle | follow it; `,` `.` for its neighbours | `-` `=` | less or more traffic |
 | `Tab` | next junction | `C` | next controller |
 | `T` | time of day | `P` | next phase (manual control) |

@@ -3,7 +3,7 @@ extends Camera3D
 ## Free flight, four presets and vehicle following. Only reads the scene; it never touches
 ## the simulation, and it leaves every key it does not use to the session.
 ##
-## Free: W A S D move, Space up, Ctrl down (also E / Q), Shift faster, wheel changes the speed, hold the right
+## Free: W A S D move, Space up, Ctrl down and faster (also E / Q), Shift faster, wheel changes the speed, hold the right
 ## mouse button to look around. Following: drag with the right button to orbit, wheel zooms.
 
 signal mode_changed(mode: int)
@@ -204,11 +204,16 @@ static func pressed_direction() -> Vector3:
 	return d
 
 
+## Shift is faster in every direction; Ctrl is down at the same fast speed.
+static func pressed_fast() -> bool:
+	return Input.is_physical_key_pressed(KEY_SHIFT) or Input.is_physical_key_pressed(KEY_CTRL)
+
+
 # -------------------------------------------------------------------------- update
 
 ## Called by the session after the vehicles have been placed for this frame.
 func update(delta: float) -> void:
-	move(pressed_direction(), Input.is_physical_key_pressed(KEY_SHIFT), delta)
+	move(pressed_direction(), pressed_fast(), delta)
 
 
 func move(direction: Vector3, fast: bool, delta: float) -> void:
