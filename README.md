@@ -17,16 +17,24 @@ The question behind it: **do four traffic lights that learn together control tra
 - One copied PPO policy waits least (62 s on average, actuated control 85 s, fixed-time 90 s); actuated control serves the most vehicles. Their combined scores are level.
 - Runs of the same algorithm differ more than the algorithms do, which is why this project compares training runs, not single results.
 
-Method, statistics, negative results and limitations: **[research report](docs/report/RESEARCH_REPORT.md)**. Short version: **[project summary](docs/PROJECT_SUMMARY.md)**.
+| Controller | Score | Average wait | Vehicles per hour |
+|---|---|---|---|
+| Fixed-time | 0 | 90 s | 1975 |
+| Actuated | 0.30 | 85 s | **2119** |
+| One PPO policy, copied | 0.30 | **62 s** | 2051 |
+| Independent PPO | 0.27 | 74 s | 2017 |
+| MAPPO | 0.17 | 75 s | 1984 |
 
-Everything here is simulation; nothing was tested on real roads.
+The score is the share of fixed-time's waiting that a controller removes; learned controllers are averages of three training runs. Method, statistics and negative results: **[research report](docs/report/RESEARCH_REPORT.md)**. Short version: **[project summary](docs/PROJECT_SUMMARY.md)**.
+
+**Status:** complete (phases 0 to 16). No further development is planned.
 
 ## Features
 - **Traffic engine**: Intelligent Driver Model car following, nine vehicle types from scooter to bus, junctions that vehicles must claim before entering, spill-back between junctions, an independent collision check. Fixed 0.1 s steps; the same seed gives the same result.
 - **Connected networks**: a single junction, a three-junction corridor, a 2 x 2 grid, or a custom grid.
 - **Six signal controllers**: manual, fixed-time, actuated, one shared PPO policy, independent PPO and MAPPO.
 - **3D application**: day, sunset and night, six camera modes including following any vehicle, live metrics and minimap.
-- **Headless training**: the engine runs without a window, several simulations side by side, on a laptop CPU. Training can be interrupted and continues with bit-identical results.
+- **Headless training**: the engine runs without a window, several simulations side by side, on a laptop CPU. Four-agent training can be interrupted and continues with bit-identical results.
 - **Careful evaluation**: test plan committed before the experiment, unseen traffic, repeated training runs, confidence intervals and significance tests.
 
 | | |
@@ -81,7 +89,7 @@ python -m venv .venv
 $env:METROPO_GODOT = "C:\path\to\Godot_v4.8-stable_win64_console.exe"
 $env:PYTHONPATH = "python"
 ```
-Train one junction (about an hour), then four agents that start from it (about 40 minutes per run):
+In a fresh copy, train one junction (about an hour), then four agents that start from it (about 40 minutes per run). The first command replaces an existing `run4` agent.
 ```powershell
 .venv\Scripts\python -m metropo.train --config configs/training/ppo_default.json --seed 1 --out experiments/phase6-ppo/run4
 .venv\Scripts\python -m metropo.train_city --config configs/training/grid_mappo.json --seed 1 --out experiments/my-mappo
@@ -114,7 +122,28 @@ tests/         Python tests
 docs/          report, architecture, decisions, roadmap
 ```
 
+## Limitations
+- Simulation only: no overtaking, pedestrians or driver errors, and no comparison with real traffic.
+- One 2 x 2 network and few training runs (three new ones per method, six in total), so only large differences between methods can be detected.
+- Fixed-time and actuated control use textbook settings that were not tuned.
+- MAPPO differs from independent PPO in both critic and reward; the experiment cannot separate the two.
+- Trained checkpoints are not in the repository. Tested on Windows 11 only.
+
 ## Documentation
+**New here? Start with the [project overview](docs/final-handover/PROJECT_OVERVIEW.md)**, which explains the project from the beginning, without assuming knowledge of reinforcement learning.
+
+| Handover guide | |
+|---|---|
+| [Architecture](docs/final-handover/SYSTEM_ARCHITECTURE_GUIDE.md) | parts, protocol, data flow |
+| [Traffic simulation](docs/final-handover/TRAFFIC_SIMULATION_GUIDE.md) | car following, junctions, signals |
+| [Reinforcement learning](docs/final-handover/REINFORCEMENT_LEARNING_GUIDE.md) | from neural networks to PPO and MAPPO |
+| [Experiments](docs/final-handover/TRAINING_AND_EXPERIMENTS.md) and [findings](docs/final-handover/FINAL_RESULTS_AND_RESEARCH_FINDINGS.md) | every experiment, what can be concluded |
+| [Development history](docs/final-handover/COMPLETE_DEVELOPMENT_HISTORY.md) | all phases, bugs, time |
+| [Runbook](docs/final-handover/PROJECT_RUNBOOK.md) | install, run, train, evaluate, test, troubleshoot |
+| [Interview preparation](docs/final-handover/TECHNICAL_INTERVIEW_PREPARATION.md) | questions and answers |
+| [Completion report](docs/final-handover/PROJECT_COMPLETION_REPORT.md) | final state and test results |
+
+Reference:
 - [Research report](docs/report/RESEARCH_REPORT.md) and [one-page project summary](docs/PROJECT_SUMMARY.md)
 - Method: [traffic engine](docs/architecture/TRAFFIC_ENGINE.md), [RL environment](docs/architecture/RL_ENVIRONMENT.md), [single-agent training](docs/architecture/TRAINING.md), [four agents](docs/architecture/FOUR_AGENTS.md), [validation protocol](docs/architecture/VALIDATION_PROTOCOL.md), [engine-fix audit](docs/architecture/ENGINE_FIX_AUDIT.md)
 - Application: [city networks](docs/architecture/CITY_NETWORK.md), [visuals](docs/architecture/VISUALS.md)
