@@ -6,7 +6,7 @@
  Exit code 0 = every step passed. This does NOT prove the scene renders correctly;
  use tests/perf_city.gd (graphical) for that.
 #>
-param([string]$Godot = $(if ($env:METROPO_GODOT) { $env:METROPO_GODOT } else { "C:\Users\HP\Tools\Godot\4.8\Godot_v4.8-stable_win64_console.exe" }),
+param([string]$Godot = $(if ($env:METROPO_GODOT) { $env:METROPO_GODOT } else { "$env:USERPROFILE\Tools\Godot\4.8\Godot_v4.8-stable_win64_console.exe" }),
       [int]$Jobs = 4,
       [int]$TimeoutS = 240)
 
